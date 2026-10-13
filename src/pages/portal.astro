@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+import { portal } from '../data/portal';
+---
+<Base title="ระบบสำหรับครูและนักเรียน" description={`รวมลิงก์เข้าสู่ระบบที่ครูและนักเรียน${site.nameTh}ใช้: Mutec Plus, Microsoft 365, Gmail, Google Classroom, Canva for Education, กยศ., PVRS และระบบของ สอศ.`} breadcrumbs={[{ name: 'ระบบสำหรับครูและนักเรียน', href: '/portal' }]}>
+  <PageHead title="ระบบสำหรับครูและนักเรียน" lead="ลิงก์เข้าสู่ระบบที่ใช้บ่อย ทุกลิงก์เปิดไปที่เว็บไซต์ทางการของเจ้าของระบบ" />
+  {portal.map((g) => (
+    <section class="section wrap">
+      <h2>{g.group}</h2>
+      <p class="sub">{g.note}</p>
+      <ul class="sys">
+        {g.items.map((s) => (
+          <li>
+            <a href={s.url} rel={s.url.startsWith('http') ? 'noopener' : undefined}>
+              <b>{s.name}</b>
+              <span>{s.desc}</span>
+              <small>{s.owner}{s.verify ? ' (รอวิทยาลัยยืนยันว่าใช้ระบบนี้)' : ''}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  .sys { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .sys a { display: flex; flex-direction: column; height: 100%; padding: 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+  .sys a:hover { background: var(--mist); }
+  .sys a:hover b { color: var(--red); }
+  .sys b { font-size: 18px; }
+  .sys span { color: var(--ink-2); font-size: 15px; }
+  .sys small { color: var(--mute); font-size: 13px; margin-top: 8px; }
+  @media (max-width: 900px) { .sys { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sys { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,45 @@
+---
+import Pic from './Pic.astro';
+import { site, admission } from '../data/site';
+import { nav } from '../data/nav';
+const path = Astro.url.pathname;
+const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<div class="util">
+  <div class="wrap util-in">
+    <a href="/portal">ระบบสำหรับครูและนักเรียน</a>
+    <a href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทร {site.phone.number}</a>
+    <a href={site.facebook} rel="noopener">Facebook</a>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="/" class="brand" aria-label={`${site.nameTh} หน้าแรก`}>
+      <Pic src="brand/logo" alt="" widths={[96]} sizes="48px" loading="eager" class="brand-logo" />
+      <span><b><span>วิทยาลัยเทคโนโลยี</span><span>พณิชยการมูฮำมาดีย์</span></b><small>{site.nameEn}</small></span>
+    </a>
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <ul>
+        {nav.filter((n) => n.href !== '/admission').map((n) => (
+          <li class={n.children ? 'has-sub' : ''}>
+            <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.name}</a>
+            {n.children && <ul class="dropdown">{n.children.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-red head-cta" href="/admission">สมัครเรียน</a>
+    <details class="mnav">
+      <summary aria-label="เปิดเมนู"><span></span><span></span><span></span></summary>
+      <div class="mnav-panel">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href}>{n.name}</a>{n.children && <ul>{n.children.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>}</li>
+          ))}
+          <li><a href="/portal">ระบบสำหรับครูและนักเรียน</a></li>
+        </ul>
+        <a class="btn btn-red" href={admission.applyUrl}>สมัครออนไลน์</a>
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { site } from '../../data/site';
+import { orgId } from '../../data/schema';
+const page = (await getEntry('pages', 'director'))!;
+const { Content } = await render(page);
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'ดัยลามี เบ็ญบาเห็ม', jobTitle: 'ผู้อำนวยการ', worksFor: { '@id': orgId } };
+---
+<Base title={page.data.title} description={page.data.description} type="article" schema={[person]} breadcrumbs={[{ name: 'เกี่ยวกับเรา', href: '/about' }, { name: 'สารจากผู้อำนวยการ', href: '/about/director' }]}>
+  <article class="wrap dir">
+    <aside>
+      <Pic src="people/dailami" alt="ดัยลามี เบ็ญบาเห็ม ผู้อำนวยการ" widths={[400, 700]} sizes="(min-width: 900px) 340px, 70vw" loading="eager" />
+      <p><b>ดัยลามี เบ็ญบาเห็ม</b>ผู้อำนวยการ{site.nameTh}</p>
+    </aside>
+    <div>
+      <h1>{page.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</Base>
+<style>
+  .dir { display: grid; grid-template-columns: 340px 1fr; gap: 64px; padding-block: 40px 96px; align-items: start; }
+  aside { position: sticky; top: 100px; }
+  aside :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; background: var(--mist); }
+  aside p { margin-top: 12px; color: var(--mute); font-size: 15px; }
+  aside b { display: block; color: var(--ink); font-size: 18px; }
+  h1 { font-size: clamp(30px, 3.8vw, 46px); margin-bottom: 24px; }
+  .prose { max-width: 42em; }
+  @media (max-width: 900px) { .dir { grid-template-columns: 1fr; gap: 32px; } aside { position: static; max-width: 340px; } }
+</style>

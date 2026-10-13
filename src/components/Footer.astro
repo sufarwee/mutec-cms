@@ -1,0 +1,34 @@
+---
+import Pic from './Pic.astro';
+import { site } from '../data/site';
+import { nav, footerLinks } from '../data/nav';
+---
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <Pic src="brand/logo" alt="" widths={[128]} sizes="64px" class="foot-logo" />
+      <p><b>{site.nameTh}</b><br />{site.nameEn}</p>
+      <address>{site.address}</address>
+    </div>
+    <div>
+      <h2>ติดต่อ</h2>
+      <ul>
+        <li><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทร {site.phone.number}</a> ({site.phone.label})</li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.facebook} rel="noopener">Facebook: mutec.ac.th</a></li>
+        <li><a href={site.map} rel="noopener">แผนที่ Google Maps</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>เมนู</h2>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>ข้อมูลและนโยบาย</h2>
+      <ul>{footerLinks.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© {new Date().getFullYear()} {site.nameTh} ภายใต้{site.foundation}</p>
+  </div>
+</footer>

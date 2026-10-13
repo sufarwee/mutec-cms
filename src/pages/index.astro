@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import NewsList from '../components/NewsList.astro';
+import { Image } from 'astro:assets';
+import { site, admission, programs, leaders, partners, thaiDate } from '../data/site';
+import { websiteSchema } from '../data/schema';
+
+const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const [lead, ...rest] = news;
+const quick = [
+  { name: 'Mutec Plus', url: 'https://www.mis.mutec.ac.th/' },
+  { name: 'Google Classroom', url: 'https://classroom.google.com' },
+  { name: 'Microsoft 365', url: 'https://www.office.com' },
+  { name: 'Canva for Education', url: 'https://www.canva.com/education/' },
+  { name: 'กยศ. ยื่นกู้', url: 'https://wsa.dsl.studentloan.or.th/' },
+];
+---
+<Base
+  title="สร้างนักคิด ผลิตนักปฏิบัติ"
+  description={`${site.nameTh} (${site.short}) อำเภอสะบ้าย้อย จังหวัดสงขลา เปิดสอน ปวช. สาขาเทคโนโลยีธุรกิจดิจิทัล และภาษาต่างประเทศธุรกิจบริการ เรียนฟรีไม่เก็บค่าเทอม มีหอพักและรถรับส่ง`}
+  schema={[websiteSchema]}
+>
+  <section class="hero">
+    <div class="tri" aria-hidden="true">
+      <Pic src="photos/lab-1" alt="" widths={[480, 800, 1108]} sizes="(min-width: 760px) 34vw, 50vw" loading="eager" fetchpriority="high" />
+      <Pic src="photos/lab-4" alt="" widths={[480, 800, 1108]} sizes="(min-width: 760px) 34vw, 50vw" loading="eager" />
+      <Pic src="photos/lab-6" alt="" widths={[480, 800, 1108]} sizes="34vw" loading="eager" />
+    </div>
+    <div class="hero-text wrap">
+      <p class="kicker">วิทยาลัยอาชีวศึกษาเอกชน อำเภอสะบ้าย้อย จังหวัดสงขลา</p>
+      <h1>{site.motto[0]}<br />{site.motto[1]}</h1>
+      <p class="lead">{site.mottoText}</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="/admission">สมัครเรียน ปวช.</a>
+        <a class="btn btn-ghost light" href="/programs">ดูหลักสูตร</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="ข้อมูลสำคัญ">
+    <dl class="wrap facts-in">
+      <div><dt>ฟรี</dt><dd>ไม่เก็บค่าเทอมตลอดหลักสูตร</dd></div>
+      <div><dt>ปวช.</dt><dd>รับนักเรียนจบ ม.3 หรือเทียบเท่า</dd></div>
+      <div><dt>5 + 1</dt><dd>เรียน 5 ภาคเรียน ฝึกงานจริง 1 ภาคเรียน</dd></div>
+      <div><dt>{site.founded}</dt><dd>ปีที่ก่อตั้ง ภายใต้{site.foundation}</dd></div>
+    </dl>
+  </section>
+
+  <section class="statement wrap">
+    <p>เราเริ่มต้นในปี {site.founded} จากแผนกอาชีวศึกษาของโรงเรียนอิสลามวิทยามูลนิธิ เพื่อนักเรียนที่อยากเรียนรู้จากการลงมือทำ วันนี้มูเทคสอนทั้งเทคโนโลยี ภาษา และการใช้ชีวิตตามหลักอิสลาม</p>
+    <a class="link" href="/about">อ่านประวัติวิทยาลัย</a>
+  </section>
+
+  <section class="programs" aria-labelledby="prog-h">
+    <div class="wrap"><h2 id="prog-h">หลักสูตรที่เปิดสอน</h2><p class="sub">{admission.level} 2 สาขา เรียนฟรีทั้งสองสาขา</p></div>
+    {programs.map((p, i) => (
+      <article class={`prog ${i % 2 ? 'flip' : ''}`}>
+        <div class="prog-pic">
+          <Pic src={i ? 'photos/lab-5' : 'photos/lab-2'} alt={`บรรยากาศการเรียนสาขา${p.nameTh}`} widths={[600, 900, 1108]} sizes="(min-width: 900px) 50vw, 100vw" />
+        </div>
+        <div class="prog-text">
+          <p class="code">{p.code}</p>
+          <h3>{p.nameTh}</h3>
+          <p class="en">{p.nameEn}</p>
+          <p>{p.about}</p>
+          <dl>
+            <dt>เหมาะกับใคร</dt><dd>{p.fit.join(' / ')}</dd>
+            <dt>จบแล้วทำงานอะไรได้</dt><dd>{p.careers.join(', ')}</dd>
+          </dl>
+          <a class="link" href={`/programs/${p.slug}`}>รายละเอียดสาขา{p.nameTh}</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="news-sec">
+    <div class="wrap">
+      <div class="row-head"><h2>ข่าวและประกาศ</h2><a class="link" href="/news">ข่าวทั้งหมด</a></div>
+      <div class="news">
+        <a class="feature" href={`/news/${lead.id}`}>
+          {lead.data.cover && <Image src={lead.data.cover} alt={lead.data.coverAlt ?? ''} format="webp" widths={[600, 1000]} sizes="(min-width: 900px) 42vw, 100vw" />}
+          <span class="date">{lead.data.category} / {thaiDate(lead.data.date)}</span>
+          <h3>{lead.data.title}</h3>
+        </a>
+        <NewsList items={rest.slice(0, 6)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="row-head"><h2>ผู้บริหาร</h2><a class="link" href="/about/director">สารจากผู้อำนวยการ</a></div>
+    <div class="people">
+      {leaders.map((l) => (
+        <figure>
+          <Pic src={`people/${l.photo}`} alt={`${l.name} ${l.role}`} widths={[300, 600]} sizes="(min-width: 900px) 25vw, 33vw" />
+          <figcaption><b>{l.name}</b>{l.role}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="apply">
+    <div class="wrap apply-in">
+      <div>
+        <h2>สมัครเรียน ปวช. ปีการศึกษา 2569</h2>
+        <p>{admission.requirement} {admission.tuition}</p>
+        <ul class="ticks">{admission.services.concat(admission.perks.slice(0, 3)).map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="apply-box">
+        <h3>เอกสารที่ใช้สมัคร</h3>
+        <ol>{admission.documents.map((d) => <li>{d}</li>)}</ol>
+        <a class="btn btn-gold" href={admission.applyUrl}>สมัครออนไลน์</a>
+        <p class="small">สอบถาม <a href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a> ({site.phone.label})</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="row-head"><h2>ระบบสำหรับครูและนักเรียน</h2><a class="link" href="/portal">ดูระบบทั้งหมด</a></div>
+    <div class="quick">{quick.map((q) => <a href={q.url} rel="noopener">{q.name}</a>)}</div>
+  </section>
+
+  <section class="section wrap partners">
+    <h2>เครือข่ายความร่วมมือ (MOU)</h2>
+    <ul>{partners.map((p) => <li>{p}</li>)}</ul>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; background: var(--ink); color: #fff; }
+  .tri { display: grid; grid-template-columns: repeat(3, 1fr); height: min(82vh, 780px); }
+  .tri :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tri::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,35,65,.1) 0, rgba(23,35,65,0) 30%, rgba(23,35,65,.55) 58%, rgba(23,35,65,.94) 100%); }
+  .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 56px; }
+  .kicker { color: #d5dae4; font-size: 15px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 100px); line-height: 1.16; letter-spacing: -0.01em; }
+  .hero .lead { font-size: 19px; max-width: 36em; margin: 20px 0 28px; color: #e7eaf0; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .light { color: #fff; }
+
+  .facts { border-bottom: 1px solid var(--line); background: var(--mist); }
+  .facts-in { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; }
+  .facts-in div { padding: 26px 24px; border-left: 1px solid var(--line); }
+  .facts-in div:first-child { border-left: 0; padding-left: 0; }
+  .facts dt { font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--red); line-height: 1.4; }
+  .facts dd { margin: 2px 0 0; color: var(--mute); font-size: 15px; }
+
+  .statement { max-width: 980px; padding-block: 104px 88px; }
+  .statement p { font-family: var(--serif); font-size: clamp(23px, 2.5vw, 32px); line-height: 1.6; font-weight: 500; margin-bottom: 20px; }
+
+  .programs h2 { font-size: clamp(28px, 3.2vw, 40px); }
+  .programs .sub { color: var(--mute); margin: 8px 0 36px; }
+  .prog { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .prog.flip .prog-pic { order: 2; }
+  .prog-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .prog-text { padding: 64px clamp(24px, 6vw, 88px); background: var(--mist); }
+  .prog.flip .prog-text { background: #fff; }
+  .code { font-family: var(--serif); font-size: 60px; color: var(--red); line-height: 1.2; margin: 0; }
+  .prog h3 { font-size: clamp(28px, 3vw, 40px); margin-top: 6px; }
+  .en { color: var(--mute); font-size: 15px; margin: 4px 0 18px; }
+  .prog dl { margin: 24px 0; }
+  .prog dt { font-weight: 700; margin-top: 12px; }
+  .prog dd { margin: 0; color: var(--ink-2); }
+
+  .news-sec { background: var(--mist); padding-block: 88px; }
+  .news-sec h2 { font-size: clamp(28px, 3.2vw, 40px); }
+  .news { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; margin-top: 32px; }
+  .feature { text-decoration: none; }
+  .feature :global(img) { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .feature .date { display: block; color: var(--mute); font-size: 14px; margin-top: 16px; }
+  .feature h3 { font-size: 24px; margin-top: 4px; }
+  .feature:hover h3 { color: var(--red); }
+
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
+  .people figure { margin: 0; }
+  .people :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; background: var(--mist); }
+  .people figcaption { margin-top: 12px; color: var(--mute); font-size: 15px; }
+  .people b { display: block; color: var(--ink); font-size: 18px; }
+
+  .apply { background: var(--ink); color: #fff; margin-top: 96px; }
+  .apply-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; padding-block: 72px; }
+  .apply h2 { font-size: clamp(28px, 3.2vw, 40px); }
+  .apply p { color: #c9cfdb; margin-top: 12px; }
+  .ticks { columns: 2; padding-left: 20px; color: #e4e8ef; }
+  .apply-box { background: #fff; color: var(--ink); padding: 32px; border-top: 4px solid var(--gold); }
+  .apply-box h3 { font-size: 22px; }
+  .apply-box ol { padding-left: 20px; }
+  .apply-box .small { font-size: 14px; color: var(--mute); }
+
+  .quick { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 28px; border: 1px solid var(--line); }
+  .quick a { padding: 22px 18px; border-left: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .quick a:first-child { border-left: 0; }
+  .quick a:hover { background: var(--mist); color: var(--red); }
+  .partners ul { columns: 3; padding-left: 20px; margin-top: 20px; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .tri { grid-template-columns: 1fr 1fr; height: 86vh; }
+    .tri :global(img:nth-child(3)) { display: none; }
+    .facts-in { grid-template-columns: 1fr 1fr; }
+    .facts-in div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .statement { padding-block: 64px 56px; }
+    .prog { grid-template-columns: 1fr; min-height: 0; }
+    .prog.flip .prog-pic { order: 0; }
+    .prog-pic :global(img) { aspect-ratio: 4/3; }
+    .prog-text { padding: 40px 24px; }
+    .news, .apply-in { grid-template-columns: 1fr; gap: 32px; }
+    .people { gap: 12px; }
+    .quick { grid-template-columns: 1fr 1fr; }
+    .quick a { border-left: 0; border-top: 1px solid var(--line); }
+    .partners ul, .ticks { columns: 1; }
+  }
+</style>

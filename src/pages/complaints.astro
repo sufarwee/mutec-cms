@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../data/site';
+---
+<Base title="ร้องเรียนและข้อเสนอแนะ" description={`ช่องทางร้องเรียน แจ้งเบาะแส และให้ข้อเสนอแนะต่อ${site.nameTh}`} breadcrumbs={[{ name: 'ร้องเรียน / ข้อเสนอแนะ', href: '/complaints' }]}>
+  <PageHead title="ร้องเรียนและข้อเสนอแนะ" lead="แจ้งปัญหา ร้องเรียน หรือเสนอแนะเรื่องการเรียนการสอนและการบริการของวิทยาลัยได้ตามช่องทางด้านล่าง ข้อมูลผู้ร้องเรียนจะถูกเก็บเป็นความลับ" />
+  <section class="section wrap narrow">
+    <h2>ร้องเรียนต่อวิทยาลัย</h2>
+    <ul>
+      <li>อีเมล <a class="link" href={`mailto:${site.email}?subject=ร้องเรียน/ข้อเสนอแนะ`}>{site.email}</a> (หัวเรื่อง: ร้องเรียน/ข้อเสนอแนะ)</li>
+      <li>โทร <a class="link" href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a></li>
+      <li>ส่งข้อความทาง <a class="link" href={site.facebook} rel="noopener">เพจ Facebook ของวิทยาลัย</a></li>
+      <li>ยื่นเป็นหนังสือที่สำนักงานวิทยาลัย {site.address}</li>
+    </ul>
+    <h2>ขั้นตอนและผู้รับผิดชอบ</h2>
+    <Pending what="ชื่อผู้รับผิดชอบเรื่องร้องเรียน ขั้นตอนการพิจารณา และระยะเวลาตอบกลับ" />
+    <h2>ร้องเรียนต่อหน่วยงานภายนอก</h2>
+    <ul>
+      <li><a class="link" href="https://anticorrupt.vec.go.th/" rel="noopener">ศูนย์ร้องเรียนการทุจริต สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)</a></li>
+      <li><a class="link" href="https://vecp.vec.go.th/" rel="noopener">สำนักบริหารการอาชีวศึกษาเอกชน (สอช.)</a></li>
+      <li><a class="link" href="https://www.nacc.go.th/allcomplaint" rel="noopener">สำนักงาน ป.ป.ช.</a></li>
+    </ul>
+  </section>
+</Base>
+<style>
+  h2 { font-size: 26px; margin: 40px 0 12px; }
+  h2:first-child { margin-top: 0; }
+  ul { padding-left: 22px; }
+</style>

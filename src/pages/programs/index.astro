@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import { site, admission, programs } from '../../data/site';
+const list = {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/programs/${p.slug}`, name: p.nameTh })),
+};
+---
+<Base title="หลักสูตร ปวช." description={`หลักสูตร${admission.level}ของ${site.nameTh}: สาขาเทคโนโลยีธุรกิจดิจิทัล (DBT) และสาขาภาษาต่างประเทศธุรกิจบริการ (FLS) ${admission.tuition}`} schema={[list]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }]}>
+  <PageHead title="หลักสูตร ปวช." lead={`${admission.level} 2 สาขา รับ${admission.requirement} ${admission.tuition} ${admission.structure}`} />
+  <section class="section wrap">
+    <div class="cols">
+      {programs.map((p, i) => (
+        <a class="p" href={`/programs/${p.slug}`}>
+          <Pic src={i ? 'photos/lab-5' : 'photos/lab-3'} alt={`นักเรียนสาขา${p.nameTh}`} widths={[500, 800]} sizes="(min-width: 900px) 50vw, 100vw" />
+          <span class="code">{p.code}</span>
+          <h2>{p.nameTh}</h2>
+          <p class="en">{p.nameEn}</p>
+          <p>{p.tagline}</p>
+          <span class="link">ดูรายละเอียดสาขา</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .p { text-decoration: none; }
+  .p :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .code { display: block; font-family: var(--serif); font-size: 48px; color: var(--red); margin-top: 20px; line-height: 1.2; }
+  .p h2 { font-size: 30px; }
+  .en { color: var(--mute); font-size: 15px; margin: 2px 0 12px; }
+  .p:hover h2 { color: var(--red); }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

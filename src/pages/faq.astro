@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+const faq = await getCollection('faq');
+const groups = [...new Set(faq.map((f) => f.data.group))];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.data.q, acceptedAnswer: { '@type': 'Answer', text: f.data.a } })),
+};
+---
+<Base title="คำถามที่พบบ่อย" description={`คำถามที่พบบ่อยเกี่ยวกับ${site.nameTh}: สาขาที่เปิดสอน ค่าเทอม ทุนการศึกษา การสมัครเรียน และอาชีพหลังเรียนจบ`} schema={[schema]} breadcrumbs={[{ name: 'คำถามที่พบบ่อย', href: '/faq' }]}>
+  <PageHead title="คำถามที่พบบ่อย" lead="ถ้าไม่เจอคำตอบที่ต้องการ โทรถามได้ที่ 095-185-3176 หรือทักเพจ Facebook ของวิทยาลัย" />
+  {groups.map((g) => (
+    <section class="section wrap narrow">
+      <h2>{g}</h2>
+      {faq.filter((f) => f.data.group === g).map((f) => (
+        <details id={f.id}>
+          <summary>{f.data.q}</summary>
+          <p>{f.data.a}</p>
+        </details>
+      ))}
+    </section>
+  ))}
+</Base>
+<style>
+  h2 { margin-bottom: 16px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 40px 18px 0; font-weight: 600; font-size: 18px; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 26px; color: var(--red); font-weight: 400; }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--ink-2); padding-bottom: 12px; }
+</style>

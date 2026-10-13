@@ -1,0 +1,6 @@
+---
+// แสดงเมื่อยังไม่มีข้อมูลจริงจากวิทยาลัย — ห้ามแต่งเนื้อหาแทน
+interface Props { what: string }
+const { what } = Astro.props;
+---
+<div class="pending" role="note"><b>รอข้อมูลจากวิทยาลัย:</b> {what}</div>

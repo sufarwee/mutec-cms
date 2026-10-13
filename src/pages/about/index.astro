@@ -1,0 +1,72 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pending from '../../components/Pending.astro';
+import Pic from '../../components/Pic.astro';
+import { site, partners } from '../../data/site';
+import { agencies } from '../../data/portal';
+const history = (await getEntry('pages', 'history'))!;
+const { Content } = await render(history);
+const sub = [
+  { name: 'สารจากผู้อำนวยการ', href: '/about/director' },
+  { name: 'ผู้บริหารและบุคลากร', href: '/about/people' },
+  { name: 'ข้อมูลสาธารณะ / เอกสารเผยแพร่', href: '/public-info' },
+];
+---
+<Base title="เกี่ยวกับเรา" description={history.data.description} breadcrumbs={[{ name: 'เกี่ยวกับเรา', href: '/about' }]}>
+  <PageHead title="เกี่ยวกับมูเทค" lead={`${site.nameTh} (${site.short}) สถานศึกษาอาชีวศึกษาเอกชน ภายใต้${site.foundation} ก่อตั้งปี ${site.founded}`}>
+    <nav class="subnav" aria-label="หัวข้อในหมวดเกี่ยวกับเรา">{sub.map((s) => <a href={s.href}>{s.name}</a>)}</nav>
+  </PageHead>
+
+  <section class="section wrap split">
+    <div>
+      <h2>ประวัติวิทยาลัย</h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <Pic src="photos/assembly" alt="นักเรียนมูเทคร่วมกิจกรรมในหอประชุม" widths={[500, 900, 1280]} sizes="(min-width: 900px) 45vw, 100vw" class="side-img" />
+  </section>
+
+  <section class="section wrap" id="philosophy">
+    <h2>ปรัชญา วิสัยทัศน์ และอัตลักษณ์</h2>
+    <dl class="ident">
+      <div><dt>คำขวัญ / ปรัชญา</dt><dd class="motto">{site.motto.join(' ')}</dd></div>
+      <div><dt>วิสัยทัศน์</dt><dd><Pending what="วิสัยทัศน์ตามแผนพัฒนาการจัดการศึกษาและ SAR ปีล่าสุด" /></dd></div>
+      <div><dt>พันธกิจ</dt><dd><Pending what="พันธกิจและเป้าประสงค์ของวิทยาลัย" /></dd></div>
+      <div><dt>อัตลักษณ์ / เอกลักษณ์</dt><dd><Pending what="อัตลักษณ์ เอกลักษณ์ สีประจำวิทยาลัย และความหมายของตราสัญลักษณ์" /></dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="structure">
+    <h2>โครงสร้างการบริหาร</h2>
+    <p class="sub">ผู้รับใบอนุญาต ผู้จัดการ และผู้อำนวยการ ดูได้ที่หน้า <a class="link" href="/about/people">ผู้บริหารและบุคลากร</a></p>
+    <Pending what="แผนภูมิโครงสร้างการบริหารสถานศึกษา และเลขที่ใบอนุญาตจัดตั้ง" />
+  </section>
+
+  <section class="section wrap" id="partners">
+    <h2>เครือข่ายความร่วมมือ (MOU / MOA)</h2>
+    <ul class="cols3">{partners.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  <section class="section wrap" id="agencies">
+    <h2>หน่วยงานต้นสังกัดและหน่วยงานที่เกี่ยวข้อง</h2>
+    <ul class="cols2">{agencies.map((a) => <li><a href={a.url} rel="noopener">{a.name}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .subnav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+  .subnav a { color: var(--red); font-weight: 600; text-underline-offset: 4px; }
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
+  .split h2 { margin-bottom: 16px; }
+  .split :global(.side-img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .ident { display: grid; gap: 0; margin-top: 24px; border-top: 1px solid var(--line); }
+  .ident div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ident dt { font-weight: 700; }
+  .ident dd { margin: 0; }
+  .motto { font-family: var(--serif); font-size: 26px; color: var(--red); }
+  #structure .sub { margin-bottom: 16px; }
+  .cols3 { columns: 3; padding-left: 20px; margin-top: 20px; }
+  .cols2 { columns: 2; padding-left: 20px; margin-top: 20px; }
+  .cols2 a { text-underline-offset: 3px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .ident div { grid-template-columns: 1fr; gap: 6px; } .cols3, .cols2 { columns: 1; } }
+</style>

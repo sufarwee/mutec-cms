@@ -1,0 +1,59 @@
+# หน้าแอดมินสำหรับครู/เจ้าหน้าที่ — https://app.pagescms.org (ล็อกอินด้วยบัญชี GitHub ที่มีสิทธิ์ใน repo นี้)
+# บันทึกแล้วจะ commit เข้า GitHub -> Cloudflare Pages build เว็บใหม่อัตโนมัติ (~1-2 นาที)
+media:
+  input: src/assets/news
+  output: ../../assets/news
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: news
+    label: ข่าวและประกาศ
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: หัวข้อข่าว, type: string, required: true }
+      - { name: date, label: วันที่ประกาศ, type: date, required: true }
+      - name: category
+        label: หมวด
+        type: select
+        required: true
+        options:
+          values: [ประกาศ, กิจกรรม, รับสมัคร, บริการ, ร่วมงานกับเรา]
+      - { name: summary, label: สรุปสั้น 1-2 ประโยค (แสดงในรายการข่าวและ Google), type: text, required: true }
+      - { name: cover, label: รูปปก (อัปโหลดรูปใหญ่ได้ ระบบแปลงเป็น WebP ให้เอง), type: image }
+      - { name: coverAlt, label: คำอธิบายรูปปก (สำหรับผู้พิการทางสายตาและ SEO), type: string }
+      - { name: gallery, label: รูปเพิ่มเติม, type: image, list: true }
+      - { name: draft, label: ฉบับร่าง (ยังไม่เผยแพร่), type: boolean, default: false }
+      - { name: body, label: เนื้อหาข่าว, type: rich-text }
+
+  - name: faq
+    label: คำถามที่พบบ่อย
+    type: file
+    path: src/data/faq.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: รหัส (ภาษาอังกฤษ ไม่ซ้ำ เช่น gen-7), type: string, required: true }
+      - { name: group, label: หมวด, type: string, required: true }
+      - { name: q, label: คำถาม, type: string, required: true }
+      - { name: a, label: คำตอบ, type: text, required: true }
+
+  - name: pages
+    label: หน้าเนื้อหา (ประวัติ / สารจากผู้อำนวยการ)
+    type: collection
+    path: src/content/pages
+    view:
+      fields: [title]
+    fields:
+      - { name: title, label: หัวข้อ, type: string, required: true }
+      - { name: description, label: คำอธิบายสำหรับ Google, type: text, required: true }
+      - { name: author, label: ผู้เขียน, type: string }
+      - { name: body, label: เนื้อหา, type: rich-text }

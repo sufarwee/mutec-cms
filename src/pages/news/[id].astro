@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { site, thaiDate } from '../../data/site';
+import { orgId } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const news = await getCollection('news', (n) => !n.data.draft);
+  return news.map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const others = (await getCollection('news', (x) => !x.data.draft && x.id !== n.id)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const cover = n.data.cover ? await getImage({ src: n.data.cover, width: 1200, format: 'webp' }) : null;
+// รูปในแกลเลอรี: คลิกแล้วเปิดรูปใหญ่ (WebP เช่นกัน)
+const gallery = await Promise.all((n.data.gallery ?? []).map(async (g) => ({ g, big: await getImage({ src: g, width: Math.min(g.width, 1600), format: 'webp' }) })));
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: n.data.title,
+  description: n.data.summary,
+  datePublished: n.data.date.toISOString(),
+  dateModified: n.data.date.toISOString(),
+  inLanguage: 'th-TH',
+  mainEntityOfPage: new URL(`/news/${n.id}`, site.url).href,
+  ...(cover ? { image: [new URL(cover.src, site.url).href] } : {}),
+  author: { '@id': orgId },
+  publisher: { '@id': orgId },
+  articleSection: n.data.category,
+};
+---
+<Base title={n.data.title} description={n.data.summary} type="article" image={n.data.cover} schema={[article]} breadcrumbs={[{ name: 'ข่าวและประกาศ', href: '/news' }, { name: n.data.title, href: `/news/${n.id}` }]}>
+  <article class="wrap art">
+    <header>
+      <p class="meta">{n.data.category} / <time datetime={n.data.date.toISOString().slice(0, 10)}>{thaiDate(n.data.date)}</time></p>
+      <h1>{n.data.title}</h1>
+      <p class="lead">{n.data.summary}</p>
+    </header>
+    {n.data.cover && (
+      <figure class="cover">
+        <Image src={n.data.cover} alt={n.data.coverAlt ?? n.data.title} format="webp" widths={[600, 900, 1200].filter((w) => w <= n.data.cover!.width)} sizes="(min-width: 900px) 760px, 100vw" loading="eager" />
+      </figure>
+    )}
+    <div class="prose"><Content /></div>
+    {n.data.embed && (
+      <div class="embed">
+        <iframe src={n.data.embed} title={n.data.title} loading="lazy"></iframe>
+        <p><a class="link" href={n.data.embed} rel="noopener">เปิดระบบในหน้าต่างใหม่</a></p>
+      </div>
+    )}
+    {gallery.length > 0 && (
+      <div class="gallery">
+        {gallery.map(({ g, big }, i) => (
+          <a href={big.src}><Image src={g} alt={`ภาพประกอบ ${i + 1}: ${n.data.title}`} format="webp" widths={[400, 800]} sizes="(min-width: 900px) 380px, 50vw" /></a>
+        ))}
+      </div>
+    )}
+  </article>
+  <section class="section wrap more">
+    <h2>ข่าวอื่น</h2>
+    <NewsList items={others} />
+  </section>
+</Base>
+<style>
+  .art { max-width: 808px; padding-top: 32px; }
+  .meta { color: var(--mute); font-size: 15px; }
+  h1 { font-size: clamp(30px, 4vw, 46px); }
+  .lead { font-size: 19px; color: var(--ink-2); margin-top: 16px; }
+  .cover { margin: 32px 0; }
+  .cover :global(img) { width: 100%; }
+  .embed iframe { width: 100%; height: 640px; border: 1px solid var(--line); }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .gallery :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .more { max-width: 808px; }
+  .more h2 { font-size: 26px; margin-bottom: 16px; }
+</style>

@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { site, admission, programs } from '../../data/site';
+import { orgId } from '../../data/schema';
+export function getStaticPaths() {
+  return programs.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const other = programs.find((x) => x.slug !== p.slug)!;
+const course = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: `${admission.level} สาขา${p.nameTh} (${p.code})`,
+  alternateName: p.nameEn,
+  description: p.about,
+  courseCode: p.code,
+  inLanguage: 'th',
+  educationalCredentialAwarded: admission.level,
+  coursePrerequisites: admission.requirement,
+  teaches: p.learn,
+  provider: { '@id': orgId },
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'THB', category: 'ไม่เก็บค่าเทอม' },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'onsite', location: site.address },
+};
+---
+<Base title={`สาขา${p.nameTh} (${p.code})`} description={`${admission.level} สาขา${p.nameTh} ${p.nameEn} ที่${site.nameTh}: ${p.about}`} schema={[course]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }, { name: p.nameTh, href: `/programs/${p.slug}` }]}>
+  <header class="wrap ph">
+    <div>
+      <p class="code">{p.code}</p>
+      <h1>สาขา{p.nameTh}</h1>
+      <p class="en">{p.nameEn} / {admission.level}</p>
+      <p class="lead">{p.about}</p>
+      <div class="actions"><a class="btn btn-red" href="/admission">สมัครเรียนสาขานี้</a><a class="btn btn-ghost" href="/faq">คำถามที่พบบ่อย</a></div>
+    </div>
+    <Pic src={p.slug === 'dbt' ? 'photos/lab-2' : 'photos/lab-5'} alt={`บรรยากาศการเรียนสาขา${p.nameTh}`} widths={[600, 1000]} sizes="(min-width: 900px) 45vw, 100vw" loading="eager" fetchpriority="high" class="hero-img" />
+  </header>
+
+  <section class="section wrap grid">
+    <div>
+      <h2>สิ่งที่ได้เรียน</h2>
+      <ul>{p.learn.map((l) => <li>{l}</li>)}</ul>
+      <h2>เหมาะกับใคร</h2>
+      <ul>{p.fit.map((l) => <li>{l}</li>)}</ul>
+      <h2>จบแล้วทำงานอะไรได้</h2>
+      <ul>{p.careers.map((l) => <li>{l}</li>)}</ul>
+      <h2>เรียนต่อสาขาไหนได้</h2>
+      <ul>{p.further.map((l) => <li>{l}</li>)}</ul>
+      <h2>โครงสร้างการเรียน</h2>
+      <p>{admission.structure}</p>
+    </div>
+    <aside>
+      <figure>
+        <Pic src={`posters/${p.poster}`} alt={`โปสเตอร์แนะนำสาขา${p.nameTh} รายละเอียดหลักสูตร สิทธิประโยชน์ และ QR Code สมัครเรียน`} widths={[400, 767]} sizes="360px" />
+        <figcaption>โปสเตอร์แนะนำสาขา (ปวช. 67)</figcaption>
+      </figure>
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <h2>สิทธิ์สำหรับนักเรียนมูเทค</h2>
+    <ul class="perks">{admission.perks.map((l) => <li>{l}</li>)}</ul>
+    <p class="also">สนใจอีกสาขา: <a class="link" href={`/programs/${other.slug}`}>สาขา{other.nameTh} ({other.code})</a></p>
+  </section>
+</Base>
+<style>
+  .ph { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 32px 56px; border-bottom: 1px solid var(--line); }
+  .code { font-family: var(--serif); font-size: 56px; color: var(--red); line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(32px, 4.4vw, 54px); }
+  .en { color: var(--mute); margin-top: 6px; }
+  .lead { font-size: 19px; color: var(--ink-2); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .ph :global(.hero-img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; }
+  .grid h2 { font-size: 26px; margin: 36px 0 10px; }
+  .grid h2:first-child { margin-top: 0; }
+  .grid ul { padding-left: 22px; color: var(--ink-2); }
+  aside figure { margin: 0; position: sticky; top: 100px; }
+  aside :global(img) { width: 100%; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+  .perks { columns: 2; padding-left: 22px; margin-top: 16px; }
+  .also { margin-top: 32px; }
+  @media (max-width: 900px) { .ph, .grid { grid-template-columns: 1fr; gap: 32px; } .perks { columns: 1; } aside figure { position: static; max-width: 420px; } }
+</style>

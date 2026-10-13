@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site, thaiDate } from '../../data/site';
+const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const cats = [...new Set(news.map((n) => n.data.category))];
+---
+<Base title="ข่าวและประกาศ" description={`ข่าว ประกาศ กิจกรรม และการรับสมัครของ${site.nameTh} (${site.short})`} breadcrumbs={[{ name: 'ข่าวและประกาศ', href: '/news' }]}>
+  <PageHead title="ข่าวและประกาศ" lead="ประกาศของวิทยาลัย กิจกรรม การรับสมัคร และบริการสำหรับนักเรียน">
+    <p class="cats">หมวด: {cats.join(', ')}</p>
+  </PageHead>
+  <section class="section wrap">
+    <div class="grid">
+      {news.map((n) => (
+        <a class="card" href={`/news/${n.id}`}>
+          <div class="thumb">
+            {n.data.cover
+              ? <Image src={n.data.cover} alt={n.data.coverAlt ?? ''} format="webp" widths={[400, 700]} sizes="(min-width: 900px) 33vw, 100vw" />
+              : <span class="ph">{n.data.category}</span>}
+          </div>
+          <span class="meta">{n.data.category} / <time datetime={n.data.date.toISOString().slice(0, 10)}>{thaiDate(n.data.date)}</time></span>
+          <h2>{n.data.title}</h2>
+          <p>{n.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { color: var(--mute); font-size: 15px; margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+  .card { text-decoration: none; display: block; }
+  .thumb { aspect-ratio: 16/10; background: var(--mist); overflow: hidden; }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .ph { display: grid; place-content: center; height: 100%; font-family: var(--serif); color: var(--mute); font-size: 22px; }
+  .meta { display: block; color: var(--mute); font-size: 14px; margin-top: 14px; }
+  .card h2 { font-size: 21px; margin: 4px 0 8px; }
+  .card p { color: var(--ink-2); font-size: 15px; }
+  .card:hover h2 { color: var(--red); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>

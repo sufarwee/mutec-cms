@@ -1,0 +1,13 @@
+---
+// รูปทุกรูปผ่านตัวนี้: แปลงเป็น WebP เท่านั้น + srcset + width/height ชัดเจน
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{png,jpg,jpeg,webp}', { eager: true });
+interface Props { src: string; alt: string; widths?: number[]; sizes?: string; class?: string; loading?: 'eager' | 'lazy'; fetchpriority?: 'high' | 'auto'; style?: string }
+const { src, alt, widths = [480, 800, 1200], sizes = '100vw', loading = 'lazy', ...rest } = Astro.props;
+const key = Object.keys(all).find((k) => k.includes(`/src/assets/${src}.`));
+if (!key) throw new Error(`ไม่พบรูป src/assets/${src}`);
+const img = all[key].default;
+const ws = [...new Set(widths.map((w) => Math.min(w, img.width)))];
+---
+<Image src={img} alt={alt} format="webp" quality={78} width={Math.min(Math.max(...widths), img.width)} widths={ws} sizes={sizes} loading={loading} {...rest} />

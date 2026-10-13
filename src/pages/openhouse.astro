@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pic from '../components/Pic.astro';
+import { site } from '../data/site';
+import { orgId } from '../data/schema';
+// ระบบ Google Apps Script ของงาน OpenHouse (จากเว็บเดิม www.mutec.ac.th/OpenHouse/*)
+const tools = [
+  { name: 'คู่มือการสมัครแข่งขัน', desc: 'วิธีลงทะเบียนและสมัครแข่งขันทีละขั้น', url: 'https://canva.link/maf3mraiqbhvb1g' },
+  { name: 'ตารางรายการแข่งขัน', desc: 'รายการแข่งขันทั้งหมด วัน เวลา และสถานที่', url: 'https://script.google.com/macros/s/AKfycbwzzg9LVZtbSkv6F-ZobC-OR-cVrD1maexBLg8zV-Eq-gUaKCw0YhzDTT5CquGpr4am/exec' },
+  { name: 'ลงทะเบียน / สมัครแข่งขัน', desc: 'สมัครทีมหรือผู้แข่งขัน', url: 'https://script.google.com/macros/s/AKfycbzYUUfpkhXNP_70yB5fJ9WaCTUkQw2koiadOEzes2JWZZlZcrc9IeGLSpVaZgjViwl9YA/exec' },
+  { name: 'สรุปผลการแข่งขัน', desc: 'ผลการแข่งขันทุกรายการ', url: 'https://script.google.com/macros/s/AKfycbyylevuiAjbIXrdNP6Dx6TcxGAj3gMpSsrca8N02BWbkfmX5qBiqzprELF8mWbe_-lN/exec' },
+  { name: 'ดาวน์โหลดเกียรติบัตร', desc: 'ค้นหาและดาวน์โหลดเกียรติบัตรของผู้เข้าแข่งขัน', url: 'https://script.google.com/macros/s/AKfycbxGbAZLGQkvaR34IGDSu60FBT0n7dkOFXh0YrPeh7BfYpA31zQcYNmCVj5cj3Qin-Cp/exec' },
+  { name: 'ระบบจัดการแข่งขัน (คณะกรรมการ)', desc: 'สำหรับคณะกรรมการและผู้ดูแลระบบเท่านั้น', url: 'https://mutecc.github.io/Vichakarn/' },
+];
+const event = {
+  '@context': 'https://schema.org', '@type': 'EducationEvent',
+  name: 'มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026 (Pataraya Synergy)',
+  startDate: '2026-09-24', endDate: '2026-09-26',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: 'โรงเรียนอิสลามวิทยามูลนิธิ', address: { '@type': 'PostalAddress', addressLocality: 'อำเภอสะบ้าย้อย', addressRegion: 'สงขลา', addressCountry: 'TH' } },
+  organizer: [{ '@type': 'Organization', name: 'โรงเรียนอิสลามวิทยามูลนิธิ', url: 'https://www.facebook.com/iwf.ac.th' }, { '@id': orgId }],
+  description: 'มหกรรมวิชาการและการแข่งขันทักษะสำหรับนักเรียนในอำเภอสะบ้าย้อย จังหวัดสงขลา',
+};
+---
+<Base title="OpenHouse 2026 ปาตารายอ" description="มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026 วันที่ 24–26 กันยายน 2569 ตารางแข่งขัน สมัครแข่งขัน ผลการแข่งขัน และดาวน์โหลดเกียรติบัตร" schema={[event]} breadcrumbs={[{ name: 'OpenHouse', href: '/openhouse' }]}>
+  <PageHead title="มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026" lead="จัดโดยโรงเรียนอิสลามวิทยามูลนิธิ ร่วมกับวิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์ ภายใต้โครงการ Pataraya Synergy วันที่ 24–26 กันยายน 2569" />
+  <section class="section wrap two">
+    <div>
+      <h2>ระบบของงาน</h2>
+      <ul class="tools">
+        {tools.map((t) => <li><a href={t.url} rel="noopener"><b>{t.name}</b><span>{t.desc}</span></a></li>)}
+      </ul>
+      <p class="fb">ติดตามข่าวสารเพิ่มเติมที่ <a class="link" href="https://www.facebook.com/iwf.ac.th" rel="noopener">เพจโรงเรียนอิสลามวิทยามูลนิธิ</a> และ <a class="link" href="/news/openhouse-2026">ข่าวประกาศรับสมัคร</a></p>
+    </div>
+    <Pic src="posters/openhouse-2026" alt="โปสเตอร์มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026 วันที่ 24-26 กันยายน 2569" widths={[600, 1000, 1280]} sizes="(min-width: 900px) 50vw, 100vw" class="poster" />
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .tools { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
+  .tools a { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .tools b { display: block; font-size: 18px; }
+  .tools span { color: var(--mute); font-size: 15px; }
+  .tools a:hover b { color: var(--red); }
+  .fb { margin-top: 24px; }
+  .two :global(.poster) { width: 100%; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

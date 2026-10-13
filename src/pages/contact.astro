@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../data/site';
+---
+<Base title="ติดต่อวิทยาลัย" description={`ติดต่อ${site.nameTh}: ${site.address} โทร ${site.phone.number} อีเมล ${site.email}`} breadcrumbs={[{ name: 'ติดต่อ', href: '/contact' }]}>
+  <PageHead title="ติดต่อวิทยาลัย" lead={site.nameTh} />
+  <section class="section wrap two">
+    <dl>
+      <div><dt>ที่อยู่</dt><dd>{site.address}<br /><a class="link" href={site.map} rel="noopener">เปิดแผนที่ใน Google Maps</a></dd></div>
+      <div><dt>โทรศัพท์</dt><dd><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a> ({site.phone.label})</dd></div>
+      <div><dt>อีเมล</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Facebook</dt><dd><a href={site.facebook} rel="noopener">facebook.com/mutec.ac.th</a></dd></div>
+      <div><dt>เวลาทำการ</dt><dd><Pending what="วันและเวลาทำการของสำนักงาน" /></dd></div>
+    </dl>
+    <div class="note">
+      <h2>เรื่องที่ติดต่อบ่อย</h2>
+      <ul>
+        <li><a class="link" href="/admission">สมัครเรียน</a></li>
+        <li><a class="link" href="/news/graduation-check">ตรวจสอบผู้สำเร็จการศึกษา</a></li>
+        <li><a class="link" href="/complaints">ร้องเรียน / ข้อเสนอแนะ</a></li>
+        <li><a class="link" href="/faq">คำถามที่พบบ่อย</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 700; }
+  dd { margin: 0; font-size: 18px; }
+  .note h2 { font-size: 24px; margin-bottom: 12px; }
+  .note ul { padding-left: 20px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } dl div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

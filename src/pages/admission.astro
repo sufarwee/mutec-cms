@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pending from '../components/Pending.astro';
+import Pic from '../components/Pic.astro';
+import { site, admission, programs } from '../data/site';
+---
+<Base title="สมัครเรียน ปวช." description={`สมัครเรียน${admission.level} ${site.nameTh} รับ${admission.requirement} ${admission.tuition} สมัครออนไลน์ได้ หรือสมัครที่วิทยาลัย มีหอพักและรถรับส่ง`} breadcrumbs={[{ name: 'สมัครเรียน', href: '/admission' }]}>
+  <PageHead title="สมัครเรียน ปวช. ปีการศึกษา 2569" lead={`รับ${admission.requirement} ${admission.tuition}`}>
+    <div class="actions"><a class="btn btn-red" href={admission.applyUrl} rel="noopener">สมัครออนไลน์</a><a class="btn btn-ghost" href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทรสอบถาม {site.phone.number}</a></div>
+  </PageHead>
+
+  <section class="section wrap steps">
+    <h2>ขั้นตอนการสมัคร</h2>
+    <ol>
+      <li><b>เลือกสาขา</b>{programs.map((p) => <a class="link" href={`/programs/${p.slug}`}>{p.nameTh} ({p.code})</a>)}</li>
+      <li><b>เตรียมเอกสาร</b>{admission.documents.join(', ')}</li>
+      <li><b>สมัคร</b>{admission.channels.join(', ')}</li>
+      <li><b>รอวิทยาลัยติดต่อกลับ</b>สอบถามเพิ่มเติม {site.phone.number} ({site.phone.label})</li>
+    </ol>
+  </section>
+
+  <section class="section wrap two">
+    <div>
+      <h2>ค่าเรียนและทุน</h2>
+      <p>{admission.tuition} (ประกาศค่าธรรมเนียมการศึกษา ปีการศึกษา 2568) และมีทุนการศึกษาสำหรับนักเรียนที่เรียนดี ขาดแคลนทุนทรัพย์ และทุนจากองค์กรพันธมิตร</p>
+      <p>นักเรียนที่ต้องการกู้ยืม ยื่นได้ผ่าน <a class="link" href="https://wsa.dsl.studentloan.or.th/" rel="noopener">ระบบ กยศ. (DSL)</a></p>
+      <h2>บริการและสวัสดิการ</h2>
+      <ul>{admission.services.map((s) => <li>{s}</li>)}</ul>
+      <h2>สิทธิ์สำหรับนักเรียนมูเทค</h2>
+      <ul>{admission.perks.map((s) => <li>{s}</li>)}</ul>
+      <h2>กำหนดการรับสมัคร</h2>
+      <Pending what="ปฏิทินการรับสมัครปีการศึกษา 2570 (ปี 2569 เปิดรับถึง 31 มีนาคม 2569)" />
+    </div>
+    <figure>
+      <Pic src="posters/admission-2569" alt="โปสเตอร์เปิดรับสมัครนักศึกษา ปวช. ถึง 31 มีนาคม 2569 สิทธิพิเศษ 35 คนแรก พร้อม QR Code สมัครเรียน" widths={[500, 900, 1414]} sizes="(min-width: 900px) 420px, 100vw" />
+      <figcaption>โปสเตอร์รับสมัคร ปีการศึกษา 2569</figcaption>
+    </figure>
+  </section>
+</Base>
+<style>
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .steps ol { list-style: none; counter-reset: s; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 14px; color: var(--ink-2); }
+  .steps li::before { content: counter(s); font-family: var(--serif); font-size: 40px; color: var(--red); display: block; line-height: 1.2; }
+  .steps li b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 4px; }
+  .steps li a { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 420px; gap: 64px; }
+  .two h2 { font-size: 26px; margin: 32px 0 10px; }
+  .two h2:first-child { margin-top: 0; }
+  .two ul { padding-left: 22px; }
+  figure { margin: 0; }
+  figure :global(img) { width: 100%; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+  @media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .steps ol { grid-template-columns: 1fr; } }
+</style>

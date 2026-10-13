@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../data/site';
+import { agencies } from '../data/portal';
+// เอกสารที่สถานศึกษาต้องจัดทำ/เปิดเผย — อ้างอิง RAGDATA/required-pages.md
+// เมื่อได้ไฟล์จริง: ใส่ไฟล์ PDF ใน public/documents/ แล้วเติม url ด้านล่าง
+const docs: { group: string; basis: string; items: { name: string; url?: string; what: string }[] }[] = [
+  { group: 'การประกันคุณภาพการศึกษา', basis: 'กฎกระทรวงการประกันคุณภาพการศึกษา พ.ศ. 2561', items: [
+    { name: 'รายงานผลการประเมินตนเอง (SAR)', what: 'SAR ปีการศึกษาล่าสุด และย้อนหลัง 2–3 ปี' },
+    { name: 'มาตรฐานการศึกษาของสถานศึกษาและค่าเป้าหมาย', what: 'ประกาศมาตรฐานการศึกษาของสถานศึกษา' },
+    { name: 'ผลการประเมินคุณภาพภายนอก (สมศ.)', what: 'รายงานผลการประเมินภายนอกรอบล่าสุด' },
+  ] },
+  { group: 'แผนและผลการดำเนินงาน', basis: 'แผนพัฒนาการจัดการศึกษาของสถานศึกษา', items: [
+    { name: 'แผนพัฒนาการจัดการศึกษา (แผนกลยุทธ์)', what: 'แผนพัฒนาการจัดการศึกษาฉบับปัจจุบัน' },
+    { name: 'แผนปฏิบัติการประจำปี', what: 'แผนปฏิบัติการประจำปีการศึกษาปัจจุบัน' },
+    { name: 'รายงานผลการดำเนินงานประจำปี', what: 'รายงานประจำปีล่าสุด' },
+  ] },
+  { group: 'ข้อมูลสถานศึกษา', basis: 'ข้อมูลพื้นฐานสำหรับผู้ปกครองและหน่วยงาน', items: [
+    { name: 'ข้อมูลนักเรียน (จำนวนตามสาขาและชั้นปี)', what: 'สถิตินักเรียนปีการศึกษาปัจจุบัน' },
+    { name: 'ปฏิทินการศึกษา', what: 'ปฏิทินการศึกษาปีการศึกษาปัจจุบัน' },
+    { name: 'ระเบียบและคู่มือนักเรียน', what: 'คู่มือนักเรียน ระเบียบการแต่งกาย และระเบียบการสอบ' },
+    { name: 'แบบฟอร์มสำหรับนักเรียน', what: 'ใบลา ใบคำร้อง และแบบฟอร์มอื่น' },
+  ] },
+];
+---
+<Base title="ข้อมูลสาธารณะและเอกสารเผยแพร่" description={`เอกสารเผยแพร่ของ${site.nameTh}: รายงานการประเมินตนเอง (SAR) แผนพัฒนาการจัดการศึกษา แผนปฏิบัติการประจำปี และข้อมูลสถานศึกษา`} breadcrumbs={[{ name: 'ข้อมูลสาธารณะ', href: '/public-info' }]}>
+  <PageHead title="ข้อมูลสาธารณะและเอกสารเผยแพร่" lead="เอกสารด้านคุณภาพการศึกษา แผนงาน และข้อมูลของวิทยาลัยที่เปิดเผยต่อสาธารณะ" />
+  {docs.map((d) => (
+    <section class="section wrap">
+      <h2>{d.group}</h2>
+      <p class="sub">{d.basis}</p>
+      <ul class="docs">
+        {d.items.map((i) => (
+          <li>
+            <span class="n">{i.name}</span>
+            {i.url ? <a class="link" href={i.url}>ดาวน์โหลด</a> : <Pending what={i.what} />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section class="section wrap">
+    <h2>หน่วยงานต้นสังกัดและกฎหมายที่เกี่ยวข้อง</h2>
+    <p class="sub">วิทยาลัยอาชีวศึกษาเอกชนอยู่ในกำกับของสำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.) ผ่านสำนักบริหารการอาชีวศึกษาเอกชน (สอช.)</p>
+    <ul class="links">{agencies.map((a) => <li><a href={a.url} rel="noopener">{a.name}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .docs { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
+  .docs li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .n { font-weight: 600; }
+  .links { columns: 2; padding-left: 20px; margin-top: 16px; }
+  @media (max-width: 800px) { .docs li { grid-template-columns: 1fr; gap: 8px; } .links { columns: 1; } }
+</style>

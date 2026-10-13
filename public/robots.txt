@@ -1,0 +1,27 @@
+# อนุญาตทั้ง search engine และ AI crawler ให้อ่านเว็บ เพื่อให้ AI (ChatGPT, Gemini, Claude, Perplexity) ตอบข้อมูลวิทยาลัยได้ถูกต้อง
+User-agent: *
+Allow: /
+Disallow: /preview/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.mutec.ac.th/sitemap-index.xml

@@ -1,0 +1,12 @@
+# URL เดิมของ Google Sites (www.mutec.ac.th) -> หน้าใหม่ (301 = ย้ายถาวร ไม่เสียอันดับ SEO)
+/Home                       /                 301
+/home                       /                 301
+/about-us                   /about            301
+/Director                   /about/director   301
+/director                   /about/director   301
+/FAQ                        /faq              301
+/it                         /portal           301
+/OpenHouse                  /openhouse        301
+/OpenHouse/*                /openhouse        301
+/openhouse/*                /openhouse        301
+/_downloads                 /public-info      301
