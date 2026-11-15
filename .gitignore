@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # ค่าลับสำหรับทดสอบ Pages Functions ในเครื่อง
 .dev.vars
+
+# ไฟล์ภายในของบริษัท ห้ามขึ้น GitHub
+RAGDATA/
