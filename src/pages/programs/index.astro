@@ -8,8 +8,8 @@ const list = {
   itemListElement: programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/programs/${p.slug}`, name: p.nameTh })),
 };
 ---
-<Base title="หลักสูตร ปวช." description={`หลักสูตร${admission.level}ของ${site.nameTh}: สาขาเทคโนโลยีธุรกิจดิจิทัล (DBT) และสาขาภาษาต่างประเทศธุรกิจบริการ (FLS) ${admission.tuition}`} schema={[list]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }]}>
-  <PageHead title="หลักสูตร ปวช." lead={`${admission.level} 2 สาขา รับ${admission.requirement} ${admission.tuition} ${admission.structure}`} />
+<Base title="หลักสูตร ปวช. 2 สาขา" description="หลักสูตร ปวช. ที่ MUTEC สะบ้าย้อย สงขลา: เทคโนโลยีธุรกิจดิจิทัล (DBT) และภาษาต่างประเทศธุรกิจบริการ (FLS) เรียนฟรี 3 ปี ฝึกงานจริง" schema={[list]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }]}>
+  <PageHead slot="head" title="หลักสูตร ปวช." lead={`${admission.level} 2 สาขา รับ${admission.requirement} ${admission.tuition} ${admission.structure}`} />
   <section class="section wrap">
     <div class="cols">
       {programs.map((p, i) => (

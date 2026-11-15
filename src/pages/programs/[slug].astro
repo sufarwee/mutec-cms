@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
+import LangTools from '../../components/LangTools.astro';
 import { site, admission, programs } from '../../data/site';
 import { orgId } from '../../data/schema';
 export function getStaticPaths() {
@@ -18,26 +19,30 @@ const course = {
   inLanguage: 'th',
   educationalCredentialAwarded: admission.level,
   coursePrerequisites: admission.requirement,
-  teaches: p.learn,
+  teaches: [...p.skills, ...p.learn],
   provider: { '@id': orgId },
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'THB', category: 'ไม่เก็บค่าเทอม' },
   hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'onsite', location: site.address },
 };
 ---
-<Base title={`สาขา${p.nameTh} (${p.code})`} description={`${admission.level} สาขา${p.nameTh} ${p.nameEn} ที่${site.nameTh}: ${p.about}`} schema={[course]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }, { name: p.nameTh, href: `/programs/${p.slug}` }]}>
-  <header class="wrap ph">
+<Base title={`ปวช. สาขา${p.nameTh} (${p.code})`} description={`ปวช. สาขา${p.nameTh} (${p.code}) ที่ MUTEC สะบ้าย้อย สงขลา เรียนฟรี ${p.tagline} ${p.tracks.map((t) => t.title).join(' และ ')}`} schema={[course]} breadcrumbs={[{ name: 'หลักสูตร', href: '/programs' }, { name: p.nameTh, href: `/programs/${p.slug}` }]}>
+  <header class="wrap ph" slot="head">
     <div>
       <p class="code">{p.code}</p>
       <h1>สาขา{p.nameTh}</h1>
       <p class="en">{p.nameEn} / {admission.level}</p>
       <p class="lead">{p.about}</p>
-      <div class="actions"><a class="btn btn-red" href="/admission">สมัครเรียนสาขานี้</a><a class="btn btn-ghost" href="/faq">คำถามที่พบบ่อย</a></div>
+      <div class="actions"><a class="btn btn-dark btn-big" href="/admission">สมัครเรียนสาขานี้</a><a class="btn btn-white btn-big" href="/faq">คำถามที่พบบ่อย</a></div>
     </div>
     <Pic src={p.slug === 'dbt' ? 'photos/lab-2' : 'photos/lab-5'} alt={`บรรยากาศการเรียนสาขา${p.nameTh}`} widths={[600, 1000]} sizes="(min-width: 900px) 45vw, 100vw" loading="eager" fetchpriority="high" class="hero-img" />
   </header>
 
   <section class="section wrap grid">
     <div>
+      <h2>แผนการเรียน</h2>
+      <div class="tracks">{p.tracks.map((t) => <div><b>{t.title}</b><span>{t.body}</span></div>)}</div>
+      <h2>ทักษะที่ได้ ({admission.notice})</h2>
+      <ul>{p.skills.map((l) => <li>{l}</li>)}</ul>
       <h2>สิ่งที่ได้เรียน</h2>
       <ul>{p.learn.map((l) => <li>{l}</li>)}</ul>
       <h2>เหมาะกับใคร</h2>
@@ -60,17 +65,22 @@ const course = {
   <section class="section wrap">
     <h2>สิทธิ์สำหรับนักเรียนมูเทค</h2>
     <ul class="perks">{admission.perks.map((l) => <li>{l}</li>)}</ul>
+    {p.slug === 'fls' && <LangTools title="เครื่องมือเรียนภาษาฟรี แนะนำสำหรับสาขานี้" />}
     <p class="also">สนใจอีกสาขา: <a class="link" href={`/programs/${other.slug}`}>สาขา{other.nameTh} ({other.code})</a></p>
   </section>
 </Base>
 <style>
-  .ph { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 32px 56px; border-bottom: 1px solid var(--line); }
-  .code { font-family: var(--serif); font-size: 56px; color: var(--red); line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(32px, 4.4vw, 54px); }
-  .en { color: var(--mute); margin-top: 6px; }
+  .ph { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 16px 0; }
+  .code { font-family: var(--display); font-weight: 700; font-size: 88px; color: var(--brown); line-height: .9; margin: 0 0 10px; letter-spacing: -0.03em; }
+  h1 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 900; }
+  .en { margin-top: 6px; font-weight: 600; }
   .lead { font-size: 19px; color: var(--ink-2); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .ph :global(.hero-img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .ph :global(.hero-img) { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 32px; border: 6px solid #fff; transform: rotate(2deg); box-shadow: 0 24px 48px rgba(45,23,0,.18); }
+  .tracks { display: grid; gap: 12px; }
+  .tracks div { background: var(--yel-l); border-radius: var(--r); padding: 20px 22px; }
+  .tracks b { display: block; font-size: 19px; }
+  .tracks span { color: var(--mute); }
   .grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; }
   .grid h2 { font-size: 26px; margin: 36px 0 10px; }
   .grid h2:first-child { margin-top: 0; }

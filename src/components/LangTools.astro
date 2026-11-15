@@ -1,0 +1,34 @@
+---
+// เครื่องมือเรียนภาษาฟรี (สาย FLS) — ใช้ในหน้า /admission และ /programs/fls
+import { languageTools } from '../data/site';
+import benefitIcons from '../data/benefit-icons.json';
+const icons = benefitIcons as Record<string, string>;
+interface Props { title?: string }
+const { title = 'เครื่องมือเรียนภาษาฟรี สำหรับสาย FLS' } = Astro.props;
+---
+<div class="lt">
+  <h3>{title}</h3>
+  <p class="lts">ใช้ได้ทุกคน ไม่ต้องยืนยันสถานะ แนะนำสำหรับฝึกภาษาอังกฤษ มลายู จีน และอาหรับนอกเวลาเรียน</p>
+  <div class="ltg">
+    {languageTools.map((t) => (
+      <a class="ltc" href={t.url} target="_blank" rel="noopener">
+        <span class="lti" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[t.key]} /></span>
+        <span class="ltt"><b>{t.name}</b><span>{t.detail}</span><small>{t.note}</small></span>
+      </a>
+    ))}
+  </div>
+</div>
+<style>
+  .lt { margin-top: 36px; background: var(--soft); border-radius: 32px; padding: 28px; }
+  .lt h3 { font-size: 22px; font-weight: 900; }
+  .lts { color: var(--mute); font-size: 14px; margin: 4px 0 18px; }
+  .ltg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+  .ltc { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; background: #fff; border-radius: 20px; padding: 16px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .ltc:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(45,23,0,.08); }
+  .lti svg { width: 44px; height: 44px; display: block; }
+  .ltt { display: flex; flex-direction: column; gap: 3px; }
+  .ltt b { font-size: 16px; }
+  .ltt span { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  .ltt small { font-size: 12px; color: var(--mid); font-weight: 700; }
+  @media (max-width: 560px) { .lt { padding: 18px 14px; border-radius: 24px; } }
+</style>

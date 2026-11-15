@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pic from '../components/Pic.astro';
+import { roadshow as r } from '../data/roadshow';
+import { site } from '../data/site';
+import { orgId } from '../data/schema';
+const provinces = [...new Set(r.schools.map((s) => s.province))];
+const tel = `tel:${r.phone.replaceAll('-', '')}`;
+const event = {
+  '@context': 'https://schema.org', '@type': 'EducationEvent',
+  name: r.title, description: r.intro,
+  startDate: r.bookingStart, endDate: r.bookingEnd,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: 'สถานศึกษาในสงขลา ยะลา ปัตตานี นราธิวาส', address: { '@type': 'PostalAddress', addressRegion: 'สงขลา', addressCountry: 'TH' } },
+  organizer: { '@id': orgId },
+  performer: { '@type': 'Person', name: 'ดัยลามี เบ็ญบาเห็ม', jobTitle: 'ผู้อำนวยการ' },
+  url: `${site.url}/roadshow`,
+};
+---
+<Base title="โรดโชว์แนะแนว ปวช. 2570 สงขลา ยะลา ปัตตานี นราธิวาส" description={`ผอ.วิทยาลัยมูเทคเดินทางแนะแนว ปวช. ถึงโรงเรียนในสงขลา ยะลา ปัตตานี นราธิวาส นัดหมายได้ ${r.bookingOpen} ฟรี`} image={undefined} schema={[event]} breadcrumbs={[{ name: 'โรดโชว์แนะแนว 2570', href: '/roadshow' }]}>
+  <PageHead slot="head" title={r.invite} lead={r.intro}>
+    <p class="dates"><span>นัดหมายได้ {r.bookingOpen}</span><span>เปิดรับสมัคร ปวช. {r.admissionOpen}</span></p>
+    <div class="actions">
+      <a class="btn btn-dark btn-big" href={r.bookingUrl} rel="noopener">นัดหมาย ผอ. เข้าพบ</a>
+      <a class="btn btn-white btn-big" href={tel}>โทร {r.phone}</a>
+    </div>
+  </PageHead>
+
+  <section class="section wrap why">
+    <div class="photo"><Pic src="photos/graduates" alt="ผู้สำเร็จการศึกษา ปวช. มูเทค ถ่ายภาพหมู่หน้าอาคารวิทยาลัย" widths={[400, 720]} sizes="(min-width: 900px) 46vw, 100vw" /></div>
+    <div>
+      <h2>ทำไมควรเชิญมูเทคเข้าแนะแนว</h2>
+      <p class="sub">ไม่ได้เสนอแค่ที่เรียนต่อ แต่เป็นทางเลือกที่จับต้องได้</p>
+      <ol class="reasons">{r.reasons.map((x) => <li><b>{x.title}</b><span>{x.body}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="hl">{r.highlights.map((h) => <div><b>{h.title}</b><span>{h.body}</span></div>)}</div>
+  </section>
+
+  <section class="section wrap speaker">
+    <div class="face"><Pic src="people/dailami" alt="นายดัยลามี เบ็ญบาเห็ม ผู้อำนวยการ" widths={[300, 600]} sizes="300px" /></div>
+    <div>
+      <h2>วิทยากรหลัก</h2>
+      <p class="name">{r.speaker.name}</p>
+      <p class="sub">{r.speaker.role} พร้อมเดินทางเข้าพบผู้บริหารและแนะแนว ม.3 ด้วยตนเอง</p>
+      <ul>{r.speaker.credentials.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>รูปแบบการเข้าพบ</h2>
+    <p class="sub">เลือกแพ็กเกจให้ตรงกับตารางของโรงเรียน</p>
+    <div class="pk">
+      {r.packages.map((p, i) => (
+        <div class={`pc c${i}`}>
+          <span class="pn">{p.name}</span>
+          <b>{p.tag} · {p.time}</b>
+          <ul>{p.items.map((x) => <li>{x}</li>)}</ul>
+          <span class="fit">{p.fit}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap" id="zones">
+    <h2>ตารางสัญจรตามโซน</h2>
+    <p class="sub">เดินสายตามโซน ไม่ข้ามเส้นทางในวันเดียวกัน รับได้ 1 โรงเรียนต่อรอบ ({r.slots.join(' / ')})</p>
+    <div class="zones">{r.zones.map((z) => <div><span class="zn">{z.zone}</span><b>{z.area}</b><span>{z.days}</span><span class="cnt">{z.count} สถานศึกษา</span></div>)}</div>
+  </section>
+
+  <section class="section wrap">
+    <div class="book">
+      <div>
+        <h2>นัดหมายลงพื้นที่</h2>
+        <p>กรอกแบบฟอร์มขอนัด ผอ.คูยา เข้าแนะแนว เลือกวันตามโซนของโรงเรียน ฝ่ายประสานงานจะโทรยืนยันกำหนดการอีกครั้ง</p>
+      </div>
+      <div class="bact">
+        <a class="btn btn-yel btn-big" href={r.bookingUrl} rel="noopener">เปิดแบบฟอร์มนัดหมาย</a>
+        <a class="btn btn-white" href={tel}>{r.phoneLabel} {r.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>สถานศึกษาในเส้นทางโรดโชว์ {r.schools.length} แห่ง</h2>
+    <p class="sub">โรงเรียนที่มีชั้น ม.3 ทั้ง สพฐ. และ สช. ใน 4 อำเภอของสงขลา และ 3 จังหวัดชายแดนภาคใต้</p>
+    {provinces.map((p) => (
+      <details class="prov">
+        <summary>จังหวัด{p} <span>{r.schools.filter((s) => s.province === p).length} แห่ง</span></summary>
+        <ul class="sl">
+          {r.schools.filter((s) => s.province === p).map((s) => (
+            <li><b>{s.name}</b><span>{s.affiliation} · {s.grades}</span><span>ต.{s.subdistrict} อ.{s.district}</span></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+</Base>
+<style>
+  .dates { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .dates span { background: var(--brown); color: var(--yel); font-weight: 700; padding: 4px 14px; border-radius: 999px; font-size: 15px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .photo :global(img) { width: 100%; border-radius: 32px; }
+  .reasons { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: n; }
+  .reasons li { counter-increment: n; padding: 16px 0 16px 56px; border-top: 2px solid var(--brown); position: relative; }
+  .reasons li::before { content: counter(n); position: absolute; left: 0; top: 10px; font-family: var(--display); font-size: 40px; color: var(--mid); line-height: 1; }
+  .reasons b { display: block; font-size: 20px; }
+  .reasons span { color: var(--mute); }
+  .hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .hl div { background: var(--yel-l); border-radius: var(--r); padding: 26px; }
+  .hl div:nth-child(2) { background: var(--brown); color: #fff; }
+  .hl div:nth-child(2) b { color: var(--yel); }
+  .hl b { display: block; font-size: 22px; font-weight: 900; }
+  .speaker { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+  .face :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; border-radius: 32px; }
+  .name { font-size: 24px; font-weight: 800; margin: 12px 0 0; }
+  .speaker ul { padding-left: 22px; }
+  .pk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .pc { border-radius: 32px; padding: 30px; display: flex; flex-direction: column; background: var(--soft); }
+  .c1 { background: var(--brown); color: #fff; }
+  .pn { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; }
+  .c1 .pn { color: var(--yel); }
+  .pc b { margin: 8px 0 12px; font-size: 18px; }
+  .pc ul { padding-left: 20px; margin: 0 0 16px; }
+  .fit { margin-top: auto; font-size: 14px; opacity: .8; }
+  .zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .zones div { border: 2px solid var(--brown); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 2px; }
+  .zn { font-weight: 800; color: var(--mid); }
+  .zones b { font-size: 21px; }
+  .cnt { margin-top: 8px; font-size: 14px; color: var(--mute); }
+  .book { background: var(--brown); color: #fff; border-radius: 48px; padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+  .book h2 { color: var(--yel); }
+  .book p { color: #e8d9c4; margin-top: 10px; }
+  .bact { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .prov { border-bottom: 1px solid var(--line); }
+  .prov:first-of-type { margin-top: 24px; border-top: 1px solid var(--line); }
+  .prov summary { cursor: pointer; padding: 18px 0; font-size: 20px; font-weight: 800; list-style: none; display: flex; justify-content: space-between; }
+  .prov summary::-webkit-details-marker { display: none; }
+  .prov summary span { font-size: 15px; color: var(--mute); font-weight: 600; }
+  .sl { list-style: none; padding: 0 0 20px; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .sl li { background: var(--soft); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; font-size: 14px; color: var(--mute); }
+  .sl b { color: var(--brown); font-size: 16px; }
+  @media (max-width: 960px) {
+    .why, .speaker, .book { grid-template-columns: 1fr; }
+    .hl, .pk { grid-template-columns: 1fr; }
+    .zones, .sl { grid-template-columns: 1fr 1fr; }
+    .face { max-width: 260px; }
+    .book { padding: 36px 24px; border-radius: 32px; }
+  }
+  @media (max-width: 560px) { .zones, .sl { grid-template-columns: 1fr; } }
+</style>

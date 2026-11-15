@@ -1,17 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Pic from '../components/Pic.astro';
-import { site } from '../data/site';
-import { orgId } from '../data/schema';
-// ระบบ Google Apps Script ของงาน OpenHouse (จากเว็บเดิม www.mutec.ac.th/OpenHouse/*)
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import { site } from '../../data/site';
+import { orgId } from '../../data/schema';
+import { openhouseApps, openhouseGuide, openhouseAdmin } from '../../data/openhouse';
 const tools = [
-  { name: 'คู่มือการสมัครแข่งขัน', desc: 'วิธีลงทะเบียนและสมัครแข่งขันทีละขั้น', url: 'https://canva.link/maf3mraiqbhvb1g' },
-  { name: 'ตารางรายการแข่งขัน', desc: 'รายการแข่งขันทั้งหมด วัน เวลา และสถานที่', url: 'https://script.google.com/macros/s/AKfycbwzzg9LVZtbSkv6F-ZobC-OR-cVrD1maexBLg8zV-Eq-gUaKCw0YhzDTT5CquGpr4am/exec' },
-  { name: 'ลงทะเบียน / สมัครแข่งขัน', desc: 'สมัครทีมหรือผู้แข่งขัน', url: 'https://script.google.com/macros/s/AKfycbzYUUfpkhXNP_70yB5fJ9WaCTUkQw2koiadOEzes2JWZZlZcrc9IeGLSpVaZgjViwl9YA/exec' },
-  { name: 'สรุปผลการแข่งขัน', desc: 'ผลการแข่งขันทุกรายการ', url: 'https://script.google.com/macros/s/AKfycbyylevuiAjbIXrdNP6Dx6TcxGAj3gMpSsrca8N02BWbkfmX5qBiqzprELF8mWbe_-lN/exec' },
-  { name: 'ดาวน์โหลดเกียรติบัตร', desc: 'ค้นหาและดาวน์โหลดเกียรติบัตรของผู้เข้าแข่งขัน', url: 'https://script.google.com/macros/s/AKfycbxGbAZLGQkvaR34IGDSu60FBT0n7dkOFXh0YrPeh7BfYpA31zQcYNmCVj5cj3Qin-Cp/exec' },
-  { name: 'ระบบจัดการแข่งขัน (คณะกรรมการ)', desc: 'สำหรับคณะกรรมการและผู้ดูแลระบบเท่านั้น', url: 'https://mutecc.github.io/Vichakarn/' },
+  ...openhouseApps.map((x) => ({ name: x.name, desc: x.desc, url: `/openhouse/${x.slug}` })),
+  { name: openhouseGuide.name, desc: 'วิธีลงทะเบียนและสมัครแข่งขันทีละขั้น (Canva)', url: openhouseGuide.url },
+  { name: openhouseAdmin.name, desc: 'สำหรับคณะกรรมการและผู้ดูแลระบบเท่านั้น', url: openhouseAdmin.url },
 ];
 const event = {
   '@context': 'https://schema.org', '@type': 'EducationEvent',
@@ -24,13 +21,19 @@ const event = {
 };
 ---
 <Base title="OpenHouse 2026 ปาตารายอ" description="มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026 วันที่ 24–26 กันยายน 2569 ตารางแข่งขัน สมัครแข่งขัน ผลการแข่งขัน และดาวน์โหลดเกียรติบัตร" schema={[event]} breadcrumbs={[{ name: 'OpenHouse', href: '/openhouse' }]}>
-  <PageHead title="มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026" lead="จัดโดยโรงเรียนอิสลามวิทยามูลนิธิ ร่วมกับวิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์ ภายใต้โครงการ Pataraya Synergy วันที่ 24–26 กันยายน 2569" />
+  <PageHead slot="head" title="มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026" lead="จัดโดยโรงเรียนอิสลามวิทยามูลนิธิ ร่วมกับวิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์ ภายใต้โครงการ Pataraya Synergy วันที่ 24–26 กันยายน 2569" />
   <section class="section wrap two">
     <div>
       <h2>ระบบของงาน</h2>
       <ul class="tools">
-        {tools.map((t) => <li><a href={t.url} rel="noopener"><b>{t.name}</b><span>{t.desc}</span></a></li>)}
+        {tools.map((t) => <li><a href={t.url} rel={t.url.startsWith('http') ? 'noopener' : undefined}><b>{t.name}</b><span>{t.desc}</span></a></li>)}
       </ul>
+      <p><a class="link" href="https://maps.app.goo.gl/Fsa4oCgg3egwmeqT8" rel="noopener">เปิดแผนที่สถานที่จัดงาน (Google Maps)</a></p>
+      <dl class="oc">
+        <div><dt>ฝ่ายจัดการแข่งขัน</dt><dd><a href="tel:0935938239">093-593-8239</a></dd></div>
+        <div><dt>ฝ่ายประสานงาน</dt><dd><a href="tel:0652652280">065-265-2280</a></dd></div>
+        <div><dt>ออกแบบและพัฒนาระบบ</dt><dd>นายเอกวิทย์ สมาน <a href="tel:0952200855">095-220-0855</a></dd></div>
+      </dl>
       <p class="fb">ติดตามข่าวสารเพิ่มเติมที่ <a class="link" href="https://www.facebook.com/iwf.ac.th" rel="noopener">เพจโรงเรียนอิสลามวิทยามูลนิธิ</a> และ <a class="link" href="/news/openhouse-2026">ข่าวประกาศรับสมัคร</a></p>
     </div>
     <Pic src="posters/openhouse-2026" alt="โปสเตอร์มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026 วันที่ 24-26 กันยายน 2569" widths={[600, 1000, 1280]} sizes="(min-width: 900px) 50vw, 100vw" class="poster" />
@@ -44,6 +47,10 @@ const event = {
   .tools span { color: var(--mute); font-size: 15px; }
   .tools a:hover b { color: var(--red); }
   .fb { margin-top: 24px; }
+  .oc { margin: 28px 0 0; display: grid; gap: 10px; }
+  .oc div { background: var(--soft); border-radius: 18px; padding: 12px 18px; }
+  .oc dt { font-size: 13px; color: var(--mute); }
+  .oc dd { margin: 0; font-weight: 700; }
   .two :global(.poster) { width: 100%; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 </style>

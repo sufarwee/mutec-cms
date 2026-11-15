@@ -7,6 +7,9 @@
 /FAQ                        /faq              301
 /it                         /portal           301
 /OpenHouse                  /openhouse        301
-/OpenHouse/*                /openhouse        301
-/openhouse/*                /openhouse        301
+/OpenHouse/schedule         /openhouse/schedule     301
+/OpenHouse/submit           /openhouse/register     301
+/OpenHouse/award            /openhouse/awards       301
+/OpenHouse/cerf-download    /openhouse/certificate  301
+/OpenHouse/SOP              https://canva.link/maf3mraiqbhvb1g 302
 /_downloads                 /public-info      301

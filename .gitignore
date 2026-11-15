@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# ค่าลับสำหรับทดสอบ Pages Functions ในเครื่อง
+.dev.vars

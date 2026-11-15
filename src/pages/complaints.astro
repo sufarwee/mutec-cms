@@ -5,7 +5,7 @@ import Pending from '../components/Pending.astro';
 import { site } from '../data/site';
 ---
 <Base title="ร้องเรียนและข้อเสนอแนะ" description={`ช่องทางร้องเรียน แจ้งเบาะแส และให้ข้อเสนอแนะต่อ${site.nameTh}`} breadcrumbs={[{ name: 'ร้องเรียน / ข้อเสนอแนะ', href: '/complaints' }]}>
-  <PageHead title="ร้องเรียนและข้อเสนอแนะ" lead="แจ้งปัญหา ร้องเรียน หรือเสนอแนะเรื่องการเรียนการสอนและการบริการของวิทยาลัยได้ตามช่องทางด้านล่าง ข้อมูลผู้ร้องเรียนจะถูกเก็บเป็นความลับ" />
+  <PageHead slot="head" title="ร้องเรียนและข้อเสนอแนะ" lead="แจ้งปัญหา ร้องเรียน หรือเสนอแนะเรื่องการเรียนการสอนและการบริการของวิทยาลัยได้ตามช่องทางด้านล่าง ข้อมูลผู้ร้องเรียนจะถูกเก็บเป็นความลับ" />
   <section class="section wrap narrow">
     <h2>ร้องเรียนต่อวิทยาลัย</h2>
     <ul>
@@ -28,4 +28,5 @@ import { site } from '../data/site';
   h2 { font-size: 26px; margin: 40px 0 12px; }
   h2:first-child { margin-top: 0; }
   ul { padding-left: 22px; }
+  li { overflow-wrap: anywhere; }
 </style>

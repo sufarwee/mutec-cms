@@ -1,0 +1,450 @@
+[
+ {
+  "name": "โรงเรียนสะบ้าย้อยวิทยา",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "สะบ้าย้อย"
+ },
+ {
+  "name": "โรงเรียนเขาแดงกุศลวิทยา",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "เขาแดง"
+ },
+ {
+  "name": "โรงเรียนอิสลามวิทยามูลนิธิ",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "จะแหน"
+ },
+ {
+  "name": "โรงเรียนบาโงยดริยันอิสลามศึกษา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "จะแหน"
+ },
+ {
+  "name": "โรงเรียนอิรชาดุลอิสลามียะห์",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "จะแหน"
+ },
+ {
+  "name": "โรงเรียนศาสน์มุสลิมวิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "ทุ่งพอ"
+ },
+ {
+  "name": "โรงเรียนธรรมคีรีวิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.6",
+  "district": "สะบ้าย้อย",
+  "province": "สงขลา",
+  "subdistrict": "ธารคีรี"
+ },
+ {
+  "name": "โรงเรียนเทพา",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "เทพา",
+  "province": "สงขลา",
+  "subdistrict": "เทพา"
+ },
+ {
+  "name": "โรงเรียนเทพพิทยาภาณุมาศ",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "เทพา",
+  "province": "สงขลา",
+  "subdistrict": "ลำไพล"
+ },
+ {
+  "name": "โรงเรียนสุขสวัสดิ์วิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "เทพา",
+  "province": "สงขลา",
+  "subdistrict": "ลำไพล"
+ },
+ {
+  "name": "โรงเรียนดารุสสลามศึกษา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "เทพา",
+  "province": "สงขลา",
+  "subdistrict": "เทพา"
+ },
+ {
+  "name": "โรงเรียนทางธรรมวิทยามูลนิธิ",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "ม.1–ม.3",
+  "district": "เทพา",
+  "province": "สงขลา",
+  "subdistrict": "ปากบาง"
+ },
+ {
+  "name": "โรงเรียนนาทวีวิทยาคม",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "นาทวี",
+  "province": "สงขลา",
+  "subdistrict": "คลองทราย"
+ },
+ {
+  "name": "โรงเรียนจะนะวิทยา",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "สะกอม"
+ },
+ {
+  "name": "โรงเรียนจะนะชนูปถัมภ์",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "คู"
+ },
+ {
+  "name": "โรงเรียนจะโหนงพิทยาคม",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "จะโหนง"
+ },
+ {
+  "name": "โรงเรียนไม้แก่นประชาอุทิศ",
+  "affiliation": "สพฐ. (สพม.สงขลา สตูล)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "สะพานไม้แก่น"
+ },
+ {
+  "name": "โรงเรียนแสงธรรมวิทยามูลนิธิ",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "บ้านนา"
+ },
+ {
+  "name": "โรงเรียนมุสลิมจะนะศึกษา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "ม.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "บ้านนา"
+ },
+ {
+  "name": "โรงเรียนสรรเสริญอิสลาม",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "จะนะ",
+  "province": "สงขลา",
+  "subdistrict": "จะโหนง"
+ },
+ {
+  "name": "โรงเรียนยะหาศิรยานุกูล",
+  "affiliation": "สพฐ. (สพม.ยะลา)",
+  "grades": "ม.1–ม.6",
+  "district": "ยะหา",
+  "province": "ยะลา",
+  "subdistrict": "ยะหา"
+ },
+ {
+  "name": "โรงเรียนกาบังพิทยาคม",
+  "affiliation": "สพฐ. (สพม.ยะลา)",
+  "grades": "ม.1–ม.6",
+  "district": "กาบัง",
+  "province": "ยะลา",
+  "subdistrict": "กาบัง"
+ },
+ {
+  "name": "โรงเรียนสันติศาสตร์วิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.6",
+  "district": "กาบัง",
+  "province": "ยะลา",
+  "subdistrict": "กาบัง"
+ },
+ {
+  "name": "โรงเรียนแสงสวรรค์ศาสตร์",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "ยะหา",
+  "province": "ยะลา",
+  "subdistrict": "กาตอง"
+ },
+ {
+  "name": "โรงเรียนอนุบาลมุสลิมวิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "ยะหา",
+  "province": "ยะลา",
+  "subdistrict": "ยะหา"
+ },
+ {
+  "name": "โรงเรียนอรุณวิทยานุกูล",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.3",
+  "district": "ยะหา",
+  "province": "ยะลา",
+  "subdistrict": "ปะแต"
+ },
+ {
+  "name": "โรงเรียนกรงปินังพิทยาคม",
+  "affiliation": "สพฐ. (สพม.ยะลา)",
+  "grades": "ม.1–ม.6",
+  "district": "กรงปินัง",
+  "province": "ยะลา",
+  "subdistrict": "กรงปินัง"
+ },
+ {
+  "name": "โรงเรียนดารุลฮาดิษ",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "เตรียมอนุบาล–ม.3",
+  "district": "กรงปินัง",
+  "province": "ยะลา",
+  "subdistrict": "กรงปินัง"
+ },
+ {
+  "name": "โรงเรียนจิตภักดีวิทยากรงปินัง",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "กรงปินัง",
+  "province": "ยะลา",
+  "subdistrict": "สะเอะ"
+ },
+ {
+  "name": "โรงเรียนปัญญาวิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.3",
+  "district": "กรงปินัง",
+  "province": "ยะลา",
+  "subdistrict": "กรงปินัง"
+ },
+ {
+  "name": "โรงเรียนพัฒนาวิทยา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "เมืองยะลา",
+  "province": "ยะลา",
+  "subdistrict": "สะเตง"
+ },
+ {
+  "name": "โรงเรียนดารุลฮูดาห์วิทยา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "อ.1–ม.6",
+  "district": "รามัน",
+  "province": "ยะลา",
+  "subdistrict": "วังพญา"
+ },
+ {
+  "name": "โรงเรียนมะฮัดดะวะห์อิสลามียะห์",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "ม.1–ม.6",
+  "district": "รามัน",
+  "province": "ยะลา",
+  "subdistrict": "ตะโละหะลอ"
+ },
+ {
+  "name": "โรงเรียนโคกโพธิ์วิทยา",
+  "affiliation": "สพฐ. (สพม.ปัตตานี)",
+  "grades": "ม.1–ม.6",
+  "district": "โคกโพธิ์",
+  "province": "ปัตตานี",
+  "subdistrict": "โคกโพธิ์"
+ },
+ {
+  "name": "โรงเรียนสันติศาสน์วิทยา",
+  "affiliation": "สช. (เอกชนสงเคราะห์)",
+  "grades": "อ.1–ม.3",
+  "district": "โคกโพธิ์",
+  "province": "ปัตตานี",
+  "subdistrict": "โคกโพธิ์"
+ },
+ {
+  "name": "โรงเรียนยะรังพิทยาคาร",
+  "affiliation": "สพฐ. (สพม.ปัตตานี)",
+  "grades": "ม.1–ม.6",
+  "district": "ยะรัง",
+  "province": "ปัตตานี",
+  "subdistrict": "ยะรัง"
+ },
+ {
+  "name": "โรงเรียนดารุสสอลีฮีน",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.3",
+  "district": "ยะรัง",
+  "province": "ปัตตานี",
+  "subdistrict": "เขาตูม"
+ },
+ {
+  "name": "โรงเรียนบ่อซันพัฒนา",
+  "affiliation": "สช. (เอกชนสอนศาสนา)",
+  "grades": "ม.1–ม.3",
+  "district": "ยะรัง",
+  "province": "ปัตตานี",
+  "subdistrict": "ปิตูมุดี"
+ },
+ {
+  "name": "โรงเรียนอนุบาลแสงสันติปอซัน",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "ยะรัง",
+  "province": "ปัตตานี",
+  "subdistrict": "ปิตูมุดี"
+ },
+ {
+  "name": "โรงเรียนมายอเวทยังคาร",
+  "affiliation": "สพฐ. (สพม.ปัตตานี)",
+  "grades": "ม.1–ม.6",
+  "district": "มายอ",
+  "province": "ปัตตานี",
+  "subdistrict": "มายอ"
+ },
+ {
+  "name": "โรงเรียนอรุณศาสน์ศึกษา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "มายอ",
+  "province": "ปัตตานี",
+  "subdistrict": "สาคอบน"
+ },
+ {
+  "name": "โรงเรียนมุสลิมสันติชน",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "มายอ",
+  "province": "ปัตตานี",
+  "subdistrict": "ถนน"
+ },
+ {
+  "name": "โรงเรียนทุ่งยางแดงพิทยาคม",
+  "affiliation": "สพฐ. (สพม.ปัตตานี)",
+  "grades": "ม.1–ม.6",
+  "district": "ทุ่งยางแดง",
+  "province": "ปัตตานี",
+  "subdistrict": "ตะโละแมะนา"
+ },
+ {
+  "name": "โรงเรียนสามัคคีธรรมวิทยา",
+  "affiliation": "สช. (เอกชนสงเคราะห์)",
+  "grades": "อ.1–ม.3",
+  "district": "ทุ่งยางแดง",
+  "province": "ปัตตานี",
+  "subdistrict": "ปากู"
+ },
+ {
+  "name": "โรงเรียนพัฒนศาสตร์",
+  "affiliation": "สช. (เอกชนสงเคราะห์)",
+  "grades": "อ.1–ม.3",
+  "district": "ทุ่งยางแดง",
+  "province": "ปัตตานี",
+  "subdistrict": "น้ำดำ"
+ },
+ {
+  "name": "โรงเรียนเจริญศรีศึกษา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "เมืองปัตตานี",
+  "province": "ปัตตานี",
+  "subdistrict": "รูสะมิแล"
+ },
+ {
+  "name": "โรงเรียนบาเจาะ",
+  "affiliation": "สพฐ. (สพม.นราธิวาส)",
+  "grades": "ม.1–ม.6",
+  "district": "บาเจาะ",
+  "province": "นราธิวาส",
+  "subdistrict": "บาเจาะ"
+ },
+ {
+  "name": "โรงเรียนดาริลรอฮีมวิทยา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.3",
+  "district": "บาเจาะ",
+  "province": "นราธิวาส",
+  "subdistrict": "กาเยาะมาตี"
+ },
+ {
+  "name": "โรงเรียนจะแนะวิทยา",
+  "affiliation": "สพฐ. (สพม.นราธิวาส)",
+  "grades": "ม.1–ม.6",
+  "district": "จะแนะ",
+  "province": "นราธิวาส",
+  "subdistrict": "จะแนะ"
+ },
+ {
+  "name": "โรงเรียนอิสลามจิตตปัญญา",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "ม.1–ม.6",
+  "district": "จะแนะ",
+  "province": "นราธิวาส",
+  "subdistrict": "ช้างเผือก"
+ },
+ {
+  "name": "โรงเรียนศรีสาครวิทยาเวทย์",
+  "affiliation": "สพฐ. (สพม.นราธิวาส)",
+  "grades": "ม.1–ม.6",
+  "district": "ศรีสาคร",
+  "province": "นราธิวาส",
+  "subdistrict": "ซากอ"
+ },
+ {
+  "name": "โรงเรียนญะบัลนูร",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "ศรีสาคร",
+  "province": "นราธิวาส",
+  "subdistrict": "ตะมะยูง"
+ },
+ {
+  "name": "โรงเรียนสัมพันธ์วิทยา",
+  "affiliation": "สพฐ. (สพม.นราธิวาส)",
+  "grades": "ม.1–ม.6",
+  "district": "เจาะไอร้อง",
+  "province": "นราธิวาส",
+  "subdistrict": "จวบ"
+ },
+ {
+  "name": "โรงเรียนอัลเราะห์มานอนุสรณ์",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "อ.1–ม.3",
+  "district": "เจาะไอร้อง",
+  "province": "นราธิวาส",
+  "subdistrict": "จวบ"
+ },
+ {
+  "name": "โรงเรียนร่มเกล้า",
+  "affiliation": "สพฐ. (สพม.นราธิวาส)",
+  "grades": "ม.1–ม.6",
+  "district": "ยี่งอ",
+  "province": "นราธิวาส",
+  "subdistrict": "ยี่งอ"
+ },
+ {
+  "name": "โรงเรียนอิสลามวิทยานุสรณ์",
+  "affiliation": "สช. (เอกชนสามัญ)",
+  "grades": "เตรียมอนุบาล–ม.3",
+  "district": "ยี่งอ",
+  "province": "นราธิวาส",
+  "subdistrict": "ลุโบะบือซา"
+ }
+]

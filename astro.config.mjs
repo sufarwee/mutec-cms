@@ -6,6 +6,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.mutec.ac.th',
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (p) => !p.includes('/preview/') })],
+  integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

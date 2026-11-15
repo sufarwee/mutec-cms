@@ -1,57 +1,267 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Pending from '../components/Pending.astro';
 import Pic from '../components/Pic.astro';
-import { site, admission, programs } from '../data/site';
+import LangTools from '../components/LangTools.astro';
+import { site, admission, programs, studentBenefits } from '../data/site';
+import { orgId } from '../data/schema';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+// โปสเตอร์รับสมัครจากเว็บเดิม (www.mutec.ac.th/admission + Blogger) — กดดูรูปใหญ่ (WebP)
+const posterFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/posters/*.{png,jpg}', { eager: true });
+const posterList = [
+  { key: 'admission-2568', title: 'แบนเนอร์เปิดรับสมัคร 2 สาขา' },
+  { key: 'dbt', title: 'แนะนำสาขาเทคโนโลยีธุรกิจดิจิทัล (DBT)' },
+  { key: 'fls', title: 'แนะนำสาขาภาษาต่างประเทศธุรกิจบริการ (FLS)' },
+  { key: 'admission-2569', title: 'โปสเตอร์รับสมัคร ปีการศึกษา 2569' },
+  { key: 'admission-qr-2570', title: 'QR ระบบรับสมัคร ปีการศึกษา 2570' },
+];
+const posters = await Promise.all(posterList.map(async (p) => {
+  const img = Object.entries(posterFiles).find(([k]) => k.includes(`/posters/${p.key}.`))![1].default;
+  return { ...p, img, big: await getImage({ src: img, width: Math.min(img.width, 1600), format: 'webp' }) };
+}));
+const big = (k: string) => posters.find((p) => p.key === k)!;
+const rows: { label: string; get: (p: (typeof programs)[number]) => string[] }[] = [
+  { label: 'เรียนอะไร', get: (p) => p.learn },
+  { label: 'แผนการเรียน', get: (p) => p.tracks.map((t) => t.title) },
+  { label: 'เหมาะกับใคร', get: (p) => p.fit },
+  { label: 'จบแล้วทำงานอะไร', get: (p) => p.careers },
+  { label: 'เรียนต่อสาขา', get: (p) => p.further },
+];
+import benefitIcons from '../data/benefit-icons.json';
+const tel = (n: string) => `tel:${n.replaceAll('-', '')}`;
+const events = admission.rounds.map((r) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: `${r.title} รับสมัคร ปวช. ${admission.year}`, description: r.body,
+  eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: site.nameTh, address: site.address }, organizer: { '@id': orgId },
+}));
 ---
-<Base title="สมัครเรียน ปวช." description={`สมัครเรียน${admission.level} ${site.nameTh} รับ${admission.requirement} ${admission.tuition} สมัครออนไลน์ได้ หรือสมัครที่วิทยาลัย มีหอพักและรถรับส่ง`} breadcrumbs={[{ name: 'สมัครเรียน', href: '/admission' }]}>
-  <PageHead title="สมัครเรียน ปวช. ปีการศึกษา 2569" lead={`รับ${admission.requirement} ${admission.tuition}`}>
-    <div class="actions"><a class="btn btn-red" href={admission.applyUrl} rel="noopener">สมัครออนไลน์</a><a class="btn btn-ghost" href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทรสอบถาม {site.phone.number}</a></div>
+<Base title={`สมัครเรียน ปวช. ${admission.year} เรียนฟรี สงขลา`} description={`รับสมัคร ปวช. ${admission.year} ที่ MUTEC สะบ้าย้อย สงขลา 4 รอบ 1 พ.ย. 2569 – 20 พ.ค. 2570 เรียนฟรี รับจบ ม.3 ไม่จำกัดเพศและศาสนา สมัครออนไลน์ได้`} breadcrumbs={[{ name: 'สมัครเรียน', href: '/admission' }]}>
+  <PageHead slot="head" title={`สมัครเรียน ปวช. ${admission.year}`} lead={`${admission.notice} ประกาศ ${admission.announced} เปิดรับ 2 สาขา ${admission.tuition}`}>
+    <div class="actions">
+      <a class="btn btn-dark btn-big" href={admission.applyUrl} target="_blank" rel="noopener">สมัครออนไลน์</a>
+      <a class="btn btn-white btn-big" href={tel(site.phone.number)}>โทร {site.phone.number}</a>
+    </div>
   </PageHead>
 
-  <section class="section wrap steps">
-    <h2>ขั้นตอนการสมัคร</h2>
-    <ol>
-      <li><b>เลือกสาขา</b>{programs.map((p) => <a class="link" href={`/programs/${p.slug}`}>{p.nameTh} ({p.code})</a>)}</li>
-      <li><b>เตรียมเอกสาร</b>{admission.documents.join(', ')}</li>
-      <li><b>สมัคร</b>{admission.channels.join(', ')}</li>
-      <li><b>รอวิทยาลัยติดต่อกลับ</b>สอบถามเพิ่มเติม {site.phone.number} ({site.phone.label})</li>
+  <section class="section wrap">
+    <h2>รอบรับสมัคร</h2>
+    <ol class="rounds">
+      {admission.rounds.map((r) => <li><time>{r.when}</time><b>{r.title}</b><span>{r.body}</span></li>)}
     </ol>
+    <div class="after">
+      {admission.after.map((a) => <div><time>{a.when}</time><b>{a.title}</b><span>{a.body}</span></div>)}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>เปิดรับสมัคร 2 สาขา</h2>
+    <p class="sub">เรียนฟรีตลอดหลักสูตร รับวุฒิ ม.3 หรือเทียบเท่า สายอาชีพที่ตลาดต้องการ</p>
+    <a class="banner" href={admission.applyUrl} rel="noopener" aria-label="ทักแชทสมัครเรียนทาง Messenger">
+      <Pic src="posters/admission-2568" alt="แบนเนอร์เปิดรับสมัครนักเรียนใหม่ ปวช. 2 สาขา ภาษาต่างประเทศธุรกิจบริการ และเทคโนโลยีธุรกิจดิจิทัล เรียนฟรีตลอดหลักสูตร รับวุฒิ ม.3 หรือเทียบเท่า" widths={[640, 1000, 1280]} sizes="(min-width: 1280px) 1216px, 100vw" />
+    </a>
+    <div class="duo">
+      {programs.map((p) => (
+        <figure class="poster">
+          <a href={big(p.poster).big.src} target="_blank" rel="noopener" class="pfr" aria-label={`ดูโปสเตอร์${p.nameTh}ขนาดใหญ่`}>
+            <Pic src={`posters/${p.poster}`} alt={`โปสเตอร์แนะนำสาขา${p.nameTh} (${p.code}): สาขานี้เกี่ยวกับอะไร เหมาะกับใคร เรียนจบแล้วทำอะไร วิธีสมัคร และสิทธิ์สำหรับนักเรียนมูเทค`} widths={[400, 600, 767]} sizes="(min-width: 900px) 560px, 100vw" />
+          </a>
+          <figcaption>
+            <b>{p.code}</b><span>{p.nameTh}</span>
+            <div class="pact"><a class="btn btn-dark" href={admission.applyUrl} target="_blank" rel="noopener">สมัครสาขานี้</a><a class="btn btn-ghost" href={`/programs/${p.slug}`}>รายละเอียดสาขา</a></div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 
   <section class="section wrap two">
     <div>
-      <h2>ค่าเรียนและทุน</h2>
-      <p>{admission.tuition} (ประกาศค่าธรรมเนียมการศึกษา ปีการศึกษา 2568) และมีทุนการศึกษาสำหรับนักเรียนที่เรียนดี ขาดแคลนทุนทรัพย์ และทุนจากองค์กรพันธมิตร</p>
-      <p>นักเรียนที่ต้องการกู้ยืม ยื่นได้ผ่าน <a class="link" href="https://wsa.dsl.studentloan.or.th/" rel="noopener">ระบบ กยศ. (DSL)</a></p>
-      <h2>บริการและสวัสดิการ</h2>
-      <ul>{admission.services.map((s) => <li>{s}</li>)}</ul>
-      <h2>สิทธิ์สำหรับนักเรียนมูเทค</h2>
-      <ul>{admission.perks.map((s) => <li>{s}</li>)}</ul>
-      <h2>กำหนดการรับสมัคร</h2>
-      <Pending what="ปฏิทินการรับสมัครปีการศึกษา 2570 (ปี 2569 เปิดรับถึง 31 มีนาคม 2569)" />
+      <h2>ใครสมัครได้</h2>
+      <ul>{admission.eligible.map((e) => <li>{e}</li>)}</ul>
+      <h2>เอกสารที่ต้องเตรียม</h2>
+      <ul>{admission.documents.map((d) => <li>{d}</li>)}</ul>
+      <h2>ช่องทางสมัคร</h2>
+      <ul>{admission.channels.map((d) => <li>{d}</li>)}</ul>
+      <p class="note">ก่อนติดต่อห้องทะเบียน เตรียม{admission.applicantPrep}</p>
+      <h2>เลือกสาขา</h2>
+      <div class="progs">{programs.map((p) => <a href={`/programs/${p.slug}`}><b>{p.code}</b>{p.nameTh}</a>)}</div>
     </div>
-    <figure>
-      <Pic src="posters/admission-2569" alt="โปสเตอร์เปิดรับสมัครนักศึกษา ปวช. ถึง 31 มีนาคม 2569 สิทธิพิเศษ 35 คนแรก พร้อม QR Code สมัครเรียน" widths={[500, 900, 1414]} sizes="(min-width: 900px) 420px, 100vw" />
-      <figcaption>โปสเตอร์รับสมัคร ปีการศึกษา 2569</figcaption>
-    </figure>
+    <aside>
+      <div class="qr">
+        <Pic src="posters/admission-qr-2570" alt="QR Code ระบบรับสมัครออนไลน์ MUTEC ปีการศึกษา 2570" widths={[300, 600]} sizes="300px" />
+        <p>สแกนเพื่อเข้าระบบรับสมัคร</p>
+        <a class="btn btn-dark" href={admission.systemUrl} rel="noopener">เปิดระบบรับสมัคร</a>
+      </div>
+      <div class="contact">
+        <b>สอบถาม</b>
+        <a href={tel(site.phone.number)}>{site.phone.number}</a> {site.phone.label}<br />
+        <a href={tel(site.phone2.number)}>{site.phone2.number}</a> {site.phone2.label}<br />
+        เปิดทำการ {site.hours}
+      </div>
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <div class="why">
+      <div>
+        <h2>ทำไมเรียนที่มูเทค</h2>
+        <p class="q">“เรียนกับเรา 5 เทอม เพื่อเตรียมสู่การไปฝึกงานในสถานที่จริง 1 เทอม มีทั้งภาครัฐและเอกชน หากสมรรถนะตรงกับที่ตลาดต้องการ ก็พร้อมทำงานได้ทันที”</p>
+        <p class="src">จากแบนเนอร์รับสมัครของวิทยาลัย</p>
+      </div>
+      <ul class="whyl">
+        <li><b>เรียนฟรีตลอดหลักสูตร</b>รับวุฒิ ม.3 หรือเทียบเท่า</li>
+        <li><b>5 + 1 ภาคเรียน</b>เรียนที่วิทยาลัย 5 เทอม ฝึกงานจริง 1 เทอม</li>
+        <li><b>สายอาชีพ</b>ปวช. 2 สาขาที่ตลาดแรงงานต้องการ</li>
+        <li><b>ปอเนาะอาชีวะ</b>หอพักและการดูแลแบบปอเนาะ มีรถรับส่ง</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>เทียบ 2 สาขาก่อนเลือก</h2>
+    <div class="cmp" role="table" aria-label="เปรียบเทียบสาขา DBT และ FLS">
+      <div class="cr ch" role="row">
+        <span role="columnheader"></span>
+        {programs.map((p) => <a role="columnheader" href={`/programs/${p.slug}`}><b>{p.code}</b>{p.nameTh}</a>)}
+      </div>
+      {rows.map((r) => (
+        <div class="cr" role="row">
+          <span class="cl" role="rowheader">{r.label}</span>
+          {programs.map((p) => <ul role="cell">{r.get(p).map((x) => <li>{x}</li>)}</ul>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>สิทธิ์ของนักเรียนที่ได้รับคัดเลือก</h2>
+    <div class="ben">{admission.benefits.map((b) => <div>{b}</div>)}</div>
+    <h3 class="h3">บริการและสวัสดิการ</h3>
+    <div class="chips">{admission.services.concat(admission.perks).map((s) => <span>{s}</span>)}</div>
+  </section>
+  <section class="section wrap">
+    <h2 id="benefits">สิ่งที่นักเรียนจะได้รับ</h2>
+    <p class="sub">เครื่องมือเรียนและทำงานระดับมืออาชีพ ใช้ได้ตั้งแต่วันแรกที่เข้าเรียน</p>
+    {[
+      { kind: 'given', title: 'วิทยาลัยมอบให้', sub: 'ได้ทันทีเมื่อเป็นนักเรียนมูเทค' },
+      { kind: 'edu', title: 'สิทธิ์ด้านการศึกษาจากผู้ให้บริการ', sub: 'ใช้ได้เมื่อวิทยาลัยเปิดบัญชีให้ หรือนักเรียนยืนยันสถานะตามเงื่อนไขของแต่ละราย' },
+      { kind: 'free', title: 'แหล่งเรียนออนไลน์ฟรี', sub: 'ใช้ได้ทุกคน ไม่ต้องยืนยันสถานะ' },
+    ].map((g) => (
+      <div class="bgrp">
+        <h3 class="bgh">{g.title}<span>{g.sub}</span></h3>
+        <div class="bf">
+          {studentBenefits.filter((b) => b.kind === g.kind).map((b) => (
+            <div class="bc">
+              <span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={(benefitIcons as Record<string, string>)[b.key]} /></span>
+              <b>{b.name}</b>
+              <span class="bd">{b.detail}</span>
+              <small>{b.note}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <LangTools />
+    <p class="fine">สิทธิ์ของ Microsoft, Google, Figma, Adobe, JetBrains, Autodesk, AWS, GitHub และพันธมิตรใน GitHub Student Pack เป็นโปรแกรมด้านการศึกษาของผู้ให้บริการ ใช้ได้เมื่อวิทยาลัยเปิดบัญชีให้หรือนักเรียนยืนยันสถานะ เงื่อนไขและพื้นที่จัดเก็บอาจเปลี่ยนตามนโยบายของผู้ให้บริการและของวิทยาลัย (ข้อมูล ต.ค. 2569)</p>
   </section>
 </Base>
 <style>
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .steps ol { list-style: none; counter-reset: s; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 14px; color: var(--ink-2); }
-  .steps li::before { content: counter(s); font-family: var(--serif); font-size: 40px; color: var(--red); display: block; line-height: 1.2; }
-  .steps li b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 4px; }
-  .steps li a { display: block; }
-  .two { display: grid; grid-template-columns: 1fr 420px; gap: 64px; }
-  .two h2 { font-size: 26px; margin: 32px 0 10px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .rounds { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .rounds li { background: var(--soft); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+  .rounds li:nth-child(odd) { background: var(--yel-l); }
+  .rounds time { font-weight: 800; color: var(--mid); font-size: 15px; }
+  .rounds b { font-size: 20px; line-height: 1.3; }
+  .rounds span { color: var(--mute); font-size: 15px; }
+  .after { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+  .after div { background: var(--brown); color: #fff; border-radius: 999px; padding: 10px 22px; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .after time { color: var(--yel); font-weight: 700; font-size: 14px; }
+  .after span { color: #d9c4a8; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 340px; gap: 64px; }
+  .two h2 { font-size: 28px; margin: 36px 0 10px; }
   .two h2:first-child { margin-top: 0; }
   .two ul { padding-left: 22px; }
-  figure { margin: 0; }
-  figure :global(img) { width: 100%; border: 1px solid var(--line); }
-  figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
-  @media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .steps ol { grid-template-columns: 1fr; } }
+  .note { background: var(--soft); border-radius: 18px; padding: 14px 18px; color: var(--mute); font-size: 15px; margin-top: 16px; }
+  .progs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .progs a { text-decoration: none; background: var(--brown); color: #fff; border-radius: var(--r); padding: 22px; font-weight: 700; }
+  .progs a:nth-child(2) { background: var(--yel-l); color: var(--brown); }
+  .progs b { display: block; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--yel); }
+  .progs a:nth-child(2) b { color: var(--mid); }
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  .qr { background: var(--yel); border-radius: 32px; padding: 24px; text-align: center; }
+  .qr :global(img) { width: 100%; border-radius: 20px; }
+  .qr p { font-weight: 700; margin: 12px 0; }
+  .contact { background: var(--soft); border-radius: var(--r); padding: 22px; font-size: 15px; color: var(--mute); line-height: 1.9; }
+  .contact b { display: block; color: var(--brown); font-size: 18px; }
+  .contact a { color: var(--brown); font-weight: 700; }
+  .ben { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+  .ben div { border: 2px solid var(--brown); border-radius: var(--r); padding: 20px; font-weight: 600; }
+  .h3 { font-size: 22px; margin: 40px 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span { background: var(--soft); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+  .banner { display: block; margin-top: 24px; border-radius: 32px; overflow: hidden; box-shadow: 0 18px 40px rgba(45,23,0,.14); transition: transform .25s; }
+  .banner:hover { transform: translateY(-4px); }
+  .banner :global(img) { width: 100%; height: auto; display: block; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+  .poster { margin: 0; background: var(--soft); border-radius: 32px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .pfr { display: block; border-radius: 22px; overflow: hidden; background: #fff; }
+  .pfr :global(img) { width: 100%; height: auto; display: block; }
+  .poster figcaption { display: flex; flex-direction: column; gap: 4px; padding: 0 6px 6px; }
+  .poster figcaption b { font-family: var(--display); font-size: 36px; line-height: 1; color: var(--mid); }
+  .poster figcaption span { font-weight: 800; font-size: 20px; }
+  .pact { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; background: var(--brown); color: #fff; border-radius: 40px; padding: 44px; align-items: center; }
+  .why h2 { color: var(--yel); }
+  .q { font-size: clamp(20px, 2vw, 26px); font-weight: 700; line-height: 1.6; margin: 16px 0 6px; }
+  .src { color: #c9b39a; font-size: 14px; margin: 0; }
+  .whyl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .whyl li { background: rgba(255,255,255,.07); border-radius: 20px; padding: 18px; color: #e8d9c4; font-size: 15px; }
+  .whyl b { display: block; color: var(--yel); font-size: 18px; }
+  .cmp { margin-top: 24px; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 2px var(--line); }
+  .cr { display: grid; grid-template-columns: 180px repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .cr > * { padding: 16px 20px; margin: 0; }
+  .ch { border-top: 0; }
+  .ch a { text-decoration: none; font-weight: 800; background: var(--brown); color: #fff; }
+  .ch a:last-child { background: var(--yel-l); color: var(--brown); }
+  .ch b { display: block; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--yel); }
+  .ch a:last-child b { color: var(--mid); }
+  .cl { font-weight: 800; background: var(--soft); }
+  .cr ul { padding-left: 20px; font-size: 15px; color: var(--ink-2); }
+  .bgrp + .bgrp { margin-top: 32px; }
+  .bgh { font-size: 20px; font-weight: 900; margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .bgh span { font-size: 14px; font-weight: 500; color: var(--mute); }
+  .bf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; margin-top: 24px; }
+  .bc { background: #fff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 1.5px var(--line); transition: transform .2s, box-shadow .2s; }
+  .bc:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px var(--line), 0 12px 26px rgba(45,23,0,.08); }
+  .bi { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(45,23,0,.10); margin-bottom: 6px; }
+  .bi svg { width: 30px; height: 30px; }
+  .bc b { font-size: 17px; line-height: 1.35; }
+  .bd { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+  .bc small { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--mid); font-weight: 700; }
+  .fine { font-size: 12px; color: var(--mute); margin-top: 16px; max-width: 70em; }
+  .pg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+  .pc { text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+  .pimg { aspect-ratio: 3/4; background: var(--soft); border-radius: 22px; overflow: hidden; position: relative; transition: transform .2s; }
+  .pimg :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .pc:hover .pimg { transform: translateY(-4px); }
+  .pt { font-weight: 700; font-size: 15px; line-height: 1.45; }
+  @media (max-width: 1000px) {
+    .why { grid-template-columns: 1fr; padding: 28px; border-radius: 28px; }
+    .duo { grid-template-columns: 1fr; }
+    .banner { border-radius: 20px; }
+    .cr { grid-template-columns: 110px repeat(2, minmax(0, 1fr)); }
+    .cr > * { padding: 12px; } .rounds { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .bf { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bc { padding: 14px; border-radius: 18px; }
+    .bi { width: 40px; height: 40px; }
+    .bi svg { width: 24px; height: 24px; }
+    .bc b { font-size: 15px; }
+    .bd { font-size: 13px; }
+    .bc small { font-size: 11px; }
+    .whyl { grid-template-columns: 1fr; }
+    .cr { grid-template-columns: 1fr 1fr; }
+    .cl { grid-column: 1 / -1; }
+    .ch span { display: none; } .rounds { grid-template-columns: 1fr; } }
 </style>

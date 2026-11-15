@@ -8,7 +8,7 @@ import { orgId } from '../../data/schema';
 const people = [...leaders.map((l) => ({ n: l.name, r: l.role })), ...advisors.map((a) => ({ n: a.name, r: 'ที่ปรึกษา' }))].map((p) => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.n, jobTitle: p.r, affiliation: { '@id': orgId } }));
 ---
 <Base title="ผู้บริหารและบุคลากร" description={`ผู้บริหาร คณะที่ปรึกษา และบุคลากรของ${site.nameTh}`} schema={people} breadcrumbs={[{ name: 'เกี่ยวกับเรา', href: '/about' }, { name: 'ผู้บริหารและบุคลากร', href: '/about/people' }]}>
-  <PageHead title="ผู้บริหารและบุคลากร" />
+  <PageHead slot="head" title="ผู้บริหารและบุคลากร" />
   <section class="section wrap">
     <h2>ผู้บริหาร</h2>
     <div class="grid g3">
@@ -40,8 +40,8 @@ const people = [...leaders.map((l) => ({ n: l.name, r: l.role })), ...advisors.m
 </Base>
 <style>
   .grid { display: grid; gap: 32px 24px; margin-top: 28px; }
-  .g3 { grid-template-columns: repeat(3, 1fr); }
-  .g6 { grid-template-columns: repeat(6, 1fr); gap: 28px 16px; }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; }
   figure { margin: 0; }
   figure :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; background: var(--mist); }
   figcaption { margin-top: 10px; color: var(--mute); font-size: 14px; line-height: 1.6; }
@@ -49,6 +49,6 @@ const people = [...leaders.map((l) => ({ n: l.name, r: l.role })), ...advisors.m
   .g3 figcaption b { font-size: 18px; }
   .more { margin-top: 20px; }
   .sub { margin-bottom: 16px; }
-  @media (max-width: 900px) { .g6 { grid-template-columns: repeat(3, 1fr); } .g3 { gap: 12px; } }
+  @media (max-width: 900px) { .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g3 { gap: 12px; } }
   @media (max-width: 560px) { .g6 { grid-template-columns: 1fr 1fr; } }
 </style>

@@ -1,34 +1,52 @@
 ---
+// footer แบบ 2: เส้นน้ำตาลหนา + 4 คอลัมน์ + คำว่า MUTEC ตัวใหญ่
 import Pic from './Pic.astro';
 import { site } from '../data/site';
 import { nav, footerLinks } from '../data/nav';
 ---
 <footer class="site-foot">
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <Pic src="brand/logo" alt="" widths={[128]} sizes="64px" class="foot-logo" />
-      <p><b>{site.nameTh}</b><br />{site.nameEn}</p>
-      <address>{site.address}</address>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <b class="fname">{site.nameTh}</b>
+        <span class="fen">{site.nameEn}</span>
+        <address>{site.address}</address>
+        <p class="fhours"><span>เวลาทำการ</span>{site.hours}</p>
+      </div>
+      <div>
+        <h2>ติดต่อ</h2>
+        <dl class="fc">
+          <div><dt>{site.phone.label}</dt><dd><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a></dd></div>
+          <div><dt>{site.phone2.label}</dt><dd><a href={`tel:${site.phone2.number.replaceAll('-', '')}`}>{site.phone2.number}</a></dd></div>
+          <div><dt>อีเมล</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>ติดตาม</dt><dd><a href={site.facebook} rel="noopener">Facebook</a> · <a href={site.map} rel="noopener">แผนที่</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>เมนู</h2>
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>ข้อมูลและนโยบาย</h2>
+        <ul>{footerLinks.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
+      </div>
     </div>
-    <div>
-      <h2>ติดต่อ</h2>
-      <ul>
-        <li><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทร {site.phone.number}</a> ({site.phone.label})</li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href={site.facebook} rel="noopener">Facebook: mutec.ac.th</a></li>
-        <li><a href={site.map} rel="noopener">แผนที่ Google Maps</a></li>
-      </ul>
+    <p class="foot-word" aria-hidden="true">MUTEC</p>
+    <div class="foot-band">
+      <Pic src="brand/footer-banner" alt={`${site.nameTh} Panitchayakan Muhammadi Technological College`} widths={[640, 1280]} sizes="(min-width: 900px) 760px, 100vw" class="foot-banner" />
+      <div class="social">
+        <span>ช่องทางการติดต่อ</span>
+        <ul>
+          <li><a class="s-fb" href={site.facebook} rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.9-6 5.9-6 .8 0 2.1.2 2.7.3v3.3l-1.5-.1c-2 0-2.7.7-2.7 2.7V12h3.9l-.7 3.7h-3.2v8.2C19.5 23.1 24 18.1 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.3 9.1 11.7Z"/></svg></span>Facebook</a></li>
+          <li><a class="s-map" href={site.map} rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5a8 8 0 0 0-8 8c0 5.9 7.2 12.4 7.5 12.7a.8.8 0 0 0 1 0c.3-.3 7.5-6.8 7.5-12.7a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></span>แผนที่</a></li>
+          <li><a class="s-mail" href={`mailto:${site.email}`}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 6.6C2 5.2 3.2 4 4.6 4h14.8C20.8 4 22 5.2 22 6.6v10.8c0 1.4-1.2 2.6-2.6 2.6H4.6A2.6 2.6 0 0 1 2 17.4V6.6Zm2.3-.2 7.7 5.7 7.7-5.7H4.3ZM20 8.4l-7.4 5.5a1 1 0 0 1-1.2 0L4 8.4v9c0 .3.3.6.6.6h14.8c.3 0 .6-.3.6-.6v-9Z"/></svg></span>อีเมล</a></li>
+          <li><a class="s-tel" href={`tel:${site.phone.number.replaceAll('-', '')}`}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.4 2.2c.6-.3 1.3-.1 1.6.5l1.8 3.4c.3.6.2 1.2-.2 1.6L9 9.2c.9 2.3 3.5 4.9 5.8 5.8l1.5-1.6c.4-.4 1.1-.5 1.6-.2l3.4 1.8c.6.3.8 1 .5 1.6l-1.2 2.6c-.4.9-1.4 1.4-2.4 1.3C10 19.7 4.3 14 3.5 6.2c-.1-1 .4-2 1.3-2.4l2.6-1.6Z"/></svg></span>โทร</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h2>เมนู</h2>
-      <ul>{nav.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
+    <div class="foot-bottom">
+      <p>© {new Date().getFullYear()} {site.nameTh} ภายใต้{site.foundation}</p>
+      <p>{site.motto.join(' ')} · ออกแบบและพัฒนาเว็บไซต์โดย <b>SufarweeDeDev</b></p>
     </div>
-    <div>
-      <h2>ข้อมูลและนโยบาย</h2>
-      <ul>{footerLinks.map((n) => <li><a href={n.href}>{n.name}</a></li>)}</ul>
-    </div>
-  </div>
-  <div class="wrap foot-bottom">
-    <p>© {new Date().getFullYear()} {site.nameTh} ภายใต้{site.foundation}</p>
   </div>
 </footer>

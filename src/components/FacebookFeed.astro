@@ -1,0 +1,73 @@
+---
+// ฟีดโพสต์ล่าสุดจากเพจ Facebook (Facebook Page Plugin แบบ iframe ไม่ต้องโหลด SDK)
+// โหลดเมื่อเลื่อนมาถึงเท่านั้น เพื่อไม่ให้หน้าเว็บช้าและไม่ตั้งคุกกี้ Facebook ก่อนผู้ใช้เห็นส่วนนี้
+import { site } from '../data/site';
+interface Props { height?: number; fill?: boolean }
+// fill = ยืดสูงเท่ากล่องข้างเคียง (คอลัมน์ข่าว) — ความสูงจริงวัดตอนโหลด
+const { height = 620, fill = false } = Astro.props;
+const page = site.facebook.replace(/\/$/, '');
+const handle = page.split('/').pop();
+---
+<aside class:list={["fbfeed", { fill }]} data-page={page} data-height={height} aria-label="โพสต์ล่าสุดจาก Facebook ของวิทยาลัย">
+  <header class="fbhead">
+    <span class="fbic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.9-6 5.9-6 .8 0 2.1.2 2.7.3v3.3l-1.5-.1c-2 0-2.7.7-2.7 2.7V12h3.9l-.7 3.7h-3.2v8.2C19.5 23.1 24 18.1 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.3 9.1 11.7Z"/></svg></span>
+    <div><b>อัปเดตบน Facebook</b><span>facebook.com/{handle}</span></div>
+    <a class="fbfollow" href={page} target="_blank" rel="noopener">ติดตาม</a>
+  </header>
+  <div class="fbbody" style={fill ? undefined : `height:${height}px`}>
+    <div class="fbph">
+      <span class="fbbig" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.9-6 5.9-6 .8 0 2.1.2 2.7.3v3.3l-1.5-.1c-2 0-2.7.7-2.7 2.7V12h3.9l-.7 3.7h-3.2v8.2C19.5 23.1 24 18.1 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.3 9.1 11.7Z"/></svg></span>
+      <b>ข่าวสารล่าสุดของมูเทค</b>
+      <p>ภาพกิจกรรม ประกาศ และข่าวรับสมัคร อัปเดตทุกวันบนเพจ Facebook ของวิทยาลัย</p>
+      <a class="fbopen" href={page} target="_blank" rel="noopener">ดูโพสต์ล่าสุดบน Facebook</a>
+      <small>ถ้าโพสต์ไม่แสดงในกล่องนี้ เบราว์เซอร์อาจบล็อกเนื้อหาจาก Facebook (เช่น Brave Shields หรือตัวบล็อกโฆษณา)</small>
+    </div>
+  </div>
+</aside>
+<script>
+  document.querySelectorAll<HTMLElement>('.fbfeed').forEach((box) => {
+    const body = box.querySelector<HTMLElement>('.fbbody')!;
+    const load = () => {
+      const w = Math.max(180, Math.min(500, Math.floor(body.clientWidth)));
+      const h = box.classList.contains('fill') ? Math.max(500, Math.floor(body.clientHeight)) : Number(box.dataset.height);
+      const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(box.dataset.page!)}&tabs=timeline&width=${w}&height=${h}&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&locale=th_TH`;
+      const f = document.createElement('iframe');
+      Object.assign(f, { src, width: String(w), height: String(h), title: 'โพสต์ล่าสุดจาก Facebook ของวิทยาลัย', loading: 'lazy' });
+      f.setAttribute('allow', 'encrypted-media; clipboard-write');
+      f.addEventListener('load', () => setTimeout(() => body.classList.add('ready'), 800));
+      body.appendChild(f);
+    };
+    // ตรวจก่อนว่าเบราว์เซอร์เข้าถึง Facebook ได้ (Brave Shields / ตัวบล็อกโฆษณาจะบล็อก) — ถ้าไม่ได้ ให้แสดงการ์ดสำรองต่อไป
+    const tryLoad = () =>
+      fetch('https://connect.facebook.net/th_TH/sdk.js', { mode: 'no-cors', credentials: 'omit' })
+        .then(load)
+        .catch(() => box.classList.add('blocked'));
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); tryLoad(); } }, { rootMargin: '300px' });
+    io.observe(box);
+  });
+</script>
+<style>
+  .fbfeed { --fb: var(--fb-ink); background: var(--fb); border-radius: 32px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .fbhead { display: flex; align-items: center; gap: 12px; color: #fff; padding: 6px 6px 2px; }
+  .fbic { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #1877f2; display: grid; place-items: center; flex: none; }
+  .fbic svg { width: 26px; height: 26px; }
+  .fbhead div { display: flex; flex-direction: column; line-height: 1.3; margin-right: auto; min-width: 0; }
+  .fbhead b { font-size: 17px; color: #fff; }
+  .fbhead span { font-size: 13px; color: #fff; opacity: .92; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fbfollow { background: #fff; color: var(--fb); text-decoration: none; font-weight: 800; font-size: 14px; padding: 7px 16px; border-radius: 999px; flex: none; }
+  .fbfollow:hover { background: #e7f0ff; }
+  .fbfeed.fill { height: 100%; }
+  .fbfeed.fill .fbbody { flex: 1; min-height: 500px; }
+  .fbbody { background: #fff; border-radius: 22px; overflow: hidden; position: relative; display: flex; justify-content: center; }
+  .fbbody :global(iframe) { border: 0; display: block; max-width: 100%; position: relative; z-index: 1; background: transparent; }
+  .fbph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px; text-align: center; color: #4b5563; background: linear-gradient(180deg, #f0f5ff, #fff 60%); }
+  .fbbig { width: 72px; height: 72px; border-radius: 50%; background: var(--fb); color: #fff; display: grid; place-items: center; }
+  .fbbig svg { width: 40px; height: 40px; }
+  .fbph b { color: #1c1e21; font-size: 20px; }
+  .fbph p { margin: 0; font-size: 15px; max-width: 26em; }
+  .fbopen { background: var(--fb); color: #fff; text-decoration: none; font-weight: 800; padding: 12px 22px; border-radius: 999px; margin-top: 6px; }
+  .fbopen:hover { background: #0d4fb3; }
+  .fbbody.ready .fbph { display: none; }
+  .fbph small { font-size: 12px; color: #6b7280; max-width: 28em; margin-top: 6px; }
+  @media (max-width: 420px) { .fbfeed { padding: 10px; border-radius: 24px; } .fbhead b { font-size: 15px; } .fbic { width: 38px; height: 38px; } .fbfollow { padding: 6px 12px; font-size: 13px; } .fbph { padding: 20px; } }
+</style>

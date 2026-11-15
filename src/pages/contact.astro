@@ -1,18 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Pending from '../components/Pending.astro';
 import { site } from '../data/site';
 ---
-<Base title="ติดต่อวิทยาลัย" description={`ติดต่อ${site.nameTh}: ${site.address} โทร ${site.phone.number} อีเมล ${site.email}`} breadcrumbs={[{ name: 'ติดต่อ', href: '/contact' }]}>
-  <PageHead title="ติดต่อวิทยาลัย" lead={site.nameTh} />
+<Base title="ติดต่อวิทยาลัย แผนที่ สะบ้าย้อย สงขลา" description={`ติดต่อ${site.nameTh}: ${site.address} โทร ${site.phone.number} อีเมล ${site.email}`} breadcrumbs={[{ name: 'ติดต่อ', href: '/contact' }]}>
+  <PageHead slot="head" title="ติดต่อวิทยาลัย" lead={site.nameTh} />
   <section class="section wrap two">
     <dl>
       <div><dt>ที่อยู่</dt><dd>{site.address}<br /><a class="link" href={site.map} rel="noopener">เปิดแผนที่ใน Google Maps</a></dd></div>
-      <div><dt>โทรศัพท์</dt><dd><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a> ({site.phone.label})</dd></div>
+      <div><dt>โทรศัพท์</dt><dd><a href={`tel:${site.phone.number.replaceAll('-', '')}`}>{site.phone.number}</a> ({site.phone.label})<br /><a href={`tel:${site.phone2.number.replaceAll('-', '')}`}>{site.phone2.number}</a> ({site.phone2.label})</dd></div>
       <div><dt>อีเมล</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
       <div><dt>Facebook</dt><dd><a href={site.facebook} rel="noopener">facebook.com/mutec.ac.th</a></dd></div>
-      <div><dt>เวลาทำการ</dt><dd><Pending what="วันและเวลาทำการของสำนักงาน" /></dd></div>
+      <div><dt>เวลาทำการ</dt><dd>{site.hours}</dd></div>
     </dl>
     <div class="note">
       <h2>เรื่องที่ติดต่อบ่อย</h2>

@@ -1,13 +1,14 @@
 ---
 // Layout หลักทุกหน้า: SEO meta + Open Graph + JSON-LD (schema.org) + header/footer
-import '@fontsource-variable/noto-serif-thai';
-import '@fontsource-variable/anuphan';
+import '@fontsource-variable/noto-sans-thai';
+import '@fontsource/bai-jamjuree/700.css';
+import ChatButton from '../components/ChatButton.astro';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { orgSchema } from '../data/schema';
-import ogDefault from '../assets/photos/lab-2.png';
+import ogDefault from '../assets/photos/campus-lawn.jpg';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -22,7 +23,10 @@ interface Props {
 }
 const { title, description, image, type = 'website', breadcrumbs = [], schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
-const fullTitle = Astro.url.pathname === '/' ? `${site.nameTh} (${site.short}) | ${title}` : `${title} | ${site.nameTh}`;
+// title: หน้าแรกใส่ชื่อเต็ม + คำค้นท้องถิ่น, หน้าอื่น "หัวข้อ | MUTEC" ให้สั้น ไม่ถูกตัดในผลค้นหา
+const fullTitle = Astro.url.pathname === '/' ? `${site.short} ${site.nameTh} | ${title}` : `${title} | ${site.short}`;
+// description: จำกัด ~155 ตัวอักษร
+const desc = description.length > 158 ? description.slice(0, 155).trimEnd() + '…' : description;
 const og = await getImage({ src: image ?? ogDefault, width: 1200, height: 630, fit: 'cover', format: 'webp' });
 const crumbs = breadcrumbs.length
   ? [{
@@ -41,23 +45,37 @@ const ld = [orgSchema, ...crumbs, ...schema];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="alternate" hreflang="th" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta name="geo.region" content="TH-90" />
+    <meta name="geo.placename" content="สะบ้าย้อย, สงขลา" />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+    <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
+    {site.verify.google && <meta name="google-site-verification" content={site.verify.google} />}
+    {site.verify.bing && <meta name="msvalidate.01" content={site.verify.bing} />}
+    {site.verify.yandex && <meta name="yandex-verification" content={site.verify.yandex} />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`ข่าว ${site.short}`} href="/rss.xml" />
-    <meta name="theme-color" content="#172341" />
+    <meta name="theme-color" content="#f2b21b" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.nameTh} />
     <meta property="og:locale" content="th_TH" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(og.src, site.url).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={new URL(og.src, site.url).href} />
+    <meta name="twitter:image:alt" content={title} />
     {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
@@ -65,13 +83,27 @@ const ld = [orgSchema, ...crumbs, ...schema];
     <Header />
     <main id="main">
       {breadcrumbs.length > 0 && (
-        <nav class="crumbs wrap" aria-label="ตำแหน่งหน้า">
-          <a href="/">หน้าแรก</a>
-          {breadcrumbs.map((b, i) => (i === breadcrumbs.length - 1 ? <span aria-current="page">{b.name}</span> : <a href={b.href}>{b.name}</a>))}
-        </nav>
+        <div class="page-band">
+          <nav class="crumbs wrap" aria-label="ตำแหน่งหน้า">
+            <a href="/">หน้าแรก</a>
+            {breadcrumbs.map((b, i) => (i === breadcrumbs.length - 1 ? <span aria-current="page">{b.name}</span> : <a href={b.href}>{b.name}</a>))}
+          </nav>
+          <slot name="head" />
+        </div>
       )}
       <slot />
     </main>
     <Footer />
+    <ChatButton />
+    <script is:inline>
+      // ลิงก์แชท Messenger: มือถือใช้ m.me (เปิดแอป Messenger ที่ล็อกอินอยู่แล้ว)
+      // คอมพิวเตอร์เปลี่ยนเป็น facebook.com/messages/t/... เพื่อใช้ session ของ facebook.com ไม่ต้องล็อกอิน messenger.com ใหม่
+      (function () {
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+        document.querySelectorAll('a[href^="https://m.me/"]').forEach(function (a) {
+          a.href = 'https://www.facebook.com/messages/t/' + a.getAttribute('href').replace('https://m.me/', '');
+        });
+      })();
+    </script>
   </body>
 </html>

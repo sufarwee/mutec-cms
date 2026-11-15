@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ระบบรายการแข่งขัน</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <!-- FontAwesome 6 (Icons) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- SweetAlert2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css" rel="stylesheet">
+  <!-- Google Fonts Prompt -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    
+    .main-card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .card-header-custom {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 1rem 1.25rem;
+    }
+
+    .btn-register {
+      background-color: #f97316;
+      color: white;
+      font-weight: 600;
+      border: none;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-register:hover, .btn-register:active {
+      background-color: #ea580c;
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .loader-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+    }
+
+    /* DataTable Desktop Styling (เน้นคอลัมน์ B-G) */
+    .table-responsive {
+      border-radius: 10px;
+    }
+
+    table.dataTable thead th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 12px 14px;
+    }
+
+    /* Mobile View (2 Columns Card Grid) */
+    .mobile-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-card .card-item-title {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.875rem;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    .badge-custom {
+      font-weight: 500;
+      font-size: 0.7rem;
+      padding: 3px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-level {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-date {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    /* SweetAlert Top Container Customization สำหรับ Google Sites / GitHub Pages */
+    .swal2-container.swal2-top-container {
+      padding-top: 15px !important;
+    }
+
+    .swal2-popup.top-popup-fix {
+      width: 95vw !important;
+      max-width: 750px !important;
+      border-radius: 16px !important;
+      padding: 1.25rem !important;
+      margin-top: 10px !important;
+      max-height: 85vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .swal2-html-container.custom-swal-scroll {
+      max-height: 60vh !important;
+      overflow-y: auto !important;
+      margin: 0.8rem 0 !important;
+      padding-right: 5px;
+      text-align: left;
+    }
+
+    /* Scrollbar ใน Modal */
+    .custom-swal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-swal-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-swal-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .swal-detail-item {
+      text-align: left;
+      padding: 10px 12px;
+      background-color: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .swal-detail-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .swal-detail-value {
+      font-size: 0.95rem;
+      color: #0f172a;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Responsive Controls */
+    @media (max-width: 767.98px) {
+      .desktop-view {
+        display: none !important;
+      }
+      .mobile-view {
+        display: flex !important;
+      }
+      .filter-label {
+        font-size: 0.8rem;
+      }
+      .form-select {
+        font-size: 0.85rem;
+        border-radius: 8px;
+      }
+      .header-title-text {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-view {
+        display: block !important;
+      }
+      .mobile-view {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-2 py-md-4">
+
+  <div class="container-fluid px-2 px-md-4" style="max-width: 1350px;">
+    <!-- Main Card -->
+    <div class="card main-card">
+      
+      <!-- Card Header -->
+      <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0 d-flex align-items-center fw-bold header-title-text">
+          <i class="fa-solid fa-trophy text-warning me-2 me-md-3 fs-4"></i>
+          <span>ตารางรายการแข่งขัน</span>
+        </h5>
+        <!-- ปุ่มสมัครแข่ง -->
+        <a href="https://www.mutec.ac.th/OpenHouse/submit" target="_blank" class="btn btn-register btn-sm px-3 py-2 rounded-pill">
+          <i class="fa-solid fa-paper-plane me-1"></i> สมัครแข่ง
+        </a>
+      </div>
+
+      <div class="card-body p-3 p-md-4">
+
+        <!-- Responsive Filter Section -->
+        <div class="row g-2 g-md-3 mb-3">
+          <div class="col-6 col-md-6">
+            <label for="levelFilter" class="form-label fw-semibold filter-label mb-1">
+              <i class="fa-solid fa-layer-group text-primary me-1"></i> ระดับ / ช่วงชั้น
+            </label>
+            <select id="levelFilter" class="form-select shadow-sm">
+              <option value="">-- ทั้งหมด --</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-6">
+            <label for="dateFilter" class="form-label fw-semibold filter-label mb-1">
+              <i class="fa-solid fa-calendar-check text-primary me-1"></i> วันที่ / เวลา
+            </label>
+            <select id="dateFilter" class="form-select shadow-sm">
+              <option value="">-- ทั้งหมด --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- หมายเหตุ -->
+        <div class="alert alert-info border-0 shadow-sm d-flex align-items-center mb-3 py-2 px-3 rounded-3" style="background-color: #eff6ff; color: #1e40af;">
+          <i class="fa-solid fa-circle-info me-2 fs-5 text-primary"></i>
+          <span class="small">
+            <strong>หมายเหตุ:</strong> รายการที่มีสัญลักษณ์ <strong>(ภายใน)</strong> หมายถึงกิจกรรมที่จัดแข่งขันเฉพาะภายในโรงเรียนเท่านั้น
+          </span>
+        </div>
+
+        <!-- Spinner Loading -->
+        <div id="loader" class="loader-container">
+          <div class="text-center">
+            <div class="spinner-border text-primary" role="status" style="width: 2.8rem; height: 2.8rem;">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-secondary fw-medium">
+              <i class="fa-solid fa-spinner fa-spin me-2"></i>กำลังดึงข้อมูลรายการแข่งขัน...
+            </p>
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div id="contentContainer" class="d-none">
+
+          <!-- 1. Desktop View (Table แสดงเฉพาะคอลัมน์ B - G) -->
+          <div class="desktop-view table-responsive">
+            <table id="competitionTable" class="table table-hover align-middle w-100">
+              <thead>
+                <tr id="tableHeader"></tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- 2. Mobile View (2 Columns Grid) -->
+          <div class="mobile-view row g-2" id="mobileCardsContainer">
+            <!-- Dynamic Mobile Cards generated by JS -->
+          </div>
+
+          <!-- No Data Message -->
+          <div id="noDataMobile" class="text-center py-5 d-none">
+            <i class="fa-solid fa-folder-open text-muted fs-1 mb-2"></i>
+            <p class="text-muted mb-0">ไม่พบข้อมูลตรงตามเงื่อนไขที่เลือก</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery & Bootstrap Bundle -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
+
+  <script>
+    // URL Web App จาก Google Apps Script
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwzzg9LVZtbSkv6F-ZobC-OR-cVrD1maexBLg8zV-Eq-gUaKCw0YhzDTT5CquGpr4am/exec';
+
+    let globalHeaders = [];
+    let globalRows = [];
+    
+    // กำหนด Index สำหรับคอลัมน์ B ถึง G (Index 1 ถึง 6)
+    const START_COL = 1; // คอลัมน์ B
+    const END_COL = 6;   // คอลัมน์ G
+
+    let levelColIdx = -1;
+    let dateColIdx = -1;
+    let linkColIndices = []; 
+    let dataTableInstance = null;
+
+    $(document).ready(function () {
+      fetchDataFromGAS();
+    });
+
+    // ดึงข้อมูลผ่าน AJAX รูปแบบ JSONP เพื่อรองรับการรันบน GitHub Pages
+    function fetchDataFromGAS() {
+      $.ajax({
+        url: WEB_APP_URL,
+        dataType: 'jsonp',
+        success: function (response) {
+          if (response.status === "error") {
+            handleError({ message: response.message });
+          } else {
+            renderData(response);
+          }
+        },
+        error: function (xhr, status, error) {
+          handleError({ message: "ไม่สามารถเชื่อมต่อข้อมูลได้: " + error });
+        }
+      });
+    }
+
+    function renderData(response) {
+      if (!response || !response.headers || response.headers.length === 0) {
+        $('#loader').html(`
+          <div class="text-center text-muted py-4">
+            <i class="fa-solid fa-circle-exclamation fs-2 text-warning mb-2"></i>
+            <p class="mb-0">ไม่พบข้อมูลในชีตรายการแข่งขัน</p>
+          </div>
+        `);
+        return;
+      }
+
+      globalHeaders = response.headers;
+      globalRows = response.rows;
+
+      // ตรวจสอบ Index ของคอลัมน์ต่างๆ ทั้งหมด
+      globalHeaders.forEach((headerName, idx) => {
+        const cleanHeader = String(headerName).trim().toLowerCase();
+        if (cleanHeader.includes('ระดับ') || cleanHeader.includes('ช่วงชั้น')) {
+          levelColIdx = idx;
+        }
+        if (cleanHeader.includes('วัน') || cleanHeader.includes('เวลา')) {
+          dateColIdx = idx;
+        }
+        if (cleanHeader.includes('ลิงค์') || cleanHeader.includes('ลิงก์') || cleanHeader.includes('link') || cleanHeader.includes('url') || cleanHeader.includes('เอกสาร')) {
+          linkColIndices.push(idx);
+        }
+      });
+
+      // เติมข้อมูลใส่ Dropdown ตัวกรอง
+      populateFilters();
+
+      // 1. สร้างหัวตารางเฉพาะคอลัมน์ B ถึง G (และเพิ่มคอลัมน์การจัดการ)
+      let headerHtml = '';
+      for (let i = START_COL; i <= END_COL; i++) {
+        if (globalHeaders[i] !== undefined) {
+          headerHtml += `<th><i class="fa-solid fa-list-check me-1 text-muted"></i>${globalHeaders[i]}</th>`;
+        }
+      }
+      headerHtml += `<th class="text-center"><i class="fa-solid fa-gear me-1 text-muted"></i>การจัดการ</th>`;
+      $('#tableHeader').html(headerHtml);
+
+      // 2. จัดรูปแบบแถวข้อมูล Desktop เฉพาะคอลัมน์ B ถึง G
+      const tableFormattedRows = globalRows.map((row, rowIdx) => {
+        let displayRow = [];
+
+        for (let i = START_COL; i <= END_COL; i++) {
+          let cellValue = row[i] || '-';
+          
+          // แปลงคอลัมน์ที่เป็นลิงก์ให้เป็นปุ่ม "คลิกอ่าน"
+          if (linkColIndices.includes(i) && isUrl(cellValue)) {
+            cellValue = `<a href="${cellValue}" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-2 py-0">
+                          <i class="fa-solid fa-up-right-from-square me-1"></i>คลิกอ่าน
+                         </a>`;
+          }
+          displayRow.push(cellValue);
+        }
+
+        // เพิ่มปุ่ม "รายละเอียด" ไว้ท้ายสุดของตาราง
+        displayRow.push(`<div class="text-center">
+                          <button class="btn btn-primary btn-sm rounded-pill px-3 py-1" onclick="showDetailModal(${rowIdx})">
+                             <i class="fa-solid fa-eye me-1"></i>รายละเอียด
+                          </button>
+                        </div>`);
+        return displayRow;
+      });
+
+      // ซ่อน Loader แสดงเนื้อหา
+      $('#loader').addClass('d-none');
+      $('#contentContainer').removeClass('d-none');
+
+      // เปิดใช้งาน DataTables
+      dataTableInstance = $('#competitionTable').DataTable({
+        data: tableFormattedRows,
+        pageLength: 15,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "ทั้งหมด"]],
+        language: {
+          url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/th.json'
+        }
+      });
+
+      // แสดง Mobile Cards
+      renderMobileCards(globalRows);
+
+      // ผูก Event สำหรับ Filter
+      $('#levelFilter, #dateFilter').on('change', filterData);
+    }
+
+    function populateFilters() {
+      const levelSet = new Set();
+      const dateSet = new Set();
+
+      globalRows.forEach(row => {
+        if (levelColIdx !== -1 && row[levelColIdx]) levelSet.add(String(row[levelColIdx]).trim());
+        if (dateColIdx !== -1 && row[dateColIdx]) dateSet.add(String(row[dateColIdx]).trim());
+      });
+
+      levelSet.forEach(val => {
+        if (val) $('#levelFilter').append(`<option value="${val}">${val}</option>`);
+      });
+      dateSet.forEach(val => {
+        if (val) $('#dateFilter').append(`<option value="${val}">${val}</option>`);
+      });
+    }
+
+    function renderMobileCards(rows) {
+      const $container =$('#mobileCardsContainer');
+      $container.empty();
+
+      if (rows.length === 0) {
+        $('#noDataMobile').removeClass('d-none');
+        return;
+      }
+      $('#noDataMobile').addClass('d-none');
+
+      rows.forEach(row => {
+        const originalRowIndex = globalRows.indexOf(row);
+
+        // ดึงข้อมูลเน้นคอลัมน์ B (Index 1) มาเป็นชื่อหลักของการ์ด
+        const title = row[START_COL] || row[0] || 'ไม่มีชื่อรายการ';
+        const levelVal = levelColIdx !== -1 ? row[levelColIdx] : '';
+        const dateVal = dateColIdx !== -1 ? row[dateColIdx] : '';
+
+        const cardHtml = `
+          <div class="col-6">
+            <div class="mobile-card">
+              <div>
+                <div class="card-item-title" title="${title}">
+                  <i class="fa-solid fa-medal text-primary me-1"></i>${title}
+                </div>
+                
+                ${levelVal ? `
+                  <div class="mb-1">
+                    <span class="badge badge-custom badge-level" title="${levelVal}">
+                      <i class="fa-solid fa-layer-group me-1"></i>${levelVal}
+                    </span>
+                  </div>
+                ` : ''}
+
+                ${dateVal ? `
+                  <div class="mb-2">
+                    <span class="badge badge-custom badge-date" title="${dateVal}">
+                      <i class="fa-regular fa-clock me-1"></i>${dateVal}
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="mt-2 pt-2 border-top">
+                <button class="btn btn-primary btn-sm w-100 rounded-pill py-1 fs-7" onclick="showDetailModal(${originalRowIndex})">
+                  <i class="fa-solid fa-eye me-1"></i>รายละเอียด
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        $container.append(cardHtml);
+      });
+    }
+
+    // Modal SweetAlert2 ปรับตำแหน่งแก้ปัญหา Google Sites / GitHub Pages Embed
+    function showDetailModal(rowIndex) {
+      const row = globalRows[rowIndex];
+      if (!row) return;
+
+      let detailHtml = '<div class="px-1">';
+      
+      globalHeaders.forEach((header, idx) => {
+        let val = row[idx] || '-';
+        
+        // ถ้าเป็นคอลัมน์ลิงก์ ให้แสดงเป็นปุ่มกด
+        if (linkColIndices.includes(idx) && isUrl(val)) {
+          val = `<a href="${val}" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3 py-1 mt-1">
+                  <i class="fa-solid fa-up-right-from-square me-1"></i>คลิกอ่านรายละเอียด
+                 </a>`;
+        } else if (isUrl(val)) {
+          val = `<a href="${val}" target="_blank" class="text-primary text-break">${val}</a>`;
+        }
+
+        detailHtml += `
+          <div class="swal-detail-item">
+            <div class="swal-detail-label">
+              <i class="fa-solid fa-angle-right me-1 text-primary"></i>${header}
+            </div>
+            <div class="swal-detail-value">${val}</div>
+          </div>
+        `;
+      });
+
+      detailHtml += '</div>';
+
+      Swal.fire({
+        position: 'top',
+        title: `<div class="fs-5 fw-bold text-primary mb-0"><i class="fa-solid fa-circle-info me-2"></i>รายละเอียดรายการแข่งขัน</div>`,
+        html: detailHtml,
+        showCloseButton: true,
+        confirmButtonText: '<i class="fa-solid fa-xmark me-1"></i>ปิดหน้าต่าง',
+        confirmButtonColor: '#2563eb',
+        customClass: {
+          container: 'swal2-top-container',
+          popup: 'top-popup-fix',
+          htmlContainer: 'custom-swal-scroll'
+        },
+        didOpen: () => {
+          const popup = Swal.getPopup();
+          if (popup) {
+            popup.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    }
+
+    function filterData() {
+      const selectedLevel = $('#levelFilter').val();
+      const selectedDate = $('#dateFilter').val();
+
+      // 1. กรองสำหรับ Desktop (DataTable)
+      if (dataTableInstance) {
+        const desktopLevelIdx = (levelColIdx >= START_COL && levelColIdx <= END_COL) ? (levelColIdx - START_COL) : -1;
+        const desktopDateIdx = (dateColIdx >= START_COL && dateColIdx <= END_COL) ? (dateColIdx - START_COL) : -1;
+
+        const levelSearch = selectedLevel ? '^' + $.fn.dataTable.util.escapeRegex(selectedLevel) + '$' : '';
+        const dateSearch = selectedDate ? '^' + $.fn.dataTable.util.escapeRegex(selectedDate) + '$' : '';
+
+        if (desktopLevelIdx !== -1) dataTableInstance.column(desktopLevelIdx).search(levelSearch, true, false);
+        if (desktopDateIdx !== -1) dataTableInstance.column(desktopDateIdx).search(dateSearch, true, false);
+        
+        dataTableInstance.draw();
+      }
+
+      // 2. กรองสำหรับ Mobile View
+      const filteredRows = globalRows.filter(row => {
+        const matchLevel = !selectedLevel || (levelColIdx !== -1 && row[levelColIdx] && String(row[levelColIdx]).trim() === selectedLevel);
+        const matchDate = !selectedDate || (dateColIdx !== -1 && row[dateColIdx] && String(row[dateColIdx]).trim() === selectedDate);
+        return matchLevel && matchDate;
+      });
+
+      renderMobileCards(filteredRows);
+    }
+
+    function isUrl(string) {
+      if (typeof string !== 'string') return false;
+      return string.startsWith('http://') || string.startsWith('https://');
+    }
+
+    function handleError(error) {
+      $('#loader').html(`
+        <div class="alert alert-danger text-center m-0">
+          <i class="fa-solid fa-triangle-exclamation me-2"></i>${error.message}
+        </div>
+      `);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Malay Pattern Footer</title>
+    <!-- นำเข้าฟอนต์ Sarabun จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        /* ธีมสีฟ้าโมเดิร์น ผสมลายแนวมลายู หรูหราด้วยสีทอง */
+        .footer-container {
+            /* ใช้ลายเรขาคณิตอิสลาม/มลายูแบบซ้อนทับ (SVG Data URI) ผสมกับไล่ระดับสีฟ้าโมเดิร์น */
+            background-color: #15325c;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.08' fill-rule='evenodd'%3E%3Cpath d='M30 30L15 15H0v15l15 15h15L30 30zm0 0l15 15h15V30L45 15H30v15zm0-30l15 15V0H30zm0 60v-15L15 60h15zM0 30h15L0 45V30zm60 0v15L45 30h15z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, #102a43 0%, #1e3c72 50%, #2a5298 100%);
+            color: #ffffff;
+            padding: 45px 20px 25px 20px;
+            border-top: 4px solid #d4af37; /* เส้นขอบสีทอง */
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เพิ่มลูกเล่นแสงเรืองรองมุมขวาบน */
+        .footer-container::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            color: #f3e5ab; /* สีทองอ่อนหรูหรา */
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* เส้นใต้หัวข้อสีทองแบบเล่นระดับ */
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab);
+        }
+
+        .footer-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        /* สไตล์ไอคอนแผนที่และลิงก์เปิดแผนที่แบบมีมิติ */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            color: #f3e5ab;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 9px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .map-link i {
+            margin-right: 8px;
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .map-link:hover {
+            background: rgba(212, 175, 55, 0.25);
+            color: #ffffff;
+            border-color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* รายชื่อผู้ติดต่อและผู้พัฒนา */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* ไอคอนโทรศัพท์สีทองนำหน้าเบอร์ */
+        .contact-list i {
+            color: #d4af37;
+            margin-right: 8px;
+            font-size: 0.95rem;
+            min-width: 16px;
+        }
+
+        .contact-list a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .contact-list a:hover {
+            color: #f3e5ab;
+            text-decoration: underline;
+        }
+
+        /* ส่วนล่างสุดของ Footer */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25); /* เส้นคั่นสีทองจางๆ */
+            text-align: center;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive สำหรับมือถือ */
+        @media (max-width: 768px) {
+            .footer-container {
+                padding: 35px 15px 20px 15px;
+            }
+            .footer-content {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            
+            <!-- ส่วนที่ 1: สถานที่จัดงาน -->
+            <div class="footer-section">
+                <h3>สถานที่จัดงาน</h3>
+                <p>คลิกเพื่อดูแผนที่สถานที่จัดงานผ่าน Google Maps</p>
+                <a href="https://maps.app.goo.gl/Fsa4oCgg3egwmeqT8" target="_blank" class="map-link">
+                    <i class="fa-solid fa-map-location-dot"></i> เปิดแผนที่สถานที่จัดงาน
+                </a>
+            </div>
+
+            <!-- ส่วนที่ 2: ติดต่อสอบถาม -->
+            <div class="footer-section">
+                <h3>ติดต่อสอบถาม</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span>ฝ่ายจัดการแข่งขัน : <i class="fa-solid fa-phone"></i><a href="tel:0935938239">093-5938239</a></span>
+                    </li>
+                    <li>
+                        <span>ฝ่ายประสานงาน : <i class="fa-solid fa-phone"></i><a href="tel:0652652280">065-2652280</a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ส่วนที่ 3: ผู้พัฒนาระบบ -->
+            <div class="footer-section">
+                <h3>ผู้พัฒนาระบบ</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span>ออกแบบและพัฒนาระบบ : นายเอกวิทย์ สมาน <br> <i class="fa-solid fa-phone"></i><a href="tel:0952200855">095-2200855</a></span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ส่วนลิขสิทธิ์ -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 สงวนลิขสิทธิ์ทุกประการ | ออกแบบและพัฒนาระบบเพื่อความสะดวกในการใช้งาน</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { openhouseApps, openhouseGuide } from '../../data/openhouse';
+export function getStaticPaths() {
+  return openhouseApps.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+---
+<Base title={`${a.name} OpenHouse 2026`} description={`${a.desc} มหกรรมวิชาการเปิดบ้านปาตารายอ Open House 2026`} breadcrumbs={[{ name: 'OpenHouse', href: '/openhouse' }, { name: a.name, href: `/openhouse/${a.slug}` }]}>
+  <PageHead slot="head" title={a.name} lead={a.desc}>
+    <nav class="ohnav" aria-label="เมนู OpenHouse">
+      {openhouseApps.map((x) => <a href={`/openhouse/${x.slug}`} aria-current={x.slug === a.slug ? 'page' : undefined}>{x.name}</a>)}
+      <a href={openhouseGuide.url} rel="noopener">{openhouseGuide.name}</a>
+    </nav>
+  </PageHead>
+  <section class="wrap app">
+    <iframe id="ohapp" src={a.app} title={a.name} loading="eager"></iframe>
+    <p class="alt">ถ้าระบบไม่แสดงผล <a class="link" href={a.app} target="_blank" rel="noopener">เปิดระบบเต็มหน้าจอ</a></p>
+  </section>
+</Base>
+<script>
+  // ปรับความสูง iframe ตามเนื้อหา (ไฟล์อยู่โดเมนเดียวกัน จึงอ่านความสูงได้)
+  const f = document.getElementById('ohapp') as HTMLIFrameElement | null;
+  const fit = () => { try { const d = f?.contentDocument; if (f && d?.body) f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight, 600) + 'px'; } catch {} };
+  f?.addEventListener('load', () => {
+    fit();
+    try { new ResizeObserver(fit).observe(f.contentDocument!.body); } catch {}
+    setInterval(fit, 1500);
+  });
+</script>
+<style>
+  .ohnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .ohnav a { background: rgba(255,255,255,.55); border-radius: 999px; padding: 8px 18px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .ohnav a:hover { background: #fff; }
+  .ohnav a[aria-current='page'] { background: var(--brown); color: #fff; }
+  .app { padding-top: 40px; }
+  iframe { width: 100%; min-height: 80vh; border: 0; border-radius: var(--r); background: var(--soft); display: block; }
+  .alt { color: var(--mute); font-size: 14px; margin-top: 12px; }
+</style>

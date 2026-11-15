@@ -26,7 +26,7 @@ const docs: { group: string; basis: string; items: { name: string; url?: string;
 ];
 ---
 <Base title="ข้อมูลสาธารณะและเอกสารเผยแพร่" description={`เอกสารเผยแพร่ของ${site.nameTh}: รายงานการประเมินตนเอง (SAR) แผนพัฒนาการจัดการศึกษา แผนปฏิบัติการประจำปี และข้อมูลสถานศึกษา`} breadcrumbs={[{ name: 'ข้อมูลสาธารณะ', href: '/public-info' }]}>
-  <PageHead title="ข้อมูลสาธารณะและเอกสารเผยแพร่" lead="เอกสารด้านคุณภาพการศึกษา แผนงาน และข้อมูลของวิทยาลัยที่เปิดเผยต่อสาธารณะ" />
+  <PageHead slot="head" title="ข้อมูลสาธารณะและเอกสารเผยแพร่" lead="เอกสารด้านคุณภาพการศึกษา แผนงาน และข้อมูลของวิทยาลัยที่เปิดเผยต่อสาธารณะ" />
   {docs.map((d) => (
     <section class="section wrap">
       <h2>{d.group}</h2>

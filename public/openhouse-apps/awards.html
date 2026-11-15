@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางสรุปเหรียญรางวัลการแข่งขันวิชาการ</title>
+
+  <!-- Google Fonts Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    .header-box {
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      color: #fff;
+      border-radius: 12px;
+    }
+    .rank-badge {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+    .rank-1 { background-color: #ffd700; color: #000; font-size: 1.1rem; }
+    .rank-2 { background-color: #c0c0c0; color: #000; font-size: 1.05rem; }
+    .rank-3 { background-color: #cd7f32; color: #fff; font-size: 1rem; }
+    .rank-other { background-color: #e9ecef; color: #495057; }
+
+    .badge-gold { background-color: #ffd700; color: #000; font-size: 0.95rem; }
+    .badge-silver { background-color: #c0c0c0; color: #000; font-size: 0.95rem; }
+    .badge-bronze { background-color: #cd7f32; color: #fff; font-size: 0.95rem; }
+    .badge-cert { background-color: #6c757d; color: #fff; font-size: 0.95rem; }
+    
+    .loading-spinner {
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-4">
+    <!-- Header -->
+    <div class="header-box p-4 mb-4 shadow-sm text-center">
+      <h2 class="fw-bold mb-2"><i class="fa-solid fa-trophy text-warning me-2"></i> สรุปเหรียญรางวัลการแข่งขันวิชาการ</h2>
+      <p class="mb-0 text-white-50">ตารางสรุปผลการแข่งขันและจัดอันดับเหรียญรางวัลแยกตามสถาบัน/โรงเรียน</p>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center p-3" style="border-top: 4px solid #ffd700 !important;">
+          <div class="text-muted small">เหรียญทองทั้งหมด</div>
+          <h3 class="fw-bold text-warning mb-0" id="totalGold">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center p-3" style="border-top: 4px solid #c0c0c0 !important;">
+          <div class="text-muted small">เหรียญเงินทั้งหมด</div>
+          <h3 class="fw-bold text-secondary mb-0" id="totalSilver">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center p-3" style="border-top: 4px solid #cd7f32 !important;">
+          <div class="text-muted small">เหรียญทองแดงทั้งหมด</div>
+          <h3 class="fw-bold mb-0" style="color: #cd7f32;" id="totalBronze">0</h3>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center p-3" style="border-top: 4px solid #0d6efd !important;">
+          <div class="text-muted small">โรงเรียนที่เข้าร่วม</div>
+          <h3 class="fw-bold text-primary mb-0" id="totalSchools">0</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table Card -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        
+        <!-- Loading State -->
+        <div id="loading" class="loading-spinner">
+          <div class="spinner-border text-primary mb-2" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <span class="text-muted">กำลังโหลดอาจต้องใช้เวลา...</span>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-responsive d-none" id="tableContainer">
+          <table id="summaryTable" class="table table-hover align-middle w-100">
+            <thead class="table-dark">
+              <tr>
+                <th class="text-center">อันดับ</th>
+                <th>โรงเรียน / สถาบัน</th>
+                <th class="text-center"><i class="fa-solid fa-medal text-warning"></i> ทอง</th>
+                <th class="text-center"><i class="fa-solid fa-medal" style="color: #c0c0c0;"></i> เงิน</th>
+                <th class="text-center"><i class="fa-solid fa-medal" style="color: #cd7f32;"></i> ทองแดง</th>
+                <th class="text-center">เข้าร่วม</th>
+                <th class="text-center">รวมเหรียญ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic Data -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery & Bootstrap 5 JS -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyylevuiAjbIXrdNP6Dx6TcxGAj3gMpSsrca8N02BWbkfmX5qBiqzprELF8mWbe_-lN/exec";
+    let dataTableInstance = null;
+
+    $(document).ready(function() {
+      initTable();
+      fetchDataFromGAS();
+    });
+
+    function initTable() {
+      dataTableInstance = $('#summaryTable').DataTable({
+        responsive: true,
+        paging: false,
+        info: false,
+        language: {
+          url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/th.json'
+        },
+        columnDefs: [
+          { targets: [0, 2, 3, 4, 5, 6], className: 'text-center' }
+        ]
+      });
+    }
+
+    function fetchDataFromGAS() {
+      fetch(WEB_APP_URL)
+        .then(response => response.json())
+        .then(data => {
+          $('#loading').addClass('d-none');
+          $('#tableContainer').removeClass('d-none');
+
+          dataTableInstance.clear();
+
+          let sumGold = 0, sumSilver = 0, sumBronze = 0;
+
+          data.forEach(item => {
+            sumGold += item.gold;
+            sumSilver += item.silver;
+            sumBronze += item.bronze;
+
+            let rankBadge = '';
+            if (item.rank === 1) rankBadge = `<span class="rank-badge rank-1"><i class="fa-solid fa-crown"></i></span>`;
+            else if (item.rank === 2) rankBadge = `<span class="rank-badge rank-2">2</span>`;
+            else if (item.rank === 3) rankBadge = `<span class="rank-badge rank-3">3</span>`;
+            else rankBadge = `<span class="rank-badge rank-other">${item.rank}</span>`;
+
+            dataTableInstance.row.add([
+              rankBadge,
+              `<strong class="fs-6">${item.school}</strong>`,
+              `<span class="badge badge-gold px-3">${item.gold}</span>`,
+              `<span class="badge badge-silver px-3">${item.silver}</span>`,
+              `<span class="badge badge-bronze px-3">${item.bronze}</span>`,
+              `<span class="badge badge-cert px-3">${item.cert}</span>`,
+              `<strong class="fs-6 text-primary">${item.gold + item.silver + item.bronze}</strong>`
+            ]);
+          });
+
+          dataTableInstance.draw();
+
+          $('#totalGold').text(sumGold);
+          $('#totalSilver').text(sumSilver);
+          $('#totalBronze').text(sumBronze);
+          $('#totalSchools').text(data.length);
+        })
+        .catch(error => {
+          console.error('Error fetching data:', error);
+          $('#loading').html(`
+            <div class="text-danger text-center">
+              <i class="fa-solid fa-circle-exclamation fa-2x mb-2"></i><br>
+              ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบการ Deploy ของ Google Apps Script
+            </div>
+          `);
+        });
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Malay Pattern Footer</title>
+    <!-- นำเข้าฟอนต์ Sarabun จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        /* ธีมสีฟ้าโมเดิร์น ผสมลายแนวมลายู หรูหราด้วยสีทอง */
+        .footer-container {
+            /* ใช้ลายเรขาคณิตอิสลาม/มลายูแบบซ้อนทับ (SVG Data URI) ผสมกับไล่ระดับสีฟ้าโมเดิร์น */
+            background-color: #15325c;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.08' fill-rule='evenodd'%3E%3Cpath d='M30 30L15 15H0v15l15 15h15L30 30zm0 0l15 15h15V30L45 15H30v15zm0-30l15 15V0H30zm0 60v-15L15 60h15zM0 30h15L0 45V30zm60 0v15L45 30h15z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, #102a43 0%, #1e3c72 50%, #2a5298 100%);
+            color: #ffffff;
+            padding: 45px 20px 25px 20px;
+            border-top: 4px solid #d4af37; /* เส้นขอบสีทอง */
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* เพิ่มลูกเล่นแสงเรืองรองมุมขวาบน */
+        .footer-container::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            color: #f3e5ab; /* สีทองอ่อนหรูหรา */
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* เส้นใต้หัวข้อสีทองแบบเล่นระดับ */
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab);
+        }
+
+        .footer-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        /* สไตล์ไอคอนแผนที่และลิงก์เปิดแผนที่แบบมีมิติ */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            color: #f3e5ab;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 9px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .map-link i {
+            margin-right: 8px;
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .map-link:hover {
+            background: rgba(212, 175, 55, 0.25);
+            color: #ffffff;
+            border-color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* รายชื่อผู้ติดต่อและผู้พัฒนา */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        /* ไอคอนโทรศัพท์สีทองนำหน้าเบอร์ */
+        .contact-list i {
+            color: #d4af37;
+            margin-right: 8px;
+            font-size: 0.95rem;
+            min-width: 16px;
+        }
+
+        .contact-list a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .contact-list a:hover {
+            color: #f3e5ab;
+            text-decoration: underline;
+        }
+
+        /* ส่วนล่างสุดของ Footer */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25); /* เส้นคั่นสีทองจางๆ */
+            text-align: center;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive สำหรับมือถือ */
+        @media (max-width: 768px) {
+            .footer-container {
+                padding: 35px 15px 20px 15px;
+            }
+            .footer-content {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            
+            <!-- ส่วนที่ 1: สถานที่จัดงาน -->
+            <div class="footer-section">
+                <h3>สถานที่จัดงาน</h3>
+                <p>คลิกเพื่อดูแผนที่สถานที่จัดงานผ่าน Google Maps</p>
+                <a href="https://maps.app.goo.gl/Fsa4oCgg3egwmeqT8" target="_blank" class="map-link">
+                    <i class="fa-solid fa-map-location-dot"></i> เปิดแผนที่สถานที่จัดงาน
+                </a>
+            </div>
+
+            <!-- ส่วนที่ 2: ติดต่อสอบถาม -->
+            <div class="footer-section">
+                <h3>ติดต่อสอบถาม</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span>ฝ่ายจัดการแข่งขัน : <i class="fa-solid fa-phone"></i><a href="tel:0935938239">093-5938239</a></span>
+                    </li>
+                    <li>
+                        <span>ฝ่ายประสานงาน : <i class="fa-solid fa-phone"></i><a href="tel:0652652280">065-2652280</a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ส่วนที่ 3: ผู้พัฒนาระบบ -->
+            <div class="footer-section">
+                <h3>ผู้พัฒนาระบบ</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span>ออกแบบและพัฒนาระบบ : นายเอกวิทย์ สมาน <br> <i class="fa-solid fa-phone"></i><a href="tel:0952200855">095-2200855</a></span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ส่วนลิขสิทธิ์ -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 สงวนลิขสิทธิ์ทุกประการ | ออกแบบและพัฒนาระบบเพื่อความสะดวกในการใช้งาน</p>
+        </div>
+    </footer>
+
+</body>
+</html>

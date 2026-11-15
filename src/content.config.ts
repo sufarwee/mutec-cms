@@ -9,7 +9,7 @@ const news = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
-      category: z.enum(['ประกาศ', 'กิจกรรม', 'รับสมัคร', 'บริการ', 'ร่วมงานกับเรา']),
+      category: z.enum(['ประกาศ', 'กิจกรรม', 'รับสมัคร', 'บริการ', 'ร่วมงานกับเรา', 'บทความ']),
       summary: z.string(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
@@ -27,7 +27,7 @@ const pages = defineCollection({
 
 const faq = defineCollection({
   loader: file('src/data/faq.json'),
-  schema: z.object({ group: z.string(), q: z.string(), a: z.string() }),
+  schema: z.object({ group: z.string(), q: z.string(), a: z.string(), links: z.array(z.object({ label: z.string(), href: z.string() })).optional() }),
 });
 
 export const collections = { news, pages, faq };

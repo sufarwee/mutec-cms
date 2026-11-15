@@ -1,7 +1,7 @@
 # อนุญาตทั้ง search engine และ AI crawler ให้อ่านเว็บ เพื่อให้ AI (ChatGPT, Gemini, Claude, Perplexity) ตอบข้อมูลวิทยาลัยได้ถูกต้อง
 User-agent: *
 Allow: /
-Disallow: /preview/
+Disallow: /openhouse-apps/
 
 User-agent: GPTBot
 Allow: /

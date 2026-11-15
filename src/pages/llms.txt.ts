@@ -2,10 +2,12 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site, admission, programs, leaders } from '../data/site';
+import faqOrder from '../data/faq.json';
 
 export const GET: APIRoute = async () => {
   const news = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-  const faq = await getCollection('faq');
+  const order = faqOrder.map((f) => f.id);
+  const faq = (await getCollection('faq')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const u = (p: string) => new URL(p, site.url).href;
   const body = `# ${site.nameTh} (${site.short})
 
@@ -18,7 +20,7 @@ export const GET: APIRoute = async () => {
 - บริการ: ${admission.services.join(', ')}
 - ผู้บริหาร: ${leaders.map((l) => `${l.name} (${l.role})`).join(', ')}
 - ติดต่อ: โทร ${site.phone.number}, อีเมล ${site.email}, Facebook ${site.facebook}
-- สมัครเรียนออนไลน์: ${admission.applyUrl}
+- สมัครเรียน: ทักแชท Messenger ${admission.applyUrl} หรือระบบรับสมัคร ${admission.systemUrl}
 
 ## หลักสูตร
 ${programs.map((p) => `- [สาขา${p.nameTh} (${p.code}, ${p.nameEn})](${u(`/programs/${p.slug}`)}): ${p.about}`).join('\n')}

@@ -3,34 +3,152 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
-const faq = await getCollection('faq');
+import faqOrder from '../data/faq.json';
+// เรียงตามลำดับในไฟล์ faq.json (collection ไม่รักษาลำดับ)
+const order = faqOrder.map((f) => f.id);
+const faq = (await getCollection('faq')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const groups = [...new Set(faq.map((f) => f.data.group))];
+const slug = (g: string) => 'g-' + groups.indexOf(g);
+// ไอคอนเส้นของแต่ละหมวด (เรียงตามลำดับหมวดใน faq.json)
+const icons: Record<string, string> = {
+  'การสมัครเรียน': '<path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="m9 13 2 2 4-4"/>',
+  'ค่าใช้จ่ายและทุน': '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5"/>',
+  'สาขาเทคโนโลยีธุรกิจดิจิทัล (DBT)': '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m10 8-2 2 2 2M14 8l2 2-2 2"/>',
+  'สาขาภาษาต่างประเทศธุรกิจบริการ (FLS)': '<path d="M4 5h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-4-3h-4v-2"/>',
+  'ชีวิตในวิทยาลัย': '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/>',
+  'เกี่ยวกับวิทยาลัย': '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+};
 const schema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.data.q, acceptedAnswer: { '@type': 'Answer', text: f.data.a } })),
 };
 ---
-<Base title="คำถามที่พบบ่อย" description={`คำถามที่พบบ่อยเกี่ยวกับ${site.nameTh}: สาขาที่เปิดสอน ค่าเทอม ทุนการศึกษา การสมัครเรียน และอาชีพหลังเรียนจบ`} schema={[schema]} breadcrumbs={[{ name: 'คำถามที่พบบ่อย', href: '/faq' }]}>
-  <PageHead title="คำถามที่พบบ่อย" lead="ถ้าไม่เจอคำตอบที่ต้องการ โทรถามได้ที่ 095-185-3176 หรือทักเพจ Facebook ของวิทยาลัย" />
-  {groups.map((g) => (
-    <section class="section wrap narrow">
-      <h2>{g}</h2>
-      {faq.filter((f) => f.data.group === g).map((f) => (
-        <details id={f.id}>
-          <summary>{f.data.q}</summary>
-          <p>{f.data.a}</p>
-        </details>
+<Base title="คำถามที่พบบ่อย (FAQ)" description={`รวม ${faq.length} คำถามที่พบบ่อยเกี่ยวกับ${site.nameTh}: การสมัครเรียน ค่าเทอมและทุน สาขา DBT และ FLS หอพัก ปอเนาะอาชีวะ และการเรียนต่อ`} schema={[schema]} breadcrumbs={[{ name: 'คำถามที่พบบ่อย', href: '/faq' }]}>
+  <PageHead slot="head" title="คำถามที่พบบ่อย" lead={`${faq.length} คำถามที่นักเรียนและผู้ปกครองถามบ่อย เรื่องการสมัคร ค่าใช้จ่าย สาขาที่เปิดสอน และชีวิตในวิทยาลัย`}>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="sr">ค้นหาคำถาม</span>
+      <input type="search" placeholder="ค้นหา เช่น ค่าเทอม หอพัก ภาษามลายู" autocomplete="off" />
+    </label>
+  </PageHead>
+
+  <section class="section wrap layout">
+    <nav class="toc" aria-label="หมวดคำถาม">
+      <p>หมวดคำถาม</p>
+      <ul>
+        {groups.map((g) => (
+          <li><a href={`#${slug(g)}`}><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[g] ?? icons['เกี่ยวกับวิทยาลัย']} /></span>{g}<small>{faq.filter((f) => f.data.group === g).length}</small></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="groups">
+      {groups.map((g, gi) => (
+        <section class="grp" id={slug(g)} aria-labelledby={`${slug(g)}-h`}>
+          <header class="gh">
+            <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[g] ?? icons['เกี่ยวกับวิทยาลัย']} /></span>
+            <h2 id={`${slug(g)}-h`}>{g}</h2>
+          </header>
+          {faq.filter((f) => f.data.group === g).map((f, i) => (
+            <details class="qa" id={f.id} open={gi === 0 && i === 0}>
+              <summary><span class="qn">Q</span><span class="qt">{f.data.q}</span><span class="pm" aria-hidden="true"></span></summary>
+              <div class="ans">
+                <p>{f.data.a}</p>
+                {f.data.links && <p class="links">{f.data.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}</p>}
+              </div>
+            </details>
+          ))}
+        </section>
       ))}
-    </section>
-  ))}
+      <p class="none" hidden>ไม่พบคำถามที่ตรงกับคำค้น ลองพิมพ์คำอื่น หรือทักแชทถามวิทยาลัยได้เลย</p>
+
+      <aside class="ask">
+        <div>
+          <h2>ยังไม่เจอคำตอบที่ต้องการ?</h2>
+          <p>ถามห้องทะเบียนได้โดยตรง ตอบกลับในเวลาทำการ {site.hours}</p>
+        </div>
+        <div class="askb">
+          <a class="btn btn-yel btn-big" href="https://m.me/mutec.ac.th" target="_blank" rel="noopener">แชททาง Messenger</a>
+          <a class="btn btn-white btn-big" href={`tel:${site.phone.number.replaceAll('-', '')}`}>โทร {site.phone.number}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
 </Base>
+<script>
+  // ค้นหา: กรองคำถาม/คำตอบตามคำที่พิมพ์ และเปิดข้อที่ตรง
+  const input = document.querySelector<HTMLInputElement>('.search input');
+  const qas = [...document.querySelectorAll<HTMLDetailsElement>('.qa')];
+  const grps = [...document.querySelectorAll<HTMLElement>('.grp')];
+  const none = document.querySelector<HTMLElement>('.none');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    qas.forEach((d) => { const hit = !q || d.textContent!.toLowerCase().includes(q); d.hidden = !hit; if (q) d.open = hit; if (hit) n++; });
+    grps.forEach((g) => (g.hidden = !g.querySelector('.qa:not([hidden])')));
+    if (none) none.hidden = n > 0;
+  });
+</script>
 <style>
-  h2 { margin-bottom: 16px; }
-  details { border-bottom: 1px solid var(--line); }
-  details:first-of-type { border-top: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 18px 40px 18px 0; font-weight: 600; font-size: 18px; list-style: none; position: relative; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .search { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 999px; padding: 6px 8px 6px 20px; margin-top: 26px; max-width: 640px; box-shadow: 0 10px 24px rgba(45,23,0,.12); }
+  .search svg { width: 22px; height: 22px; color: var(--mute); flex: none; }
+  .search input { border: 0; outline: 0; font: inherit; font-size: 17px; flex: 1; padding: 10px 0; background: transparent; color: var(--brown); min-width: 0; }
+  .search:focus-within { box-shadow: 0 0 0 3px var(--brown), 0 10px 24px rgba(45,23,0,.12); }
+
+  .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .toc { position: sticky; top: 108px; background: var(--soft); border-radius: 28px; padding: 22px; }
+  .toc > p { margin: 0 0 10px; font-weight: 800; font-size: 13px; color: var(--mute); }
+  .toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .toc a { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 16px; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.35; }
+  .toc a:hover { background: #fff; }
+  .toc small { color: var(--mute); font-weight: 700; }
+  .ti { width: 34px; height: 34px; border-radius: 12px; background: var(--yel); display: grid; place-items: center; }
+  .ti svg { width: 20px; height: 20px; }
+
+  .groups { display: grid; gap: 44px; }
+  .grp { scroll-margin-top: 110px; }
+  .grp[hidden], .qa[hidden] { display: none; }
+  .gh { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .gi { width: 52px; height: 52px; border-radius: 18px; background: var(--brown); color: var(--yel); display: grid; place-items: center; flex: none; }
+  .gi svg { width: 28px; height: 28px; }
+  .gh h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; }
+
+  .qa { background: #fff; border-radius: 22px; margin-bottom: 10px; box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow .2s, background .2s; scroll-margin-top: 110px; }
+  .qa[open] { background: #fffbef; box-shadow: inset 0 0 0 2px var(--yel), 0 10px 24px rgba(45,23,0,.06); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 36px 1fr 28px; gap: 12px; align-items: center; padding: 16px 18px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 26px; color: var(--red); font-weight: 400; }
-  details[open] summary::after { content: '−'; }
-  details p { color: var(--ink-2); padding-bottom: 12px; }
+  .qn { width: 36px; height: 36px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: var(--mid); }
+  .qa[open] .qn { background: var(--yel); color: var(--brown); }
+  .qt { font-weight: 800; font-size: 18px; line-height: 1.45; }
+  .pm { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); position: relative; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.5px; background: var(--brown); border-radius: 2px; transform: translate(-50%, -50%); transition: transform .2s; }
+  .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .qa[open] .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .ans { padding: 0 22px 20px 66px; color: var(--ink-2); font-size: 17px; line-height: 1.8; }
+  .ans p { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px !important; }
+  .links a { background: var(--brown); color: var(--yel); text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+  .links a:hover { background: var(--brown-2); }
+  .none { text-align: center; color: var(--mute); padding: 24px; background: var(--soft); border-radius: 22px; }
+
+  .ask { background: var(--brown); color: #fff; border-radius: 36px; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .ask h2 { color: var(--yel); font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; }
+  .ask p { margin: 6px 0 0; color: #e8d9c4; }
+  .askb { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; }
+    .toc ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .toc ul { grid-template-columns: 1fr; }
+    summary { grid-template-columns: 30px 1fr 24px; gap: 10px; padding: 14px; }
+    .qn { width: 30px; height: 30px; border-radius: 10px; }
+    .qt { font-size: 16px; }
+    .ans { padding: 0 16px 16px; font-size: 16px; }
+    .ask { padding: 26px 20px; border-radius: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .qa, .pm::after { transition: none; } }
 </style>

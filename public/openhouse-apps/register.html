@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบลงทะเบียน สมัครแข่งขัน & ร่วมสนับสนุน | Pataraya Synergy 2026</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans Thai', 'sans-serif'],
+                    },
+                    colors: {
+                        pataraya: {
+                            emerald:   '#064e3b',
+                            teal:      '#0d9488',
+                            gold:      '#d97706',
+                            goldlight: '#f59e0b',
+                            navy:      '#0f172a',
+                            cream:     '#fef3c7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 min-h-full flex flex-col justify-between">
+
+<!-- ===== TOP HEADER ===== -->
+<header class="bg-gradient-to-r from-pataraya-navy via-pataraya-emerald to-pataraya-navy text-white shadow-lg border-b-4 border-pataraya-gold sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- Logo + Title -->
+            <div class="flex items-center space-x-3 text-center md:text-left">
+                <div class="w-12 h-12 rounded-xl bg-pataraya-gold/20 border border-pataraya-gold flex items-center justify-center text-pataraya-gold text-2xl font-bold shadow-inner flex-shrink-0">
+                    <i class="fa-solid fa-archway"></i>
+                </div>
+                <div>
+                    <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pataraya-gold/30 text-amber-200 mb-0.5 border border-amber-400/30">
+                        IWFS 63 ปี x MUTEC 10 ปี
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">PATARAYA SYNERGY 2026</h1>
+                    <p class="text-xs text-emerald-200">เปิดบ้านปาตารายอ : ลงทะเบียนเข้าชมงาน สมัครแข่งขัน & ร่วมเป็นพันธมิตรสนับสนุน</p>
+                </div>
+            </div>
+            <!-- Event Info + Contact -->
+            <div class="flex flex-col sm:flex-row items-center gap-2">
+                <div class="flex items-center space-x-2 bg-emerald-950/70 border border-emerald-500/40 rounded-xl px-3 py-1.5 text-xs text-amber-300">
+                    <i class="fa-regular fa-calendar-check text-base"></i>
+                    <div>
+                        <p class="font-bold">24 - 26 กันยายน 2569</p>
+                        <p class="text-[10px] text-emerald-300">โรงเรียนอิสลามวิทยามูลนิธิ อ.สะบ้าย้อย</p>
+                    </div>
+                </div>
+                <a href="tel:0987194435" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 shadow-md transition">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>สายตรงประธานโครงการ</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===== TAB NAVIGATION ===== -->
+<nav class="bg-white border-b border-slate-200 shadow-sm sticky top-[76px] z-40">
+    <div class="max-w-7xl mx-auto px-2 sm:px-4">
+        <div class="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 no-scrollbar" id="tabNav">
+
+            <button onclick="switchTab('eventPass')" id="nav-eventPass"
+                class="tab-btn active-tab px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-all flex items-center space-x-2 bg-pataraya-emerald text-white shadow-sm">
+                <i class="fa-solid fa-ticket"></i>
+                <span>1. ลงทะเบียนเข้าชมงาน</span>
+            </button>
+
+            <button onclick="switchTab('sponsor')" id="nav-sponsor"
+                class="tab-btn px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-300 whitespace-nowrap transition-all flex items-center space-x-2 shadow-sm">
+                <i class="fa-solid fa-hand-holding-dollar text-amber-600"></i>
+                <span>2. ร่วมสนับสนุนโครงการ (สปอนเซอร์)</span>
+            </button>
+
+            <button onclick="switchTab('academic')" id="nav-academic"
+                class="tab-btn px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all flex items-center space-x-2">
+                <i class="fa-solid fa-graduation-cap text-amber-600"></i>
+                <span>3. สมัครแข่งขัน</span>
+            </button>
+
+            <button onclick="switchTab('judge')" id="nav-judge"
+                class="tab-btn px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all flex items-center space-x-2">
+                <i class="fa-solid fa-user-tie text-indigo-600"></i>
+                <span>4. สมัครเป็นคณะกรรมการ</span>
+            </button>
+
+            <button onclick="switchTab('dashboard')" id="nav-dashboard"
+                class="tab-btn px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 whitespace-nowrap transition-all flex items-center space-x-2 border border-slate-200">
+                <i class="fa-solid fa-chart-line text-rose-600"></i>
+                <span>5. สรุปข้อมูล</span>
+            </button>
+
+        </div>
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="max-w-5xl mx-auto px-4 py-6 sm:py-10 flex-grow w-full">
+
+    <!-- ─────────────────────────────────────────────────
+         SECTION 1 : ลงทะเบียนเข้าชมงาน (EventPass)
+    ───────────────────────────────────────────────── -->
+    <section id="sec-eventPass" class="tab-content block">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="inline-flex items-center space-x-2 text-pataraya-emerald font-bold text-xs uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Visitor & Lead Registration</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">ลงทะเบียนเข้าร่วมงานเปิดบ้านปาตารายอ 2026</h2>
+                <p class="text-sm text-slate-500">สำหรับนักเรียน ผู้ปกครอง ศิษย์เก่า และผู้สนใจเข้าร่วมกิจกรรม 24 - 26 กันยายน 2569</p>
+            </div>
+
+            <form id="formEventPass" onsubmit="handleFormSubmit(event,'eventPass')" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" required name="fullname" placeholder="นาย / นาง / นางสาว / เด็กชาย..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์มือถือ <span class="text-red-500">*</span></label>
+                        <input type="tel" required name="phone" placeholder="08X-XXX-XXXX"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">สถานะผู้เข้าร่วมงาน <span class="text-red-500">*</span></label>
+                        <select required name="userRole"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition bg-white">
+                            <option value="">-- โปรดระบุสถานะ --</option>
+                            <option value="นักเรียน/นักศึกษา">นักเรียน / นักศึกษา (กำลังศึกษาอยู่)</option>
+                            <option value="ผู้ปกครอง">ผู้ปกครองนักเรียน</option>
+                            <option value="ศิษย์เก่า IWFS/MUTEC">ศิษย์เก่า IWFS / MUTEC</option>
+                            <option value="ครู/บุคลากรทางการศึกษา">ครู / บุคลากรทางการศึกษา</option>
+                            <option value="แขกผู้มีเกียรติ/หน่วยงาน">แขกผู้มีเกียรติ / ตัวแทนหน่วยงาน</option>
+                            <option value="ประชาชนทั่วไป">ประชาชนทั่วไป</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">สังกัดโรงเรียน / หน่วยงาน / ชุมชน</label>
+                        <input type="text" name="organization" placeholder="ระบุชื่อโรงเรียนหรือสังกัด..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">พื้นที่ / อำเภอที่อยู่อาศัย <span class="text-red-500">*</span></label>
+                        <select required name="district"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition bg-white">
+                            <option value="">-- เลือกอำเภอ --</option>
+                            <option value="สะบ้าย้อย">อำเภอสะบ้าย้อย (สงขลา)</option>
+                            <option value="โคกโพธิ์">อำเภอโคกโพธิ์ (ปัตตานี)</option>
+                            <option value="กาบัง">อำเภอกาบัง (ยะลา)</option>
+                            <option value="เมืองสงขลา/หาดใหญ่">อำเภอเมืองสงขลา / หาดใหญ่ / อื่นๆ ในสงขลา</option>
+                            <option value="จังหวัดปัตตานี">จังหวัดปัตตานี (อำเภออื่นๆ)</option>
+                            <option value="จังหวัดยะลา">จังหวัดยะลา (อำเภออื่นๆ)</option>
+                            <option value="จังหวัดนราธิวาส">จังหวัดนราธิวาส</option>
+                            <option value="จังหวัดอื่นๆ">จังหวัดอื่นๆ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">วันที่คาดว่าจะเดินทางมาชมงาน <span class="text-red-500">*</span></label>
+                        <select required name="attendDate"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pataraya-emerald focus:border-pataraya-emerald outline-none transition bg-white">
+                            <option value="24 ก.ย. 2569 (วันพิธีเปิดใหญ่)">24 ก.ย. 2569 (พิธีเปิดใหญ่ Grand Opening)</option>
+                            <option value="25 ก.ย. 2569 (วันแข่งทักษะ)">25 ก.ย. 2569 (กิจกรรมการแข่งขันวิชาการ)</option>
+                            <option value="26 ก.ย. 2569 (วันชิงชนะเลิศ & Live)">26 ก.ย. 2569 (วันชิงชนะเลิศ / เสวนา)</option>
+                            <option value="เข้าร่วมทุกวัน (24-26 ก.ย.)">เข้าร่วมชมงานทุกวัน (24-26 ก.ย.)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Interest Checkboxes -->
+                <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200">
+                    <label class="block text-xs font-bold text-amber-900 mb-2">ท่านสนใจรับข้อมูลแนะแนวการศึกษาหรือหลักสูตรใดเป็นพิเศษ? (เลือกได้มากกว่า 1 ข้อ)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="interest" value="สาขาภาษาต่างประเทศธุรกิจบริการ (มลายูศึกษา MUTEC)" class="rounded text-pataraya-emerald focus:ring-pataraya-emerald">
+                            <span>สาขาภาษาต่างประเทศธุรกิจบริการ (มลายูศึกษา MUTEC)</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="interest" value="สาขาเทคโนโลยีธุรกิจดิจิทัล (MUTEC)" class="rounded text-pataraya-emerald focus:ring-pataraya-emerald">
+                            <span>สาขาเทคโนโลยีธุรกิจดิจิทัล (e-Sport & Media MUTEC)</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="interest" value="ระดับสามัญ IWFS (ม.1 / ม.4)">
+                            <span>สามัญศึกษา IWFS (สายวิทย์ / ศิลป์ / QCP / UP)</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="interest" value="ทุนการศึกษาและสิทธิพิเศษในงาน">
+                            <span>โปรโมชันทุนการศึกษาและส่วนลดค่าสมัครในงาน</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PDPA -->
+                <div class="flex items-start space-x-2 text-xs text-slate-500">
+                    <input type="checkbox" required id="pdpaEvent" class="mt-0.5 rounded text-pataraya-emerald focus:ring-pataraya-emerald">
+                    <label for="pdpaEvent">ยินยอมให้สถาบันจัดเก็บข้อมูลเพื่อใช้ติดต่อประชาสัมพันธ์ข่าวสารการศึกษาตามนโยบายความเป็นส่วนตัว (PDPA)</label>
+                </div>
+
+                <button type="submit" id="btnSubmitEventPass"
+                    class="w-full bg-gradient-to-r from-pataraya-emerald to-emerald-700 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>ยืนยันการลงทะเบียนรับบัตรเข้าชมงาน (E-Pass)</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────
+         SECTION 2 : ร่วมสนับสนุน (Sponsor)
+    ───────────────────────────────────────────────── -->
+    <section id="sec-sponsor" class="tab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="inline-flex items-center space-x-2 text-amber-800 font-bold text-xs uppercase tracking-wider bg-amber-100 border border-amber-300 px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-handshake-angle text-amber-600"></i>
+                    <span>Sponsorship & Corporate CSR Partnership</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">ร่วมเป็นพันธมิตรสนับสนุนยุทธศาสตร์การศึกษา ปาตารายอ 2026</h2>
+                <p class="text-sm text-slate-600 mt-1">สมทบทุนการศึกษาและสนับสนุนอุปกรณ์กิจกรรมแก่เยาวชนกว่า 2,000 คน ในพื้นที่ 3 อำเภอชายแดนใต้ (สะบ้าย้อย, โคกโพธิ์, กาบัง)</p>
+            </div>
+
+            <form id="formSponsor" onsubmit="handleFormSubmit(event,'sponsor')" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อองค์กร / บริษัท / นามผู้สนับสนุน <span class="text-red-500">*</span></label>
+                        <input type="text" required name="sponsorOrg" placeholder="ระบุชื่อบริษัท/หน่วยงาน/กลุ่มศิษย์เก่า/ชื่อบุคคล..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ติดต่อ / ผู้แทนองค์กร <span class="text-red-500">*</span></label>
+                        <input type="text" required name="sponsorContactName" placeholder="ชื่อ-สกุล ผู้ประสานงาน CSR/การตลาด..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ <span class="text-red-500">*</span></label>
+                        <input type="tel" required name="sponsorPhone" placeholder="08X-XXX-XXXX"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">อีเมลสำหรับจัดส่งใบเสร็จลดหย่อนภาษี <span class="text-red-500">*</span></label>
+                        <input type="email" required name="sponsorEmail" placeholder="example@company.com"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Sponsor Tier -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">เลือกแพ็กเกจหรือประเภทการสนับสนุน <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex flex-col justify-between hover:border-amber-500 transition [&:has(:checked)]:border-amber-600 [&:has(:checked)]:bg-amber-50/60">
+                            <input type="radio" required name="sponsorTier" value="Diamond Partner (50,000+ บ.)" class="sr-only">
+                            <div>
+                                <span class="font-extrabold text-sm text-amber-900 block"><i class="fa-solid fa-gem text-cyan-600 mr-1"></i> Diamond Partner</span>
+                                <span class="text-[11px] text-slate-600 block mt-1">Naming Rights + บูธ VIP ขนาดใหญ่ + สปีชเปิดงาน</span>
+                            </div>
+                            <div class="mt-3 text-xs font-bold text-amber-700 border-t border-slate-200 pt-1.5">50,000 บาทขึ้นไป</div>
+                        </label>
+                        <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex flex-col justify-between hover:border-amber-500 transition [&:has(:checked)]:border-amber-600 [&:has(:checked)]:bg-amber-50/60">
+                            <input type="radio" required name="sponsorTier" value="Gold Partner (20,000 - 49,999 บ.)" class="sr-only">
+                            <div>
+                                <span class="font-extrabold text-sm text-amber-800 block"><i class="fa-solid fa-crown text-amber-500 mr-1"></i> Gold Partner</span>
+                                <span class="text-[11px] text-slate-600 block mt-1">โลโก้บนสื่อ PR ทั้งหมด + พื้นที่จัดบูธ CSR + มอบรางวัล</span>
+                            </div>
+                            <div class="mt-3 text-xs font-bold text-amber-700 border-t border-slate-200 pt-1.5">20,000 - 49,999 บาท</div>
+                        </label>
+                        <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex flex-col justify-between hover:border-amber-500 transition [&:has(:checked)]:border-amber-600 [&:has(:checked)]:bg-amber-50/60">
+                            <input type="radio" required name="sponsorTier" value="Silver/Tech Partner (10,000 - 19,999 บ.)" class="sr-only">
+                            <div>
+                                <span class="font-extrabold text-sm text-slate-800 block"><i class="fa-solid fa-shield-halved text-slate-400 mr-1"></i> Silver / Tech Partner</span>
+                                <span class="text-[11px] text-slate-600 block mt-1">โลโก้บน e-Sport Arena / Live Stream + แจกสินค้า</span>
+                            </div>
+                            <div class="mt-3 text-xs font-bold text-slate-700 border-t border-slate-200 pt-1.5">10,000 - 19,999 บาท</div>
+                        </label>
+                        <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex flex-col justify-between hover:border-amber-500 transition [&:has(:checked)]:border-amber-600 [&:has(:checked)]:bg-amber-50/60">
+                            <input type="radio" required name="sponsorTier" value="ผู้ใหญ่ใจดี / อุปกรณ์ In-Kind" class="sr-only">
+                            <div>
+                                <span class="font-extrabold text-sm text-emerald-900 block"><i class="fa-solid fa-heart text-rose-500 mr-1"></i> ผู้ใหญ่ใจดี / In-Kind</span>
+                                <span class="text-[11px] text-slate-600 block mt-1">สนับสนุนงบตามสมัครใจ หรืออุปกรณ์/เครื่องดื่ม/ของรางวัล</span>
+                            </div>
+                            <div class="mt-3 text-xs font-bold text-emerald-700 border-t border-slate-200 pt-1.5">ตามสมัครใจ / สิ่งของ</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ระบุจำนวนเงินสนับสนุน (บาท) หรือ รายละเอียดสิ่งของ In-Kind</label>
+                        <input type="text" name="sponsorAmountDetail" placeholder="เช่น 30,000 บาท หรือ สนับสนุนเครื่องดื่ม 50 ลัง..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ความต้องการเพิ่มเติมเรื่องใบเสร็จภาษี / การจัดตั้งบูธ</label>
+                        <select name="sponsorReceiptTax"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white">
+                            <option value="ต้องการใบเสร็จลดหย่อนภาษี 2 เท่า">ต้องการใบเสร็จลดหย่อนภาษี 2 เท่า (200%)</option>
+                            <option value="ต้องการพื้นที่ตั้งบูธแจกสินค้า/CSR">ต้องการพื้นที่จัดตั้งบูธแจกสินค้า / CSR</option>
+                            <option value="ต้องการทั้งใบเสร็จและพื้นที่ตั้งบูธ">ต้องการทั้งใบเสร็จภาษี และพื้นที่ตั้งบูธ</option>
+                            <option value="ไม่ประสงค์รับใบเสร็จภาษี">ไม่ประสงค์รับใบเสร็จภาษี (สนับสนุนด้วยจิตศรัทธา)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Sponsor Slip Upload + Preview -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">แนบสลิปการโอนเงิน / เอกสารหลักฐาน (ถ้ามี)</label>
+                    <p class="text-[10px] text-slate-400 mb-2">หากยังไม่ได้โอน สามารถระบุหมายเลขอ้างอิงไว้ก่อน แล้วแนบสลิปภายหลังได้เช่นกัน</p>
+                    <input type="text" name="sponsorSlipRef" placeholder="ระบุวันที่/เวลา หรือหมายเลขอ้างอิงสลิปโอนเงิน..."
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none mb-3">
+                    <input type="file" id="sponsorSlipFile" accept="image/*" onchange="previewSlip(this,'sponsorSlipPreviewWrap','sponsorSlipPreviewImg')"
+                        class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-600 cursor-pointer">
+                    <div id="sponsorSlipPreviewWrap" class="hidden mt-3">
+                        <p class="text-[10px] font-bold text-slate-500 mb-1">ตัวอย่างสลิปที่แนบ:</p>
+                        <img id="sponsorSlipPreviewImg" src="" alt="Slip preview" class="max-w-[220px] rounded-lg border border-slate-300 shadow-sm">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmitSponsor"
+                    class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span>ยืนยันการส่งข้อมูลร่วมสนับสนุนโครงการ</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────
+         SECTION 3 : สมัครแข่งขัน (Academic) — Dynamic
+    ───────────────────────────────────────────────── -->
+    <section id="sec-academic" class="tab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="inline-flex items-center space-x-2 text-amber-700 font-bold text-xs uppercase tracking-wider bg-amber-50 px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Pataraya Academic Competition 2026</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">แบบฟอร์มสมัครแข่งขันทักษะวิชาการ</h2>
+                <p class="text-sm text-slate-500">เปิดรับสมัครนักเรียนและผู้เข้าแข่งขันในงานเปิดบ้านปาตารายอ 2569</p>
+            </div>
+
+            <!-- Loading indicator for contest data -->
+            <div id="contestLoadingIndicator" class="flex items-center justify-center py-4 text-xs text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2 text-pataraya-emerald"></i>
+                กำลังโหลดรายการแข่งขัน...
+            </div>
+
+            <form id="formAcademic" onsubmit="handleFormSubmit(event,'academic')" class="space-y-6">
+                <!-- Level & Contest Dropdowns -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ช่วงชั้น / ระดับการศึกษา <span class="text-red-500">*</span></label>
+                        <select id="selectLevel" required onchange="filterContestsByLevel()"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none bg-white font-medium">
+                            <option value="">-- กรุณาเลือกช่วงชั้นก่อน --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">รายการแข่งขัน <span class="text-red-500">*</span></label>
+                        <select id="selectContest" required onchange="onContestSelectChange()" disabled
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none bg-slate-50 font-medium">
+                            <option value="">-- โปรดเลือกช่วงชั้นก่อน --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contest Detail Card (hidden by default) -->
+                <div id="contestDetailCard" class="hidden bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs space-y-2 text-slate-700">
+                    <div class="flex items-center justify-between font-bold text-amber-900 border-b border-amber-200/60 pb-1.5">
+                        <span id="cardTitle" class="text-sm"><i class="fa-solid fa-award text-amber-600 mr-1"></i> รายละเอียดการแข่งขัน</span>
+                        <span id="cardCategory" class="bg-amber-200/80 px-2 py-0.5 rounded text-[10px]"></span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                        <p><span class="text-slate-500">ช่วงชั้น:</span> <span id="cardLevel" class="font-semibold text-slate-900">-</span></p>
+                        <p><span class="text-slate-500">ประเภท:</span>  <span id="cardType"   class="font-semibold text-slate-900">-</span></p>
+                        <p><span class="text-slate-500">เพศ:</span>     <span id="cardGender" class="font-semibold text-slate-900">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Contestant Input Container -->
+                <div class="border-t border-slate-200 pt-4">
+                    <label class="block text-xs font-bold text-slate-800 mb-2">
+                        <i class="fa-solid fa-user-pen text-pataraya-emerald mr-1"></i> ข้อมูลผู้เข้าแข่งขัน <span class="text-red-500">*</span>
+                    </label>
+                    <div id="contestantInputsContainer" class="space-y-3">
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-400">
+                            กรุณาเลือกรายการแข่งขันเพื่อแสดงช่องกรอกรายชื่อผู้แข่งขัน
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School & Teacher Fields -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-200 pt-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อโรงเรียน / สถาบัน <span class="text-red-500">*</span></label>
+                        <input type="text" required name="academicSchool" placeholder="ระบุชื่อโรงเรียนต้นสังกัด..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อครูผู้ฝึกซ้อม / ครูผู้ดูแล <span class="text-red-500">*</span></label>
+                        <input type="text" required name="teacherName" placeholder="ชื่อ-สกุล ครูผู้ควบคุม..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์ติดต่อครูผู้ดูแล <span class="text-red-500">*</span></label>
+                        <input type="tel" required name="teacherPhone" placeholder="08X-XXX-XXXX"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Payment + PromptPay QR (visible only when fee > 0) -->
+                <div id="paymentSection" class="hidden bg-slate-900 text-white rounded-2xl p-5 border border-amber-400/40 shadow-md space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950 mb-1">
+                                <i class="fa-solid fa-receipt mr-1"></i> มีค่าธรรมเนียมการลงทะเบียน
+                            </span>
+                            <h4 class="text-lg font-black text-amber-300">ชำระค่าลงทะเบียนสแกน QR Code</h4>
+                            <p class="text-xs text-slate-300 mt-0.5">กรุณาสแกนเพื่อชำระเงินตามยอดที่ระบุ และแนบหลักฐานสลิปเพื่อยืนยันการสมัคร</p>
+                            <p class="text-xl font-extrabold text-white mt-2">ยอดชำระ: <span id="feeDisplay" class="text-amber-400">0</span> บาท</p>
+                        </div>
+                        <!-- PromptPay QR -->
+                        <div class="bg-white p-3 rounded-xl flex flex-col items-center shadow-lg text-slate-900 flex-shrink-0">
+                            <img id="promptpayQrImg" src="" alt="PromptPay QR Code"
+                                class="w-36 h-36 object-contain border border-slate-200 rounded-lg">
+                            <span class="text-[10px] font-bold mt-1 text-slate-600">
+                                พร้อมเพย์: <span id="promptpayNumDisplay" class="font-mono text-blue-800"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Slip Upload + Preview -->
+                    <div>
+                        <label class="block text-xs font-bold text-amber-300 mb-1">
+                            แนบสลิปการโอนเงิน (บังคับ) <span class="text-red-400">*</span>
+                        </label>
+                        <input type="file" id="academicSlipFile" accept="image/*" onchange="previewSlip(this,'academicSlipPreviewWrap','academicSlipPreviewImg')"
+                            class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-600 cursor-pointer">
+                        <p class="text-[10px] text-slate-400 mt-1">* รองรับไฟล์รูปภาพสลิปโอนเงิน (JPG, PNG)</p>
+                        <div id="academicSlipPreviewWrap" class="hidden mt-3">
+                            <p class="text-[10px] font-bold text-amber-200 mb-1">ตัวอย่างสลิปที่แนบ:</p>
+                            <img id="academicSlipPreviewImg" src="" alt="Slip preview" class="max-w-[220px] rounded-lg border border-slate-600 shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmitAcademic"
+                    class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>ยืนยันการสมัครแข่งขันวิชาการ</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────
+         SECTION 4 : สมัครเป็นคณะกรรมการ (Judge)
+    ───────────────────────────────────────────────── -->
+    <section id="sec-judge" class="tab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="inline-flex items-center space-x-2 text-indigo-700 font-bold text-xs uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Judge Registration</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">แบบฟอร์มลงทะเบียนสมัครเป็นคณะกรรมการตัดสิน</h2>
+                <p class="text-sm text-slate-500">สำหรับครู ผู้ทรงคุณวุฒิ และผู้เชี่ยวชาญที่ประสงค์ร่วมตัดสินการแข่งขันทักษะวิชาการ</p>
+            </div>
+
+            <form id="formJudge" onsubmit="handleFormSubmit(event,'judge')" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล กรรมการ <span class="text-red-500">*</span></label>
+                        <input type="text" required name="judgeName" placeholder="ดร. / อ. / นาย / นาง / นางสาว..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ <span class="text-red-500">*</span></label>
+                        <input type="tel" required name="judgePhone" placeholder="08X-XXX-XXXX"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">สังกัด / โรงเรียน / หน่วยงาน <span class="text-red-500">*</span></label>
+                        <input type="text" required name="judgeOrg" placeholder="ระบุชื่อโรงเรียน มหาวิทยาลัย หรือหน่วยงาน..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ตำแหน่งทางวิชาการ / งาน <span class="text-red-500">*</span></label>
+                        <input type="text" required name="judgePosition" placeholder="ครูชำนาญการพิเศษ / อาจารย์ประจำ / นักวิชาการ..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Judge Level & Contest Selection -->
+                <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 space-y-4">
+                    <h3 class="text-xs font-bold text-indigo-900 flex items-center">
+                        <i class="fa-solid fa-list-check text-indigo-600 mr-1.5"></i> เลือกรายการแข่งขันที่ประสงค์ปฏิบัติหน้าที่กรรมการ
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">เลือกระดับ / ช่วงชั้น <span class="text-red-500">*</span></label>
+                            <select id="selectJudgeLevel" required onchange="filterContestsByLevelJudge()"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white font-medium">
+                                <option value="">-- กรุณาเลือกช่วงชั้นก่อน --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">เลือกรายการแข่งขัน <span class="text-red-500">*</span></label>
+                            <select id="selectJudgeContest" required disabled
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-slate-50 font-medium">
+                                <option value="">-- โปรดเลือกช่วงชั้นก่อน --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">สถานะการตอบรับ / ยืนยัน <span class="text-red-500">*</span></label>
+                        <select name="judgeStatus" required
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <option value="ตอบรับแล้ว">ตอบรับแล้ว (พร้อมปฏิบัติหน้าที่)</option>
+                            <option value="รอการยืนยัน">รอการยืนยันคำสั่งแต่งตั้ง</option>
+                            <option value="ไม่สะดวก">ไม่สะดวก</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">หมายเหตุ / ข้อมูลเพิ่มเติม</label>
+                        <input type="text" name="judgeNote" placeholder="ข้อจำกัดเรื่องเวลา อาหารแพ้ หรืออื่นๆ (ถ้ามี)..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmitJudge"
+                    class="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>ยืนยันการลงทะเบียนกรรมการ</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────
+         SECTION 5 : Dashboard & Data Tracker (WS-05)
+    ───────────────────────────────────────────────── -->
+    <section id="sec-dashboard" class="tab-content hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-4">
+                <div>
+                    <div class="inline-flex items-center space-x-2 text-rose-700 font-bold text-xs uppercase tracking-wider bg-rose-50 px-3 py-1 rounded-full mb-1">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>WS-05 Data Control Dashboard</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">สรุปข้อมูลการลงทะเบียน & ยอดสปอนเซอร์</h2>
+                    <p class="text-xs text-slate-500">สำหรับคณะทำงานตรวจสอบยอดผู้เข้าชมงาน สปอนเซอร์ รายชื่อผู้สมัครแข่งขัน และกรรมการ</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="fetchDashboardData()"
+                        class="bg-pataraya-emerald hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>รีเฟรชข้อมูล</span>
+                    </button>
+                    <button onclick="exportToCSV()"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>ส่งออก CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <span class="text-[11px] text-slate-500 font-bold block">รายการทั้งหมด</span>
+                    <span id="statTotal" class="text-2xl font-extrabold text-slate-900">0</span>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    <span class="text-[11px] text-amber-800 font-bold block">ผู้สนับสนุน</span>
+                    <span id="statSponsor" class="text-2xl font-extrabold text-amber-700">0</span>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                    <span class="text-[11px] text-emerald-700 font-bold block">เข้าชมงาน</span>
+                    <span id="statEventPass" class="text-2xl font-extrabold text-emerald-800">0</span>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <span class="text-[11px] text-purple-700 font-bold block">ผู้สมัครแข่งขัน</span>
+                    <span id="statAcademic" class="text-2xl font-extrabold text-purple-800">0</span>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 col-span-2 sm:col-span-1">
+                    <span class="text-[11px] text-indigo-700 font-bold block">คณะกรรมการ</span>
+                    <span id="statJudge" class="text-2xl font-extrabold text-indigo-800">0</span>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                            <th class="p-3">รหัสอ้างอิง</th>
+                            <th class="p-3">เวลา</th>
+                            <th class="p-3">ประเภท</th>
+                            <th class="p-3">ชื่อ - นามสกุล / องค์กร</th>
+                            <th class="p-3">ติดต่อ</th>
+                            <th class="p-3">สังกัด / หน่วยงาน</th>
+                            <th class="p-3">ตำแหน่ง / พื้นที่</th>
+                            <th class="p-3">รายละเอียด</th>
+                            <th class="p-3">สถานะชำระเงิน / ยืนยัน</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody" class="divide-y divide-slate-100">
+                        <tr>
+                            <td colspan="9" class="p-8 text-center text-slate-400">กำลังโหลดข้อมูล...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+        <p class="font-bold text-slate-200 text-sm">PATARAYA SYNERGY 2026 : มหกรรมเปิดบ้านปาตารายอ</p>
+        <p>โรงเรียนอิสลามวิทยามูลนิธิ IWFS x วิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์ MUTEC</p>
+        <div class="flex flex-wrap justify-center items-center gap-4 text-[11px] text-amber-300 pt-1">
+            <p><i class="fa-solid fa-building-columns"></i> บัญชีมูลนิธิฯ: <strong>กรุงไทย 887-0-51934-1</strong></p>
+            <p><i class="fa-solid fa-phone"></i> สายตรงประธานโครงการ: <strong>098-7194435</strong></p>
+        </div>
+        <p class="text-[10px] text-slate-500 pt-2 border-t border-slate-800">พัฒนาระบบโดย: นายเอกวิทย์ สมาน ล่าสุด 16/9/2026 1:50 AM</p>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // -------------------------------------------------------
+    // CONFIG — แก้ URL ตรงนี้หลัง Deploy Google Apps Script
+    // -------------------------------------------------------
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYUUfpkhXNP_70yB5fJ9WaCTUkQw2koiadOEzes2JWZZlZcrc9IeGLSpVaZgjViwl9YA/exec";
+
+    const MAX_SLIP_SIZE_MB = 5; // จำกัดขนาดไฟล์สลิปสูงสุด (MB)
+
+    let rawContestsData       = [];   // ข้อมูลรายการแข่งขันทั้งหมด
+    let selectedContestItem   = null; // รายการที่เลือกอยู่
+    let globalDashboardRecords = [];  // สำหรับ Export CSV
+
+    // -------------------------------------------------------
+    // INIT
+    // -------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchContestsData();
+        fetchDashboardData();
+    });
+
+    // -------------------------------------------------------
+    // TAB SWITCHER
+    // -------------------------------------------------------
+    function switchTab(tabId) {
+        // ซ่อนทุก section
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('block');
+        });
+
+        // รีเซ็ต style ทุก tab button
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove(
+                'bg-pataraya-emerald', 'bg-amber-600', 'bg-indigo-600',
+                'text-white', 'shadow-sm', 'border-amber-300'
+            );
+            btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        });
+
+        // แสดง section ที่เลือก
+        const sec = document.getElementById('sec-' + tabId);
+        if (sec) { sec.classList.remove('hidden'); sec.classList.add('block'); }
+
+        // ไฮไลท์ tab button ที่เลือก
+        const nav = document.getElementById('nav-' + tabId);
+        if (nav) {
+            nav.classList.remove('text-slate-600', 'hover:bg-slate-100', 'bg-amber-50', 'text-amber-700', 'bg-white');
+            if (tabId === 'sponsor') {
+                nav.classList.add('bg-amber-600', 'text-white', 'shadow-sm');
+            } else if (tabId === 'judge') {
+                nav.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            } else {
+                nav.classList.add('bg-pataraya-emerald', 'text-white', 'shadow-sm');
+            }
+        }
+
+        if (tabId === 'dashboard') { fetchDashboardData(); }
+    }
+
+    // -------------------------------------------------------
+    // 1. โหลดรายการแข่งขันจาก Google Sheets
+    // -------------------------------------------------------
+    function fetchContestsData() {
+        fetch(SCRIPT_URL + "?action=getContestData")
+            .then(res => res.json())
+            .then(res => {
+                document.getElementById('contestLoadingIndicator').classList.add('hidden');
+                if (res.status === 'success' && res.data) {
+                    rawContestsData = res.data;
+                    populateLevelDropdown(res.data);
+                    populateLevelDropdownJudge(res.data);
+                }
+            })
+            .catch(err => {
+                document.getElementById('contestLoadingIndicator').innerHTML =
+                    '<span class="text-rose-500"><i class="fa-solid fa-triangle-exclamation mr-1"></i>โหลดรายการแข่งขันไม่สำเร็จ</span>';
+                console.error("Error loading contests:", err);
+            });
+    }
+
+    // เติม Dropdown ช่วงชั้น (สำหรับสมัครแข่ง)
+    function populateLevelDropdown(contests) {
+        const levels = [...new Set(contests.map(c => c.level).filter(Boolean))];
+        const selectLevel = document.getElementById('selectLevel');
+        selectLevel.innerHTML = '<option value="">-- กรุณาเลือกช่วงชั้น --</option>';
+        levels.forEach(lvl => {
+            const opt = document.createElement('option');
+            opt.value = lvl;
+            opt.textContent = lvl;
+            selectLevel.appendChild(opt);
+        });
+    }
+
+    // เติม Dropdown ช่วงชั้น (สำหรับคณะกรรมการ)
+    function populateLevelDropdownJudge(contests) {
+        const levels = [...new Set(contests.map(c => c.level).filter(Boolean))];
+        const selectLevel = document.getElementById('selectJudgeLevel');
+        if (!selectLevel) return;
+        selectLevel.innerHTML = '<option value="">-- กรุณาเลือกช่วงชั้น --</option>';
+        levels.forEach(lvl => {
+            const opt = document.createElement('option');
+            opt.value = lvl;
+            opt.textContent = lvl;
+            selectLevel.appendChild(opt);
+        });
+    }
+
+    // กรองรายการแข่งขันตามช่วงชั้น (สำหรับสมัครแข่ง)
+    function filterContestsByLevel() {
+        const selectedLevel  = document.getElementById('selectLevel').value;
+        const selectContest  = document.getElementById('selectContest');
+
+        if (!selectedLevel) {
+            selectContest.disabled = true;
+            selectContest.classList.add('bg-slate-50');
+            selectContest.innerHTML = '<option value="">-- โปรดเลือกช่วงชั้นก่อน --</option>';
+            resetContestDetails();
+            return;
+        }
+
+        const filtered = rawContestsData.filter(c => c.level === selectedLevel);
+        selectContest.disabled = false;
+        selectContest.classList.remove('bg-slate-50');
+        selectContest.innerHTML = '<option value="">-- เลือกรายการแข่งขัน --</option>';
+
+        filtered.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.title;
+            opt.textContent = item.title + ' (' + item.type + ')';
+            opt.dataset.index = rawContestsData.indexOf(item);
+            selectContest.appendChild(opt);
+        });
+
+        resetContestDetails();
+    }
+
+    // กรองรายการแข่งขันตามช่วงชั้น (สำหรับคณะกรรมการ)
+    function filterContestsByLevelJudge() {
+        const selectedLevel = document.getElementById('selectJudgeLevel').value;
+        const selectContest = document.getElementById('selectJudgeContest');
+
+        if (!selectedLevel) {
+            selectContest.disabled = true;
+            selectContest.classList.add('bg-slate-50');
+            selectContest.innerHTML = '<option value="">-- โปรดเลือกช่วงชั้นก่อน --</option>';
+            return;
+        }
+
+        const filtered = rawContestsData.filter(c => c.level === selectedLevel);
+        selectContest.disabled = false;
+        selectContest.classList.remove('bg-slate-50');
+        selectContest.innerHTML = '<option value="">-- เลือกรายการแข่งขันที่ประสงค์ตัดสิน --</option>';
+
+        filtered.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.title + ' (' + item.level + ')';
+            opt.textContent = item.title + ' [' + item.category + ']';
+            selectContest.appendChild(opt);
+        });
+    }
+
+    // เมื่อเลือกรายการแข่งขัน (สำหรับสมัครแข่ง)
+    function onContestSelectChange() {
+        const selectContest = document.getElementById('selectContest');
+        const selectedOpt   = selectContest.options[selectContest.selectedIndex];
+
+        if (!selectContest.value || selectedOpt.dataset.index === undefined) {
+            resetContestDetails();
+            return;
+        }
+
+        const contest = rawContestsData[parseInt(selectedOpt.dataset.index)];
+        selectedContestItem = contest;
+
+        // แสดง Detail Card
+        document.getElementById('contestDetailCard').classList.remove('hidden');
+        document.getElementById('cardTitle').innerHTML =
+            '<i class="fa-solid fa-award text-amber-600 mr-1"></i>' + contest.title;
+        document.getElementById('cardCategory').textContent = contest.category || 'ทั่วไป';
+        document.getElementById('cardLevel').textContent    = contest.level    || '-';
+        document.getElementById('cardType').textContent     = contest.type     || '-';
+        document.getElementById('cardGender').textContent   = contest.gender   || '-';
+
+        // สร้างช่องกรอกชื่อตามประเภท
+        generateContestantFields(contest.type);
+
+        // แสดง Payment Section หากมีค่าธรรมเนียม
+        if (contest.fee && contest.fee > 0) {
+            const ppNum = contest.promptpay || '0987194435';
+            document.getElementById('paymentSection').classList.remove('hidden');
+            document.getElementById('feeDisplay').textContent        = contest.fee.toLocaleString();
+            document.getElementById('promptpayNumDisplay').textContent = ppNum;
+            document.getElementById('promptpayQrImg').src            =
+                'https://promptpay.io/' + ppNum + '/' + contest.fee + '.png';
+        } else {
+            document.getElementById('paymentSection').classList.add('hidden');
+            const slipInput = document.getElementById('academicSlipFile');
+            if (slipInput) slipInput.value = '';
+            const previewWrap = document.getElementById('academicSlipPreviewWrap');
+            if (previewWrap) previewWrap.classList.add('hidden');
+        }
+    }
+
+    // รีเซ็ตรายการที่เลือก
+    function resetContestDetails() {
+        selectedContestItem = null;
+        document.getElementById('contestDetailCard').classList.add('hidden');
+        document.getElementById('paymentSection').classList.add('hidden');
+        document.getElementById('contestantInputsContainer').innerHTML =
+            '<div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-400">' +
+            'กรุณาเลือกรายการแข่งขันเพื่อแสดงช่องกรอกรายชื่อผู้แข่งขัน</div>';
+        const slipInput = document.getElementById('academicSlipFile');
+        if (slipInput) slipInput.value = '';
+        const previewWrap = document.getElementById('academicSlipPreviewWrap');
+        if (previewWrap) previewWrap.classList.add('hidden');
+    }
+
+    // สร้างช่องกรอกชื่อผู้แข่งขัน อัตโนมัติตามประเภท
+    function generateContestantFields(typeStr) {
+        const container  = document.getElementById('contestantInputsContainer');
+        container.innerHTML = '';
+
+        let count = 1;
+        const lower = String(typeStr).toLowerCase();
+
+        if (lower.includes('คู่')) {
+            count = 2;
+        } else if (lower.includes('ทีม')) {
+            const m = lower.match(/(\d+)/);
+            count = m ? parseInt(m[1], 10) : 3;
+        }
+
+        for (let i = 1; i <= count; i++) {
+            const div = document.createElement('div');
+            div.className = 'flex items-center gap-2';
+            div.innerHTML =
+                '<span class="w-20 text-xs font-bold text-slate-600 flex-shrink-0">คนที่ ' + i + ':</span>' +
+                '<input type="text" required name="contestant_name_' + i + '" ' +
+                'placeholder="ชื่อ - นามสกุล ผู้แข่งขันคนที่ ' + i + '" ' +
+                'class="contestant-input-field w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none">';
+            container.appendChild(div);
+        }
+    }
+
+    // แปลงไฟล์รูปภาพเป็น Base64
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload  = () => resolve(reader.result);
+            reader.onerror = err  => reject(err);
+        });
+    }
+
+    // -------------------------------------------------------
+    // Slip Preview — แสดงตัวอย่างรูปสลิป
+    // -------------------------------------------------------
+    function previewSlip(inputEl, wrapId, imgId) {
+        const wrap = document.getElementById(wrapId);
+        const img  = document.getElementById(imgId);
+        const file = inputEl.files && inputEl.files[0];
+
+        if (!file) {
+            wrap.classList.add('hidden');
+            img.src = '';
+            return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+            Swal.fire({ icon: 'warning', title: 'ไฟล์ไม่ถูกต้อง', text: 'กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG)' });
+            inputEl.value = '';
+            wrap.classList.add('hidden');
+            return;
+        }
+
+        if (file.size > MAX_SLIP_SIZE_MB * 1024 * 1024) {
+            Swal.fire({ icon: 'warning', title: 'ไฟล์ใหญ่เกินไป', text: 'กรุณาแนบไฟล์ขนาดไม่เกิน ' + MAX_SLIP_SIZE_MB + ' MB' });
+            inputEl.value = '';
+            wrap.classList.add('hidden');
+            return;
+        }
+
+        fileToBase64(file).then(base64 => {
+            img.src = base64;
+            wrap.classList.remove('hidden');
+        }).catch(() => {
+            Swal.fire({ icon: 'error', title: 'อ่านไฟล์ไม่สำเร็จ', text: 'กรุณาลองเลือกไฟล์ใหม่อีกครั้ง' });
+        });
+    }
+
+    // -------------------------------------------------------
+    // 2. ส่งฟอร์ม (SweetAlert2 + Anti-Duplicate)
+    // -------------------------------------------------------
+    async function handleFormSubmit(event, formType) {
+        event.preventDefault();
+        const form     = event.target;
+        const formData = new FormData(form);
+        const prefix   = formType === 'judge' ? 'JUD-' : 'REG-';
+        const uniqueId = prefix + Math.floor(100000 + Math.random() * 900000);
+
+        let payload = {
+            id:            uniqueId,
+            timestamp:     new Date().toLocaleString('th-TH'),
+            role:          '',
+            name:          '',
+            contact:       '',
+            organization:  '',
+            district:      '',
+            detail:        '',
+            paymentStatus: 'ฟรี (ไม่มีค่าสมัคร)',
+            interests:     '',
+            slipBase64:    '',
+            slipFileName:  ''
+        };
+
+        // ── EventPass ──
+        if (formType === 'eventPass') {
+            const interests = Array.from(
+                form.querySelectorAll('input[name="interest"]:checked')
+            ).map(cb => cb.value).join(', ');
+
+            payload.role          = 'ลงทะเบียนเข้าชมงาน';
+            payload.name          = formData.get('fullname');
+            payload.contact       = formData.get('phone');
+            payload.organization  = formData.get('organization') || 'บุคคลทั่วไป';
+            payload.district      = formData.get('district');
+            payload.detail        = formData.get('attendDate');
+            payload.paymentStatus = 'ฟรี (เข้าร่วมงาน)';
+            payload.interests     = interests;
+        }
+
+        // ── Sponsor ──
+        else if (formType === 'sponsor') {
+            payload.role          = 'ผู้สนับสนุน (Sponsor)';
+            payload.name          = formData.get('sponsorOrg');
+            payload.contact       = formData.get('sponsorPhone') + ' (' + formData.get('sponsorContactName') + ')';
+            payload.organization  = formData.get('sponsorEmail');
+            payload.district      = formData.get('sponsorReceiptTax');
+            payload.detail        = formData.get('sponsorTier') + ' - ' + (formData.get('sponsorAmountDetail') || 'ไม่ระบุยอด');
+
+            const sponsorSlipInput = document.getElementById('sponsorSlipFile');
+            if (sponsorSlipInput && sponsorSlipInput.files && sponsorSlipInput.files.length > 0) {
+                try {
+                    const file       = sponsorSlipInput.files[0];
+                    const base64File = await fileToBase64(file);
+                    payload.slipBase64    = base64File;
+                    payload.slipFileName  = file.name;
+                    payload.paymentStatus = 'แนบสลิปแล้ว — รอตรวจสอบยอด: ' + (formData.get('sponsorSlipRef') || '-');
+                } catch (e) {
+                    Swal.fire({ icon: 'error', title: 'อ่านไฟล์สลิปไม่สำเร็จ', text: 'กรุณาลองเลือกไฟล์สลิปใหม่อีกครั้ง' });
+                    return;
+                }
+            } else {
+                payload.paymentStatus = 'รอตรวจสอบสลิป/หลักฐาน: ' + (formData.get('sponsorSlipRef') || '-');
+            }
+        }
+
+        // ── Academic ──
+        else if (formType === 'academic') {
+            if (!selectedContestItem) {
+                Swal.fire({ icon: 'warning', title: 'โปรดเลือกรายการแข่งขัน', text: 'กรุณาเลือกช่วงชั้นและรายการแข่งขันก่อนบันทึก' });
+                return;
+            }
+
+            const contestantNames = Array.from(
+                document.querySelectorAll('.contestant-input-field')
+            ).map(inp => inp.value.trim()).filter(Boolean);
+
+            if (contestantNames.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'กรุณากรอกชื่อผู้เข้าแข่งขัน', text: 'ระบุชื่ออย่างน้อย 1 คน' });
+                return;
+            }
+
+            payload.role         = 'แข่งวิชาการ (' + selectedContestItem.level + ')';
+            payload.name         = contestantNames.join(', ');
+            payload.contact      = 'ครู: ' + formData.get('teacherName') + ' (' + formData.get('teacherPhone') + ')';
+            payload.organization = formData.get('academicSchool');
+            payload.district     = selectedContestItem.category || 'ทักษะวิชาการ';
+            payload.detail       = selectedContestItem.title + ' [ประเภท: ' + selectedContestItem.type + ']';
+
+            if (selectedContestItem.fee && selectedContestItem.fee > 0) {
+                const slipInput = document.getElementById('academicSlipFile');
+                if (!slipInput.files || slipInput.files.length === 0) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'กรุณาแนบสลิปการโอนเงิน',
+                        text: 'รายการนี้มีค่าลงทะเบียน ' + selectedContestItem.fee + ' บาท กรุณาแนบหลักฐานก่อนยืนยัน'
+                    });
+                    return;
+                }
+                try {
+                    const file       = slipInput.files[0];
+                    const base64File = await fileToBase64(file);
+                    payload.slipBase64    = base64File;
+                    payload.slipFileName  = file.name;
+                    payload.paymentStatus = 'ชำระแล้ว ' + selectedContestItem.fee + ' บ. — แนบสลิป: ' + file.name;
+                } catch (e) {
+                    Swal.fire({ icon: 'error', title: 'อ่านไฟล์ไม่สำเร็จ', text: 'กรุณาลองเลือกไฟล์สลิปใหม่อีกครั้ง' });
+                    return;
+                }
+            } else {
+                payload.paymentStatus = 'ฟรี (ไม่มีค่าสมัคร)';
+            }
+        }
+
+        // ── Judge (คณะกรรมการ) ──
+        else if (formType === 'judge') {
+            const judgeLevel   = document.getElementById('selectJudgeLevel').value;
+            const judgeContest = document.getElementById('selectJudgeContest').value;
+
+            if (!judgeLevel || !judgeContest) {
+                Swal.fire({ icon: 'warning', title: 'โปรดเลือกรายการแข่งขัน', text: 'กรุณาเลือกช่วงชั้นและรายการแข่งขันที่ประสงค์ตัดสิน' });
+                return;
+            }
+
+            // Mapping Index ให้ตรงกับ Code.gs ชีท "คณะกรรมการ"
+            payload.role          = 'คณะกรรมการ (Judge)';               // Index 3 (บทบาท)
+            payload.name          = formData.get('judgeName');            // Index 4 (ชื่อ-นามสกุล)
+            payload.contact       = formData.get('judgePhone');           // Index 5 (เบอร์โทร)
+            payload.organization  = formData.get('judgeOrg');             // Index 6 (สังกัด)
+            payload.district      = formData.get('judgePosition');        // Index 7 (ตำแหน่ง)
+            payload.detail        = judgeContest;                         // Index 8 (ระดับ/รายการ)
+            payload.paymentStatus = formData.get('judgeStatus');          // Index 9 (สถานะยืนยัน)
+            payload.interests     = formData.get('judgeNote') || '-';     // Index 10 (หมายเหตุ)
+        }
+
+        // แสดง Loading Modal
+        Swal.fire({
+            title: 'กำลังบันทึกข้อมูล...',
+            text: 'ระบบกำลังนำส่งข้อมูลเข้าสู่ฐานข้อมูล กรุณารอสักครู่',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        fetch(SCRIPT_URL, {
+            method:  "POST",
+            mode:    "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body:    JSON.stringify(payload)
+        })
+        .then(() => {
+            Swal.fire({
+                icon:  'success',
+                title: 'บันทึกข้อมูลสำเร็จ!',
+                html: `
+                    <div class="text-left text-xs bg-slate-100 p-3 rounded-lg border border-slate-200 mt-2 space-y-1">
+                        <p><b>รหัสอ้างอิง:</b> <span class="text-emerald-700 font-bold">${payload.id}</span></p>
+                        <p><b>ชื่อ/ผู้รับหน้าที่:</b> ${payload.name}</p>
+                        <p><b>บทบาท/หน้าที่:</b> ${payload.role}</p>
+                        <p><b>สังกัด/องค์กร:</b> ${payload.organization}</p>
+                        ${payload.detail ? '<p><b>รายละเอียด/รายการ:</b> ' + payload.detail + '</p>' : ''}
+                    </div>
+                `,
+                confirmButtonText:  'ตกลง / ปิดหน้าต่าง',
+                confirmButtonColor: '#064e3b'
+            });
+            form.reset();
+            if (formType === 'academic') { resetContestDetails(); }
+            if (formType === 'judge') {
+                document.getElementById('selectJudgeContest').disabled = true;
+                document.getElementById('selectJudgeContest').classList.add('bg-slate-50');
+                document.getElementById('selectJudgeContest').innerHTML = '<option value="">-- โปรดเลือกช่วงชั้นก่อน --</option>';
+            }
+            if (formType === 'sponsor') {
+                const wrap = document.getElementById('sponsorSlipPreviewWrap');
+                if (wrap) wrap.classList.add('hidden');
+            }
+            fetchDashboardData();
+        })
+        .catch(err => {
+            console.error("Submit error:", err);
+            Swal.fire({
+                icon:  'error',
+                title: 'เกิดข้อผิดพลาด',
+                text:  'ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'
+            });
+        });
+    }
+
+    // -------------------------------------------------------
+    // 3. Dashboard — โหลดและแสดงข้อมูล
+    // -------------------------------------------------------
+    function fetchDashboardData() {
+        const tbody = document.getElementById('dataTableBody');
+        tbody.innerHTML =
+            '<tr><td colspan="9" class="p-8 text-center text-slate-400">' +
+            '<i class="fa-solid fa-spinner fa-spin mr-2"></i>กำลังโหลดข้อมูล...</td></tr>';
+
+        fetch(SCRIPT_URL + "?action=getDashboardData")
+            .then(res => res.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    globalDashboardRecords = result.data;
+                    renderDashboardTable(result.data);
+                } else {
+                    tbody.innerHTML =
+                        '<tr><td colspan="9" class="p-8 text-center text-rose-500">ไม่สามารถโหลดข้อมูลได้: ' +
+                        (result.message || 'Unknown error') + '</td></tr>';
+                }
+            })
+            .catch(err => {
+                console.error("Dashboard fetch error:", err);
+                tbody.innerHTML =
+                    '<tr><td colspan="9" class="p-8 text-center text-rose-500">เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์</td></tr>';
+            });
+    }
+
+    function renderDashboardTable(records) {
+        const tbody = document.getElementById('dataTableBody');
+
+        document.getElementById('statTotal').textContent     = records.length;
+        document.getElementById('statSponsor').textContent   = records.filter(r => r.role && r.role.includes('ผู้สนับสนุน')).length;
+        document.getElementById('statEventPass').textContent = records.filter(r => r.role && r.role.includes('เข้าชมงาน')).length;
+        document.getElementById('statAcademic').textContent  = records.filter(r => r.role && r.role.includes('แข่ง')).length;
+        document.getElementById('statJudge').textContent     = records.filter(r => r.role && r.role.includes('คณะกรรมการ')).length;
+
+        if (records.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="9" class="p-8 text-center text-slate-400">ยังไม่มีข้อมูลการลงทะเบียนในระบบ</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = records.map(r => {
+            const paymentHtml = formatPaymentCell(r.paymentStatus);
+            return `
+            <tr class="hover:bg-slate-50 transition">
+                <td class="p-3 font-mono font-bold text-pataraya-emerald whitespace-nowrap">${escapeHtml(r.id) || '-'}</td>
+                <td class="p-3 text-slate-500 text-[11px] whitespace-nowrap">${escapeHtml(r.timestamp) || '-'}</td>
+                <td class="p-3 font-medium text-slate-700">
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border border-slate-200 whitespace-nowrap">${escapeHtml(r.role) || '-'}</span>
+                </td>
+                <td class="p-3 font-bold text-slate-900">${escapeHtml(r.name) || '-'}</td>
+                <td class="p-3 text-slate-600 font-mono text-[11px]">${escapeHtml(r.contact) || '-'}</td>
+                <td class="p-3 text-slate-600">${escapeHtml(r.organization) || '-'}</td>
+                <td class="p-3 text-slate-600 text-[11px]">${escapeHtml(r.district) || '-'}</td>
+                <td class="p-3 text-slate-600 max-w-xs truncate" title="${escapeHtml(r.detail)}">${escapeHtml(r.detail) || '-'}</td>
+                <td class="p-3">${paymentHtml}</td>
+            </tr>
+        `; }).join('');
+    }
+
+    // แปลงสถานะการชำระเงิน/ยืนยัน
+    function formatPaymentCell(paymentStatus) {
+        const status = paymentStatus || '-';
+        const urlMatch = status.match(/https?:\/\/\S+/);
+
+        if (urlMatch) {
+            const url  = urlMatch[0];
+            const text = escapeHtml(status.replace(url, '').trim()) || 'ชำระแล้ว';
+            return `
+                <div class="flex flex-col gap-1">
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold whitespace-nowrap w-fit">${text}</span>
+                    <a href="${url}" target="_blank" rel="noopener noreferrer"
+                       class="text-[10px] text-blue-600 hover:text-blue-800 underline font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-receipt"></i> ดูสลิป
+                    </a>
+                </div>`;
+        }
+
+        return `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold whitespace-nowrap">${escapeHtml(status)}</span>`;
+    }
+
+    // ป้องกัน XSS
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    // -------------------------------------------------------
+    // 4. Export CSV
+    // -------------------------------------------------------
+    function exportToCSV() {
+        if (!globalDashboardRecords || globalDashboardRecords.length === 0) {
+            Swal.fire({ icon: 'info', title: 'ไม่มีข้อมูล', text: 'ไม่มีข้อมูลสำหรับส่งออก CSV' });
+            return;
+        }
+
+        let csv = "\uFEFF"; // UTF-8 BOM
+        csv += "รหัสอ้างอิง,เวลาที่ลงทะเบียน,ประเภท/บทบาท,ชื่อผู้สมัคร/กรรมการ/องค์กร,เบอร์ติดต่อ,สังกัด/อีเมล,ตำแหน่ง/พื้นที่,รายการที่ลง/แพ็กเกจ,สถานะการชำระ/ยืนยัน\n";
+
+        globalDashboardRecords.forEach(r => {
+            const esc = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+            csv += [
+                esc(r.id), esc(r.timestamp), esc(r.role), esc(r.name),
+                esc(r.contact), esc(r.organization), esc(r.district),
+                esc(r.detail), esc(r.paymentStatus)
+            ].join(',') + '\n';
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url  = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href     = url;
+        link.download = 'Pataraya_Synergy_Registrations_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+</script>
+</body>
+</html>

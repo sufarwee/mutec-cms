@@ -26,7 +26,7 @@ content:
         type: select
         required: true
         options:
-          values: [ประกาศ, กิจกรรม, รับสมัคร, บริการ, ร่วมงานกับเรา]
+          values: [ประกาศ, กิจกรรม, รับสมัคร, บริการ, ร่วมงานกับเรา, บทความ]
       - { name: summary, label: สรุปสั้น 1-2 ประโยค (แสดงในรายการข่าวและ Google), type: text, required: true }
       - { name: cover, label: รูปปก (อัปโหลดรูปใหญ่ได้ ระบบแปลงเป็น WebP ให้เอง), type: image }
       - { name: coverAlt, label: คำอธิบายรูปปก (สำหรับผู้พิการทางสายตาและ SEO), type: string }
@@ -45,6 +45,13 @@ content:
       - { name: group, label: หมวด, type: string, required: true }
       - { name: q, label: คำถาม, type: string, required: true }
       - { name: a, label: คำตอบ, type: text, required: true }
+      - name: links
+        label: ลิงก์ที่เกี่ยวข้อง (ไม่บังคับ)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: ข้อความลิงก์, type: string }
+          - { name: href, label: ลิงก์ (เช่น /admission หรือ https://...), type: string }
 
   - name: pages
     label: หน้าเนื้อหา (ประวัติ / สารจากผู้อำนวยการ)

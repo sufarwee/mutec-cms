@@ -4,18 +4,26 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Pending from '../../components/Pending.astro';
 import Pic from '../../components/Pic.astro';
-import { site, partners } from '../../data/site';
+import { site, partners, timeline, goal, values } from '../../data/site';
 import { agencies } from '../../data/portal';
 const history = (await getEntry('pages', 'history'))!;
 const { Content } = await render(history);
+// ไอคอนเส้นประจำแต่ละช่วงของไทม์ไลน์: ก่อตั้ง / เปลี่ยนชื่อ-ย้ายที่ตั้ง / ผ่านประเมิน / เปิดสาขาภาษา / ปรับหลักสูตรดิจิทัล
+const icons = [
+  '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z"/>',
+  '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/><path d="M9 11h.01M15 11h.01"/>',
+  '<circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.7 1.7L14.8 7"/><path d="M8.5 14 7 21l5-2.5 5 2.5-1.5-7"/>',
+  '<path d="M4 5h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-4-3h-4v-2"/>',
+  '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m10 8-2 2 2 2M14 8l2 2-2 2"/>',
+];
 const sub = [
   { name: 'สารจากผู้อำนวยการ', href: '/about/director' },
   { name: 'ผู้บริหารและบุคลากร', href: '/about/people' },
   { name: 'ข้อมูลสาธารณะ / เอกสารเผยแพร่', href: '/public-info' },
 ];
 ---
-<Base title="เกี่ยวกับเรา" description={history.data.description} breadcrumbs={[{ name: 'เกี่ยวกับเรา', href: '/about' }]}>
-  <PageHead title="เกี่ยวกับมูเทค" lead={`${site.nameTh} (${site.short}) สถานศึกษาอาชีวศึกษาเอกชน ภายใต้${site.foundation} ก่อตั้งปี ${site.founded}`}>
+<Base title="เกี่ยวกับวิทยาลัย ประวัติ ปรัชญา" description={history.data.description} breadcrumbs={[{ name: 'เกี่ยวกับเรา', href: '/about' }]}>
+  <PageHead slot="head" title="เกี่ยวกับมูเทค" lead={`${site.nameTh} (${site.short}) สถานศึกษาอาชีวศึกษาเอกชน ภายใต้${site.foundation} ก่อตั้งปี ${site.founded}`}>
     <nav class="subnav" aria-label="หัวข้อในหมวดเกี่ยวกับเรา">{sub.map((s) => <a href={s.href}>{s.name}</a>)}</nav>
   </PageHead>
 
@@ -24,7 +32,21 @@ const sub = [
       <h2>ประวัติวิทยาลัย</h2>
       <div class="prose"><Content /></div>
     </div>
-    <Pic src="photos/assembly" alt="นักเรียนมูเทคร่วมกิจกรรมในหอประชุม" widths={[500, 900, 1280]} sizes="(min-width: 900px) 45vw, 100vw" class="side-img" />
+    <Pic src="photos/campus-court" alt="ลานหน้าอาคารวิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์" widths={[500, 900, 1280]} sizes="(min-width: 900px) 45vw, 100vw" class="side-img" />
+  </section>
+
+  <section class="section wrap" id="timeline">
+    <h2>เส้นทางของมูเทค</h2>
+    <ol class="tl">
+      {timeline.map((t, i) => (
+        <li class:list={{ now: i === timeline.length - 1 }}>
+          <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} /></span>
+          <span class="yr">พ.ศ. {t.year}</span>
+          <div class="card"><b>{t.title}</b><p>{t.body}</p></div>
+        </li>
+      ))}
+    </ol>
+    <div class="goal"><b>เป้าหมาย</b><p>{goal}</p></div>
   </section>
 
   <section class="section wrap" id="philosophy">
@@ -33,7 +55,9 @@ const sub = [
       <div><dt>คำขวัญ / ปรัชญา</dt><dd class="motto">{site.motto.join(' ')}</dd></div>
       <div><dt>วิสัยทัศน์</dt><dd><Pending what="วิสัยทัศน์ตามแผนพัฒนาการจัดการศึกษาและ SAR ปีล่าสุด" /></dd></div>
       <div><dt>พันธกิจ</dt><dd><Pending what="พันธกิจและเป้าประสงค์ของวิทยาลัย" /></dd></div>
-      <div><dt>อัตลักษณ์ / เอกลักษณ์</dt><dd><Pending what="อัตลักษณ์ เอกลักษณ์ สีประจำวิทยาลัย และความหมายของตราสัญลักษณ์" /></dd></div>
+      <div><dt>ค่านิยม MUTEC</dt><dd><ul class="vl">{values.map((v) => <li><b>{v.letter}</b> {v.title} ({v.th}): {v.body}</li>)}</ul></dd></div>
+      <div><dt>สีประจำวิทยาลัย</dt><dd class="colors"><span><i style="background:#2d1700"></i>น้ำตาลเข้ม</span><span><i style="background:#f2b21b"></i>เหลือง</span></dd></div>
+      <div><dt>อัตลักษณ์ / เอกลักษณ์</dt><dd><Pending what="อัตลักษณ์ เอกลักษณ์ และความหมายของตราสัญลักษณ์" /></dd></div>
     </dl>
   </section>
 
@@ -54,6 +78,24 @@ const sub = [
   </section>
 </Base>
 <style>
+  .tl { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; position: relative; counter-reset: none; }
+  .tl::before { content: ''; position: absolute; left: 6%; right: 6%; top: 38px; height: 4px; background: repeating-linear-gradient(90deg, var(--brown) 0 14px, transparent 14px 22px); }
+  .tl li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .node { position: relative; z-index: 1; width: 80px; height: 80px; border-radius: 50%; background: var(--yel); border: 5px solid #fff; box-shadow: 0 0 0 3px var(--brown); display: grid; place-items: center; color: var(--brown); transition: transform .25s; }
+  .node svg { width: 38px; height: 38px; }
+  .tl li:hover .node { transform: scale(1.08) rotate(-4deg); }
+  .now .node { background: var(--brown); color: var(--yel); }
+  .yr { display: block; margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; color: var(--brown); }
+  .card { margin-top: 12px; background: var(--soft); border-radius: var(--r); padding: 20px 18px; flex: 1; width: 100%; position: relative; }
+  .card::before { content: ''; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
+  .tl li:nth-child(even) .card { background: var(--yel-l); }
+  .now .card { background: var(--brown); color: #fff; }
+  .now .card p { color: #e8d9c4; }
+  .tl b { display: block; font-size: 18px; margin-bottom: 6px; line-height: 1.35; }
+  .tl p { font-size: 15px; color: var(--mute); margin: 0; line-height: 1.6; }
+  .goal { margin-top: 16px; background: var(--brown); color: #fff; border-radius: var(--r); padding: 26px 30px; display: grid; grid-template-columns: 140px 1fr; gap: 20px; }
+  .goal b { color: var(--yel); font-size: 22px; }
+  .goal p { margin: 0; color: #f0e4d2; }
   .subnav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
   .subnav a { color: var(--red); font-weight: 600; text-underline-offset: 4px; }
   .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
@@ -63,10 +105,27 @@ const sub = [
   .ident div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .ident dt { font-weight: 700; }
   .ident dd { margin: 0; }
+  .vl { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .vl b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--yel); font-family: var(--display); margin-right: 6px; }
+  .colors { display: flex; gap: 20px; flex-wrap: wrap; }
+  .colors span { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .colors i { width: 28px; height: 28px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
   .motto { font-family: var(--serif); font-size: 26px; color: var(--red); }
   #structure .sub { margin-bottom: 16px; }
   .cols3 { columns: 3; padding-left: 20px; margin-top: 20px; }
   .cols2 { columns: 2; padding-left: 20px; margin-top: 20px; }
   .cols2 a { text-underline-offset: 3px; }
+  @media (max-width: 1000px) {
+    .tl { grid-template-columns: 1fr; gap: 20px; padding-left: 4px; }
+    .tl::before { left: 37px; right: auto; top: 20px; bottom: 20px; width: 4px; height: auto; background: repeating-linear-gradient(180deg, var(--brown) 0 14px, transparent 14px 22px); }
+    .tl li { display: grid; grid-template-columns: 72px 1fr; column-gap: 18px; align-items: start; text-align: left; }
+    .node { width: 70px; height: 70px; grid-row: span 2; }
+    .node svg { width: 32px; height: 32px; }
+    .yr { margin-top: 6px; font-size: 24px; }
+    .card { margin-top: 8px; }
+    .card::before { display: none; }
+    .goal { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .node { transition: none; } }
   @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .ident div { grid-template-columns: 1fr; gap: 6px; } .cols3, .cols2 { columns: 1; } }
 </style>

@@ -1,0 +1,50 @@
+# Decap CMS — แอดมินข่าว/FAQ/หน้าเนื้อหา เข้าที่ /admin (ล็อกอินด้วยบัญชี GitHub ที่มีสิทธิ์ใน repo)
+# ทดสอบในเครื่อง: bunx decap-server แล้วเปิด http://localhost:4321/admin (ไม่ต้องล็อกอิน)
+backend:
+  name: github
+  repo: sufarwee/mutec-cms # แก้ให้ตรงกับ repo จริงบน GitHub
+  branch: main
+  base_url: https://www.mutec.ac.th
+  auth_endpoint: api/auth
+
+local_backend: true
+locale: th
+site_url: https://www.mutec.ac.th
+
+media_folder: src/assets/news
+public_folder: ../../assets/news
+
+collections:
+  - name: news
+    label: ข่าวและประกาศ
+    folder: src/content/news
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date}} · {{title}}"
+    fields:
+      - { name: title, label: หัวข้อข่าว, widget: string }
+      - { name: date, label: วันที่ประกาศ, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: category, label: หมวด, widget: select, options: [ประกาศ, กิจกรรม, รับสมัคร, บริการ, ร่วมงานกับเรา, บทความ] }
+      - { name: summary, label: สรุปสั้น 1-2 ประโยค (แสดงในรายการข่าวและ Google), widget: text }
+      - { name: cover, label: รูปปก, widget: image, required: false }
+      - { name: coverAlt, label: คำอธิบายรูปปก (สำหรับผู้พิการทางสายตาและ SEO), widget: string, required: false }
+      - { name: gallery, label: รูปเพิ่มเติม (แกลเลอรี่), widget: list, required: false, field: { name: image, label: รูป, widget: image } }
+      - { name: embed, label: ลิงก์ฝังวิดีโอ/ไฟล์ (ถ้ามี), widget: string, required: false }
+      - { name: legacyUrl, label: ลิงก์เดิมบน Blogger (ไม่ต้องแก้), widget: string, required: false }
+      - { name: draft, label: ฉบับร่าง (ยังไม่เผยแพร่), widget: boolean, default: false }
+      - { name: body, label: เนื้อหาข่าว, widget: markdown }
+
+  - name: pages
+    label: หน้าเนื้อหา (ประวัติ / สารจากผู้อำนวยการ)
+    folder: src/content/pages
+    extension: md
+    format: frontmatter
+    create: false
+    fields:
+      - { name: title, label: หัวข้อ, widget: string }
+      - { name: description, label: คำอธิบายสำหรับ Google, widget: text }
+      - { name: author, label: ผู้เขียน, widget: string, required: false }
+      - { name: body, label: เนื้อหา, widget: markdown }
