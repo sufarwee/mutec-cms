@@ -28,3 +28,15 @@ pnpm-debug.log*
 
 # ไฟล์ภายในของบริษัท ห้ามขึ้น GitHub
 RAGDATA/
+
+# ไฟล์ AI และเอกสารภายใน ห้ามขึ้น GitHub
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.mcp.json
+promptme/
+STATE.md
+docs/คู่มือ-ภาษาไทย.md

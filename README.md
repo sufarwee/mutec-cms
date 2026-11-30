@@ -1,6 +1,6 @@
 # MUTEC — เว็บไซต์วิทยาลัยเทคโนโลยีพณิชยการมูฮำมาดีย์
 
-Astro (static) + Cloudflare Pages + Pages CMS — ดูวิธีใช้ใน [docs/คู่มือ-ภาษาไทย.md](docs/คู่มือ-ภาษาไทย.md) และสถานะงานใน [STATE.md](STATE.md)
+Astro (static) + Cloudflare Pages + Pages CMS
 
 ```bash
 bun install
